@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Informe de precios en licitaciones · Insumos médicos · Chile</title>
+<meta name="description" content="Informe con datos públicos de Mercado Público: en qué licitaciones perdió su empresa, quién ganó y por cuánto. Insumos médicos y de laboratorio.">
+<style>
+  :root { --tinta:#14171c; --suave:#5b6472; --linea:#e3e6eb; --fondo:#f7f8fa; --acento:#1f4fd1; --rojo:#b42318; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; color:var(--tinta); background:#fff; line-height:1.55; }
+  .ancho { max-width:860px; margin:0 auto; padding:0 22px; }
+  header { border-bottom:1px solid var(--linea); }
+  header .ancho { display:flex; justify-content:space-between; align-items:center; height:60px; font-size:15px; }
+  header b { letter-spacing:.2px; }
+  header a { color:var(--acento); text-decoration:none; }
+  .portada { padding:64px 0 40px; }
+  .etiqueta { font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--suave); }
+  h1 { font-size:clamp(28px,4.4vw,42px); line-height:1.15; margin:10px 0 16px; }
+  .portada p { font-size:19px; color:#2f3640; max-width:680px; }
+  .boton { display:inline-block; margin-top:18px; background:var(--tinta); color:#fff; padding:13px 22px; border-radius:8px; text-decoration:none; font-weight:600; }
+  section { padding:40px 0; border-top:1px solid var(--linea); }
+  h2 { font-size:24px; margin:0 0 14px; }
+  .tabla { width:100%; border-collapse:collapse; font-size:14.5px; margin-top:10px; }
+  .tabla th { text-align:left; font-weight:600; color:var(--suave); border-bottom:1px solid var(--linea); padding:8px 6px; }
+  .tabla td { border-bottom:1px solid var(--linea); padding:9px 6px; vertical-align:top; }
+  .tabla td.num { text-align:right; white-space:nowrap; }
+  .rojo { color:var(--rojo); font-weight:600; }
+  .nota { font-size:13px; color:var(--suave); margin-top:10px; }
+  .grilla { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px; }
+  .caja { background:var(--fondo); border:1px solid var(--linea); border-radius:10px; padding:18px; }
+  .caja h3 { margin:0 0 6px; font-size:16px; }
+  .caja p { margin:0; color:#3a424d; font-size:15px; }
+  .precio { font-size:34px; font-weight:700; }
+  ol li, ul li { margin-bottom:8px; }
+  footer { border-top:1px solid var(--linea); padding:26px 0 40px; font-size:13.5px; color:var(--suave); }
+</style>
+</head>
+<body>
+<header><div class="ancho"><b>Nicolás López · Análisis de licitaciones</b><a href="mailto:nico@nicopeak.cloud">nico@nicopeak.cloud</a></div></header>
+
+<main class="ancho">
+  <div class="portada">
+    <div class="etiqueta">Insumos médicos y de laboratorio · Chile</div>
+    <h1>Sepa en qué licitaciones perdió su empresa, quién ganó y por cuánto.</h1>
+    <p>Un informe hecho con los datos públicos de Mercado Público: sus ofertas comparadas una por una con la del ganador, los precios a los que se adjudican sus productos y las compras que se repiten en los próximos meses.</p>
+    <a class="boton" href="mailto:nico@nicopeak.cloud?subject=Quiero%20una%20muestra%20del%20informe">Pedir una muestra con los datos de mi empresa</a>
+  </div>
+
+  <section>
+    <h2>Un ejemplo real</h2>
+    <p>Así se ve una parte del informe de una distribuidora de insumos dentales. Los nombres de las empresas están ocultos en esta página; en el informe aparecen completos, con el código de cada licitación para verificarlo en Mercado Público.</p>
+    <table class="tabla">
+      <tr><th>Comprador</th><th>Ítem</th><th class="num">Su precio</th><th class="num">Ganador</th><th class="num">Diferencia</th></tr>
+      <tr><td>Servicio de Salud (hospital)</td><td>Composite de fotocurado</td><td class="num">$14.580</td><td class="num">$14.560</td><td class="num rojo">+0,1 %</td></tr>
+      <tr><td>Servicio de Salud (hospital)</td><td>Discos de pulido, bolsa</td><td class="num">$10.900</td><td class="num">$10.890</td><td class="num rojo">+0,1 %</td></tr>
+      <tr><td>Municipalidad</td><td>Hidróxido de calcio con iodoformo</td><td class="num">$5.800</td><td class="num">$5.795</td><td class="num rojo">+0,1 %</td></tr>
+      <tr><td>Fuerzas Armadas</td><td>Reglas milimetradas de endodoncia</td><td class="num">$2.800</td><td class="num">$2.790</td><td class="num rojo">+0,4 %</td></tr>
+      <tr><td>Municipalidad</td><td>Activador para prótesis removibles</td><td class="num">$11.990</td><td class="num">$11.933</td><td class="num rojo">+0,5 %</td></tr>
+    </table>
+    <p class="nota">Precios unitarios en pesos chilenos sin IVA, tal como figuran en las ofertas. Período: octubre de 2025 a noviembre de 2026. Fuente: ChileCompra, datos abiertos de Mercado Público.</p>
+  </section>
+
+  <section>
+    <h2>Qué trae el informe completo</h2>
+    <div class="grilla">
+      <div class="caja"><h3>Todas sus licitaciones</h3><p>Las del rubro en que participó en los últimos 14 meses: cuáles ganó y cuáles perdió, por organismo.</p></div>
+      <div class="caja"><h3>Quién le ganó y por cuánto</h3><p>En cada ítem perdido: la empresa ganadora, su precio unitario y la diferencia con el suyo. También dónde ofertó más barato y perdió igual.</p></div>
+      <div class="caja"><h3>Precios de sus productos</h3><p>Para sus 5 productos principales: rango y mediana de los precios adjudicados, qué organismos compran más y qué empresas ganan más.</p></div>
+      <div class="caja"><h3>Lo que viene</h3><p>Convenios que terminan y compras que se repiten en los próximos meses, y tres conclusiones concretas para su próxima oferta.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Cómo funciona</h2>
+    <ol>
+      <li><b>Muestra sin costo.</b> Le envío una página con datos reales de su empresa para que vea si le sirve.</li>
+      <li><b>Pago anticipado.</b> Si quiere el informe completo, le envío un enlace de pago seguro de Payoneer (tarjeta o transferencia).</li>
+      <li><b>Entrega en 48 horas hábiles,</b> en PDF, por correo.</li>
+      <li><b>Garantía:</b> si el informe no le sirve, le devuelvo el 100 % del pago.</li>
+    </ol>
+    <div class="grilla" style="margin-top:18px">
+      <div class="caja"><div class="etiqueta">Precio de lanzamiento</div><div class="precio">USD 49</div><p>Informe completo de su empresa. Un solo pago, sin suscripción.</p></div>
+      <div class="caja"><div class="etiqueta">Quién lo prepara</div><p style="margin-top:6px">Soy Nicolás López, analista independiente en Argentina. Trabajo con los datos abiertos de ChileCompra y los cruzo con las ofertas de cada empresa. Todo lo que muestro se puede verificar en Mercado Público con el código de cada licitación.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Preguntas frecuentes</h2>
+    <ul>
+      <li><b>¿De dónde salen los datos?</b> De los archivos públicos de licitaciones de ChileCompra, que incluyen la oferta de cada empresa por ítem. No uso información privada.</li>
+      <li><b>¿Necesito darle algún dato?</b> No. Solo el RUT o el nombre de su empresa.</li>
+      <li><b>¿Por qué se puede perder siendo más barato?</b> Porque las licitaciones también evalúan plazo, calidad o experiencia. El informe marca esos casos para que los revise.</li>
+    </ul>
+  </section>
+</main>
+
+<footer><div class="ancho">Nicolás López · nico@nicopeak.cloud · Análisis independiente con datos públicos de Mercado Público (ChileCompra). No tengo relación con ChileCompra ni con ningún organismo del Estado.</div></footer>
+</body>
+</html>
