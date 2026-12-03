@@ -13,6 +13,8 @@
   header .ancho { display:flex; justify-content:space-between; align-items:center; height:60px; font-size:15px; }
   header b { letter-spacing:.2px; }
   header a { color:var(--acento); text-decoration:none; }
+  .menu { display:flex; gap:20px; align-items:center; }
+  .marca-yt { display:inline-flex; align-items:center; gap:10px; margin-top:6px; font-weight:600; }
   .portada { padding:64px 0 40px; }
   .etiqueta { font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--suave); }
   h1 { font-size:clamp(28px,4.4vw,42px); line-height:1.15; margin:10px 0 16px; }
@@ -36,11 +38,12 @@
 </style>
 </head>
 <body>
-<header><div class="ancho"><b>The Six Wire · uploader</b><a href="https://www.youtube.com/@thesixwire">YouTube channel</a></div></header>
+<header><div class="ancho"><b>The Six Wire · uploader</b><nav class="menu"><a href="#privacy">Privacy policy</a><a href="#terms">Terms of service</a><a href="https://www.youtube.com/@thesixwire"><svg width="28" height="20" viewBox="0 0 28 20" aria-hidden="true" style="vertical-align:-4px"><rect width="28" height="20" rx="5" fill="#FF0000"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg> YouTube channel</a></nav></div></header>
 <main class="ancho">
 <div class="portada"><div class="etiqueta">Last updated: December 3, 2026</div>
 <h1>The Six Wire uploader</h1>
-<p><b>Powered by YouTube API Services.</b> A private tool used only by the owner of the YouTube channel <a href="https://www.youtube.com/@thesixwire">The Six Wire</a> (GTA 6 news Shorts). It is not offered to other users.</p></div>
+<p class="marca-yt"><svg width="42" height="30" viewBox="0 0 28 20" aria-hidden="true" style="vertical-align:-4px"><rect width="28" height="20" rx="5" fill="#FF0000"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg> Powered by YouTube API Services</p>
+<p> A private tool used only by the owner of the YouTube channel <a href="https://www.youtube.com/@thesixwire">The Six Wire</a> (GTA 6 news Shorts). It is not offered to other users.</p></div>
 <section><h2>What it does</h2>
 <p>Using the YouTube Data API and the YouTube Analytics API, the tool:</p>
 <ul><li>uploads the channel's own Shorts and sets their scheduled publish time (youtube.upload);</li>
@@ -53,12 +56,13 @@
 <p><b>Use and storage:</b> statistics are stored in private files on the owner's computer and in the owner's private GitHub repository, only to plan future videos. The access token is stored privately on the owner's computer and as a private secret of that repository. Analytics data is refreshed regularly and is not kept longer than 30 days without being refreshed, and is deleted on request.</p>
 <p><b>Sharing:</b> data is not sold or shared with third parties. Statistics may be sent to Google Gemini and Anthropic Claude (AI assistants) to help analyze which videos performed best.</p>
 <p><b>Cookies:</b> the tool does not place cookies or similar technologies on any user's device.</p>
-<p><b>Revoking access:</b> access can be revoked at any time at <a href="https://security.google.com/settings/security/permissions">Google security settings</a>. Stored data is deleted within 7 days after revocation or on request.</p>
+<p><b>Revoking access and deleting your data:</b> access can be revoked at any time at <a href="https://security.google.com/settings/security/permissions">Google security settings</a>. Stored data is deleted within 7 days after revocation or on request.</p>
 <p><b>Contact:</b> Nicolás López, Argentina, <a href="mailto:nico@nicopeak.cloud">nico@nicopeak.cloud</a>.</p></section>
 <section id="terms"><h2>Terms of service</h2>
 <p>The Six Wire uploader is a private tool for a single YouTube channel and is not offered to the public. Its only user is the channel owner.</p>
 <p>By using it, the user agrees to be bound by the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>. All uploaded content must follow the <a href="https://www.youtube.com/howyoutubeworks/policies/community-guidelines/">YouTube Community Guidelines</a>.</p>
 <p>The tool is provided as is, without warranties. It can be stopped at any time by revoking access in the <a href="https://security.google.com/settings/security/permissions">Google security settings</a>.</p></section>
 </main>
+<footer><div class="ancho"><a href="#privacy">Privacy policy</a> · <a href="#terms">Terms of service</a> · <a href="https://policies.google.com/privacy">Google Privacy Policy</a> · <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a></div></footer>
 </body>
 </html>
