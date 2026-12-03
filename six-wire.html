@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Six Wire uploader · Privacy policy</title>
+<style>
+  :root { --tinta:#14171c; --suave:#5b6472; --linea:#e3e6eb; --fondo:#f7f8fa; --acento:#1f4fd1; --rojo:#b42318; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; color:var(--tinta); background:#fff; line-height:1.55; }
+  .ancho { max-width:860px; margin:0 auto; padding:0 22px; }
+  header { border-bottom:1px solid var(--linea); }
+  header .ancho { display:flex; justify-content:space-between; align-items:center; height:60px; font-size:15px; }
+  header b { letter-spacing:.2px; }
+  header a { color:var(--acento); text-decoration:none; }
+  .portada { padding:64px 0 40px; }
+  .etiqueta { font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--suave); }
+  h1 { font-size:clamp(28px,4.4vw,42px); line-height:1.15; margin:10px 0 16px; }
+  .portada p { font-size:19px; color:#2f3640; max-width:680px; }
+  .boton { display:inline-block; margin-top:18px; background:var(--tinta); color:#fff; padding:13px 22px; border-radius:8px; text-decoration:none; font-weight:600; }
+  section { padding:40px 0; border-top:1px solid var(--linea); }
+  h2 { font-size:24px; margin:0 0 14px; }
+  .tabla { width:100%; border-collapse:collapse; font-size:14.5px; margin-top:10px; }
+  .tabla th { text-align:left; font-weight:600; color:var(--suave); border-bottom:1px solid var(--linea); padding:8px 6px; }
+  .tabla td { border-bottom:1px solid var(--linea); padding:9px 6px; vertical-align:top; }
+  .tabla td.num { text-align:right; white-space:nowrap; }
+  .rojo { color:var(--rojo); font-weight:600; }
+  .nota { font-size:13px; color:var(--suave); margin-top:10px; }
+  .grilla { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px; }
+  .caja { background:var(--fondo); border:1px solid var(--linea); border-radius:10px; padding:18px; }
+  .caja h3 { margin:0 0 6px; font-size:16px; }
+  .caja p { margin:0; color:#3a424d; font-size:15px; }
+  .precio { font-size:34px; font-weight:700; }
+  ol li, ul li { margin-bottom:8px; }
+  footer { border-top:1px solid var(--linea); padding:26px 0 40px; font-size:13.5px; color:var(--suave); }
+</style>
+</head>
+<body>
+<header><div class="ancho"><b>The Six Wire · uploader</b><a href="https://www.youtube.com/@thesixwire">YouTube channel</a></div></header>
+<main class="ancho">
+<div class="portada"><div class="etiqueta">Last updated: December 3, 2026</div>
+<h1>The Six Wire uploader</h1>
+<p>A private tool used only by the owner of the YouTube channel <a href="https://www.youtube.com/@thesixwire">The Six Wire</a> (GTA 6 news Shorts). It is not offered to other users.</p></div>
+<section><h2>What it does</h2>
+<p>Using the YouTube Data API and the YouTube Analytics API, the tool:</p>
+<ul><li>uploads the channel's own Shorts and sets their scheduled publish time (youtube.upload);</li>
+<li>reads the channel's own videos and their public statistics (youtube.readonly);</li>
+<li>reads the channel's own analytics (views, watch time, likes, shares, subscribers gained) to decide which topics to make next (yt-analytics.readonly).</li></ul>
+<p>It only acts on the channel that authorized it. It does not access, modify or delete anyone else's data.</p></section>
+<section id="privacy"><h2>Privacy policy</h2>
+<p>This tool uses YouTube API Services. By using it you agree to the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>. See also the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
+<p><b>Data accessed:</b> only the authorizing channel's video metadata, statistics and analytics, and the video files the owner uploads. No data from viewers or other users is collected.</p>
+<p><b>Use and storage:</b> statistics are stored in private files on the owner's computer and in the owner's private GitHub repository, only to plan future videos. The access token is stored privately on the owner's computer and as a private secret of that repository. Analytics data is refreshed regularly and is not kept longer than 30 days without being refreshed, and is deleted on request.</p>
+<p><b>Sharing:</b> data is not sold or shared with third parties. Statistics may be sent to Google Gemini and Anthropic Claude (AI assistants) to help analyze which videos performed best.</p>
+<p><b>Cookies:</b> the tool does not place cookies or similar technologies on any user's device.</p>
+<p><b>Revoking access:</b> access can be revoked at any time at <a href="https://security.google.com/settings/security/permissions">Google security settings</a>. Stored data is deleted within 7 days after revocation or on request.</p>
+<p><b>Contact:</b> Nicolás López, Argentina, <a href="mailto:nico@nicopeak.cloud">nico@nicopeak.cloud</a>.</p></section>
+</main>
+</body>
+</html>
