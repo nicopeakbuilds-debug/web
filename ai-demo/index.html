@@ -163,7 +163,10 @@
     <!-- CTA -->
     <div class="cta-box">
       <h2 id="cta-title" style="font-size:20px;font-weight:700;">Want a Free 60s Sample + Custom AI Demo Built for Your Listings or Channel?</h2>
-      <p style="font-size:13px;color:var(--muted);margin-top:4px;">Drop your details below — no long pitch deck, I will send a tailored 60-second walkthrough directly to you.</p>
+      <p style="font-size:13px;color:var(--muted);margin-top:4px;">Drop your details below — or skip the form and pick a 15-minute slot directly on my calendar.</p>
+      <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+        <a class="btn active" id="cal-direct-btn" href="https://cal.com/nicolas-lopez-5qfq9x/15min" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px;">Book 15-Min Walkthrough Directly (Cal.com)</a>
+      </div>
       <form class="cta-form" id="book-form">
         <input id="b-name" type="text" placeholder="Your name" required />
         <input id="b-firm" type="text" placeholder="City &amp; brokerage / company" required />
@@ -195,6 +198,7 @@
       document.getElementById("cta-title").textContent = `Ready to Deploy This on ${P_BROKER}'s Channels?`;
       document.getElementById("b-name").value = P_BROKER;
       document.getElementById("b-firm").value = [P_FIRM, P_CITY].filter(Boolean).join(" · ");
+      document.getElementById("cal-direct-btn").href = `https://cal.com/nicolas-lopez-5qfq9x/15min?name=${encodeURIComponent(P_BROKER)}`;
 
       const visitKey = "np_visit_" + P_BROKER.toLowerCase();
       if (!sessionStorage.getItem(visitKey)) {
@@ -368,7 +372,14 @@
           })
         });
         const d = await res.json();
-        st.textContent = d.reply || "Request sent! Nico will reply shortly.";
+        const calHref = document.getElementById("cal-direct-btn").href;
+        st.textContent = "";
+        st.append(document.createTextNode((d.reply || "Request sent! Nico will reply shortly.") + " "));
+        const a = document.createElement("a");
+        a.href = calHref; a.target = "_blank"; a.rel = "noopener";
+        a.textContent = "Or pick a 15-min slot now →";
+        a.style.color = "var(--accent)";
+        st.appendChild(a);
         e.target.reset();
       } catch (err) {
         st.textContent = "Could not send right now — please email nico@nicopeak.cloud.";
