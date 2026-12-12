@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Nico Peak — Live AI Concierge &amp; Lead Capture Demo</title>
+  <style>
+    :root {
+      --bg: #07080c;
+      --card: #10131c;
+      --card2: #151925;
+      --border: #23293a;
+      --text: #f3f5f9;
+      --muted: #98a2b3;
+      --accent: #3b82f6;
+      --accent2: #22c55e;
+      --warn: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(900px 480px at 50% -140px, rgba(59,130,246,0.18), transparent 70%), var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.5;
+      padding: 24px 16px 64px;
+    }
+    .wrap { max-width: 1100px; margin: 0 auto; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+      color: #93c5fd; background: rgba(59,130,246,0.12); border: 1px solid rgba(59,130,246,0.3);
+      padding: 5px 12px; border-radius: 999px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent2); display: inline-block; }
+    h1 { font-size: clamp(28px, 4.5vw, 44px); line-height: 1.1; letter-spacing: -0.025em; margin-top: 14px; font-weight: 800; }
+    .sub { color: var(--muted); font-size: 16px; max-width: 720px; margin-top: 10px; }
+    .mode-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; align-items: center; justify-content: space-between; }
+    .modes { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      cursor: pointer; border-radius: 10px; padding: 9px 15px; font-size: 13px; font-weight: 600;
+      border: 1px solid var(--border); background: var(--card); color: var(--text); transition: .15s;
+    }
+    .btn:hover { border-color: #3b4661; }
+    .btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn.green { background: var(--accent2); border-color: var(--accent2); color: #052e16; }
+    .grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 18px; margin-top: 18px; }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+    .panel {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      font-size: 12px; padding: 6px 11px; border-radius: 999px; background: var(--card2);
+      border: 1px solid var(--border); color: #cbd5e1; cursor: pointer; text-align: left;
+    }
+    .chip:hover { border-color: var(--accent); color: #fff; }
+    .chat-log {
+      min-height: 290px; max-height: 400px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;
+      padding: 12px; border-radius: 12px; background: #090b10; border: 1px solid var(--border);
+    }
+    .msg { max-width: 86%; padding: 10px 13px; border-radius: 12px; font-size: 14px; white-space: pre-wrap; }
+    .msg.user { align-self: flex-end; background: var(--accent); color: #fff; border-bottom-right-radius: 3px; }
+    .msg.bot { align-self: flex-start; background: var(--card2); border: 1px solid var(--border); color: var(--text); border-bottom-left-radius: 3px; }
+    .msg.sys { align-self: center; font-size: 12px; color: var(--muted); background: transparent; }
+    .input-row { display: flex; gap: 8px; }
+    .input-row input, .cta-form input {
+      flex: 1; background: #090b10; border: 1px solid var(--border); border-radius: 10px;
+      padding: 11px 13px; color: var(--text); font-size: 14px; outline: none;
+    }
+    .input-row input:focus, .cta-form input:focus { border-color: var(--accent); }
+    .crm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .kv { background: var(--card2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+    .kv .k { font-size: 11px; text-transform: uppercase; color: var(--muted); letter-spacing: 0.05em; }
+    .kv .v { font-size: 14px; font-weight: 600; margin-top: 3px; color: var(--text); }
+    .score-high { color: var(--accent2) !important; }
+    .score-med { color: var(--warn) !important; }
+    .cta-box {
+      margin-top: 22px; background: linear-gradient(135deg, rgba(59,130,246,0.12), rgba(34,197,94,0.08)), var(--card);
+      border: 1px solid rgba(59,130,246,0.35); border-radius: 16px; padding: 22px;
+    }
+    .cta-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 14px; }
+    footer { margin-top: 36px; font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; border-top: 1px solid var(--border); padding-top: 16px; }
+    a { color: #93c5fd; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="badge"><span class="dot"></span> Interactive System Demo · Live AI Backend</span>
+    <h1>Turn 30 Minutes of Video Into Qualified Inbound Calls in &lt;5 Seconds.</h1>
+    <p class="sub">When a prospect comments, DMs, or fills out a form from your YouTube or Instagram content, this AI backend qualifies their budget, location, and timeline automatically and routes high-intent buyers straight to your calendar.</p>
+
+    <div class="mode-bar">
+      <div class="modes">
+        <button class="btn active" id="mode-re">Luxury Real Estate (Miami / NYC / LA)</button>
+        <button class="btn" id="mode-b2b">B2B Founder / Agency</button>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button class="btn" id="btn-voice-toggle">Voice Reply: OFF</button>
+        <button class="btn" id="btn-mic" title="Speak your test prompt">🎙 Speak</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <!-- Chat Simulator -->
+      <div class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <strong style="font-size:15px;">1. Test It Like a Real Inbound Lead</strong>
+          <span id="latency-pill" style="font-size:12px;color:var(--accent2);font-family:monospace;">Ready · Live Endpoint</span>
+        </div>
+
+        <div class="chips" id="sample-chips"></div>
+
+        <div class="chat-log" id="chat-log"></div>
+
+        <form class="input-row" id="chat-form">
+          <input id="chat-input" type="text" placeholder="Type as a buyer or prospect (or click a prompt above)..." maxlength="500" />
+          <button class="btn active" type="submit" id="send-btn">Send</button>
+        </form>
+      </div>
+
+      <!-- Live CRM Extraction -->
+      <div class="panel">
+        <div>
+          <strong style="font-size:15px;">2. Live CRM Lead Extraction</strong>
+          <p style="font-size:12px;color:var(--muted);margin-top:4px;">Every reply updates your CRM fields in real time so you only spend time on qualified calls.</p>
+        </div>
+        <div class="crm-grid">
+          <div class="kv"><div class="k">Intent</div><div class="v" id="crm-intent">Waiting for message...</div></div>
+          <div class="kv"><div class="k">Lead Score</div><div class="v" id="crm-score">—</div></div>
+          <div class="kv"><div class="k">Budget / Deal Size</div><div class="v" id="crm-budget">—</div></div>
+          <div class="kv"><div class="k">Market / City</div><div class="v" id="crm-loc">—</div></div>
+          <div class="kv"><div class="k">Timeline</div><div class="v" id="crm-time">—</div></div>
+          <div class="kv"><div class="k">Response Speed</div><div class="v" id="crm-speed">—</div></div>
+        </div>
+        <div class="kv">
+          <div class="k">Automated Next Step</div>
+          <div class="v" id="crm-next" style="font-size:13px;">Qualify prospect &amp; propose 2 viewing/call slots</div>
+        </div>
+        <div style="font-size:12px;color:var(--muted);border-top:1px solid var(--border);padding-top:10px;">
+          <strong style="color:var(--text);">How Nico deploys this for clients:</strong><br/>
+          1) Turn one 30-min interview or tour into 12–16 authority clips/month.<br/>
+          2) Connect DM, web, and inbound concierge qualification so zero leads wait hours for a reply.
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-box">
+      <h2 style="font-size:20px;font-weight:700;">Want a Free 60s Sample + Custom AI Demo Built for Your Listings or Channel?</h2>
+      <p style="font-size:13px;color:var(--muted);margin-top:4px;">Drop your details below — no long pitch deck, I will send a tailored 60-second walkthrough directly to you.</p>
+      <form class="cta-form" id="book-form">
+        <input id="b-name" type="text" placeholder="Your name" required />
+        <input id="b-firm" type="text" placeholder="City &amp; brokerage / company" required />
+        <input id="b-contact" type="text" placeholder="Email, LinkedIn URL, or Instagram" required />
+        <input id="b-goal" type="text" placeholder="Link to your YouTube/IG or main goal" />
+        <button class="btn green" type="submit" id="book-btn">Request Custom Demo</button>
+      </form>
+      <div id="book-status" style="font-size:13px;margin-top:10px;color:var(--accent2);"></div>
+    </div>
+
+    <footer>
+      <span>Nico Peak · Authority Video + AI Lead Systems · <a href="mailto:nico@nicopeak.cloud">nico@nicopeak.cloud</a></span>
+      <span><a href="/clips/">Clips Portfolio</a> · Interactive Sandbox</span>
+    </footer>
+  </div>
+
+  <script>
+    const WEBHOOK = "https://n8n.nicopeak.cloud/webhook/ai-demo-chat";
+    const PROMPTS = {
+      real_estate: [
+        "Hi, I saw your $4.5M Coconut Grove penthouse on YouTube. Is it still available? Moving next month with cash.",
+        "Looking for a 4-bed luxury condo in Brickell or Miami Beach under $3M, pre-approved and ready to tour Friday.",
+        "I own a brownstone in Tribeca NYC and might sell this quarter — how do you handle off-market buyer outreach?"
+      ],
+      b2b: [
+        "We do $120k/mo at our B2B agency and post on LinkedIn, but inbound leads wait 4 hours for a reply.",
+        "I run a B2B SaaS podcast with 40 episodes. How could we turn those into booked sales calls?",
+        "What does your setup + AI follow-up build actually include and how fast can it go live?"
+      ]
+    };
+
+    let mode = "real_estate";
+    let history = [];
+    let speakReplies = false;
+
+    const logEl = document.getElementById("chat-log");
+    const chipsEl = document.getElementById("sample-chips");
+    const inputEl = document.getElementById("chat-input");
+
+    function addMsg(role, text) {
+      const div = document.createElement("div");
+      div.className = "msg " + role;
+      div.textContent = text;
+      logEl.appendChild(div);
+      logEl.scrollTop = logEl.scrollHeight;
+    }
+
+    function resetChat() {
+      history = [];
+      logEl.innerHTML = "";
+      addMsg("bot", mode === "real_estate"
+        ? "Hi! Thanks for checking out our listings. Which neighborhood are you focused on, and are you looking to tour soon or just exploring the market?"
+        : "Hey! Thanks for reaching out. What is the biggest bottleneck right now — getting consistent founder video out, or capturing and qualifying inbound leads fast?");
+      chipsEl.innerHTML = PROMPTS[mode].map(p => `<button type="button" class="chip">${p}</button>`).join("");
+      chipsEl.querySelectorAll(".chip").forEach(btn => {
+        btn.addEventListener("click", () => sendPrompt(btn.textContent));
+      });
+    }
+
+    function speak(txt) {
+      if (!speakReplies || !("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(txt);
+      u.lang = "en-US";
+      u.rate = 1.02;
+      window.speechSynthesis.speak(u);
+    }
+
+    async function sendPrompt(text) {
+      const clean = text.trim();
+      if (!clean) return;
+      addMsg("user", clean);
+      inputEl.value = "";
+      document.getElementById("latency-pill").textContent = "Processing...";
+
+      try {
+        const res = await fetch(WEBHOOK, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain" },
+          body: JSON.stringify({ mode, message: clean, history })
+        });
+        const data = await res.json();
+        const reply = data.reply || "Got it — happy to set up a quick call this week.";
+        addMsg("bot", reply);
+        speak(reply);
+        history.push({ role: "user", content: clean }, { role: "assistant", content: reply });
+
+        const ms = data.latency_ms ? `${(data.latency_ms / 1000).toFixed(2)}s` : "Fast";
+        document.getElementById("latency-pill").textContent = `Replied in ${ms}`;
+        document.getElementById("crm-speed").textContent = ms;
+
+        const crm = data.crm || {};
+        document.getElementById("crm-intent").textContent = crm.intent || "Inbound Inquiry";
+        document.getElementById("crm-budget").textContent = crm.budget || "Not specified yet";
+        document.getElementById("crm-loc").textContent = crm.location || "US Market";
+        document.getElementById("crm-time").textContent = crm.timeline || "Exploring";
+        document.getElementById("crm-next").textContent = crm.next_step || "Propose call / tour slots";
+        const scEl = document.getElementById("crm-score");
+        scEl.textContent = crm.score || "High";
+        scEl.className = "v " + (String(crm.score).toLowerCase().includes("high") ? "score-high" : "score-med");
+      } catch (e) {
+        addMsg("sys", "Network error reaching live AI endpoint. Please try again.");
+        document.getElementById("latency-pill").textContent = "Offline";
+      }
+    }
+
+    document.getElementById("mode-re").addEventListener("click", () => {
+      mode = "real_estate";
+      document.getElementById("mode-re").classList.add("active");
+      document.getElementById("mode-b2b").classList.remove("active");
+      resetChat();
+    });
+
+    document.getElementById("mode-b2b").addEventListener("click", () => {
+      mode = "b2b";
+      document.getElementById("mode-b2b").classList.add("active");
+      document.getElementById("mode-re").classList.remove("active");
+      resetChat();
+    });
+
+    document.getElementById("btn-voice-toggle").addEventListener("click", (e) => {
+      speakReplies = !speakReplies;
+      e.target.textContent = speakReplies ? "Voice Reply: ON" : "Voice Reply: OFF";
+      e.target.classList.toggle("active", speakReplies);
+    });
+
+    document.getElementById("chat-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      sendPrompt(inputEl.value);
+    });
+
+    // Optional browser Speech-to-Text
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const micBtn = document.getElementById("btn-mic");
+    if (!SR) {
+      micBtn.style.display = "none";
+    } else {
+      micBtn.addEventListener("click", () => {
+        const rec = new SR();
+        rec.lang = "en-US";
+        rec.interimResults = false;
+        micBtn.textContent = "🎙 Listening...";
+        rec.onresult = (ev) => {
+          const spoken = ev.results[0][0].transcript;
+          micBtn.textContent = "🎙 Speak";
+          sendPrompt(spoken);
+        };
+        rec.onerror = () => { micBtn.textContent = "🎙 Speak"; };
+        rec.onend = () => { micBtn.textContent = "🎙 Speak"; };
+        rec.start();
+      });
+    }
+
+    document.getElementById("book-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("book-btn");
+      const st = document.getElementById("book-status");
+      btn.disabled = true;
+      btn.textContent = "Sending...";
+      try {
+        const res = await fetch(WEBHOOK, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain" },
+          body: JSON.stringify({
+            mode: "book",
+            lead: {
+              name: document.getElementById("b-name").value,
+              firm: document.getElementById("b-firm").value,
+              contact: document.getElementById("b-contact").value,
+              goal: document.getElementById("b-goal").value
+            }
+          })
+        });
+        const d = await res.json();
+        st.textContent = d.reply || "Request sent! Nico will reply shortly.";
+        e.target.reset();
+      } catch (err) {
+        st.textContent = "Could not send right now — please email nico@nicopeak.cloud.";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Request Custom Demo";
+      }
+    });
+
+    resetChat();
+  </script>
+</body>
+</html>

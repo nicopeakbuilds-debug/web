@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Entrenador Inglés 15 Días — Llamadas en Frío EE. UU.</title>
+  <style>
+    :root {
+      --bg: #080a0f;
+      --card: #111520;
+      --card2: #171c2b;
+      --border: #252c3f;
+      --text: #f3f5f9;
+      --muted: #98a2b3;
+      --primary: #3b82f6;
+      --green: #22c55e;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      padding: 20px 14px 60px; line-height: 1.5;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; space-y: 16px; }
+    h1 { font-size: clamp(22px, 3.8vw, 32px); font-weight: 800; }
+    .sub { font-size: 14px; color: var(--muted); margin-top: 6px; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 18px 0; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+    .btn {
+      cursor: pointer; border-radius: 10px; padding: 9px 14px; font-size: 13px; font-weight: 600;
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+    }
+    .btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn.green { background: var(--green); border-color: var(--green); color: #052e16; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-bottom: 14px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; }
+    .day-row {
+      display: flex; align-items: flex-start; gap: 10px; padding: 11px; border-radius: 10px;
+      background: var(--card2); border: 1px solid var(--border); cursor: pointer;
+    }
+    .day-row.done { opacity: 0.65; border-color: rgba(34,197,94,0.4); }
+    .hidden { display: none; }
+    .chat-box {
+      min-height: 240px; max-height: 360px; overflow-y: auto; padding: 12px; border-radius: 10px;
+      background: #090b10; border: 1px solid var(--border); display: flex; flex-direction: column; gap: 10px; margin: 12px 0;
+    }
+    .msg { padding: 10px 13px; border-radius: 10px; font-size: 14px; max-width: 88%; }
+    .msg.nico { align-self: flex-end; background: var(--primary); color: #fff; }
+    .msg.broker { align-self: flex-start; background: var(--card2); border: 1px solid var(--border); }
+    .msg.coach { align-self: flex-start; background: rgba(245,158,11,0.12); border: 1px solid rgba(245,158,11,0.35); color: #fde68a; font-size: 13px; }
+    select, input[type="text"] {
+      background: #090b10; border: 1px solid var(--border); color: var(--text); border-radius: 10px;
+      padding: 10px 12px; font-size: 13px;
+    }
+    pre {
+      background: #090b10; border: 1px solid var(--border); border-radius: 10px; padding: 12px;
+      white-space: pre-wrap; font-family: inherit; font-size: 13px; color: #e2e8f0; margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px;">
+      <div>
+        <div style="font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;">Entrenamiento Privado · 12/12 al 26/12/2026 (30 min/día)</div>
+        <h1>Entrenador de Inglés para Llamadas en Frío (EE. UU.)</h1>
+        <p class="sub">Practicá 15 días en voz alta contra brokers simulados de Miami y NY antes de arrancar llamadas reales el 27/12.</p>
+      </div>
+      <div class="card" style="margin:0;padding:10px 14px;">
+        <span style="font-size:12px;color:var(--muted);">Progreso:</span>
+        <strong id="prog-text" style="color:var(--green);margin-left:6px;">0/15 días</strong>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="btn active" data-t="voice">1. Simulador con Micrófono (IA en Vivo)</button>
+      <button class="btn" data-t="plan">2. Plan 15 Días (30 min/día)</button>
+      <button class="btn" data-t="scripts">3. Guiones y Respuestas a Objeciones</button>
+    </div>
+
+    <!-- TAB 1: VOICE COACH -->
+    <section id="tab-voice" class="tab-panel">
+      <div class="card">
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+            <label style="font-size:13px;color:var(--muted);">Escenario:</label>
+            <select id="scenario">
+              <option value="cold_opener">1. Primeros 15 seg (Broker atiende frío)</option>
+              <option value="objection_busy">2. Objeción: «Estoy ocupado, mandame mail»</option>
+              <option value="objection_team">3. Objeción: «Ya tengo agencia / equipo propio»</option>
+              <option value="objection_price">4. Objeción: «¿Cuánto cuesta esto?»</option>
+              <option value="discovery">5. Discovery &amp; Cierre a llamada / café en Miami</option>
+            </select>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn green" id="mic-btn">🎙 Hablar en inglés</button>
+            <button class="btn" id="reset-coach">Reiniciar charla</button>
+          </div>
+        </div>
+
+        <div class="chat-box" id="coach-log"></div>
+
+        <form id="coach-form" style="display:flex;gap:8px;">
+          <input id="coach-input" type="text" style="flex:1;" placeholder="Tocá «Hablar en inglés» arriba o escribí acá lo que dirías en la llamada..." />
+          <button class="btn active" type="submit">Enviar</button>
+        </form>
+        <p style="font-size:12px;color:var(--muted);margin-top:8px;">Tip: si Chrome no te pide permiso de micrófono acá, abrí la versión web segura en <strong>https://nicopeak.cloud/ai-demo/coach.html</strong> (mismo entrenador con HTTPS).</p>
+      </div>
+    </section>
+
+    <!-- TAB 2: 15 DAYS -->
+    <section id="tab-plan" class="tab-panel hidden">
+      <div class="card">
+        <h2 style="font-size:16px;margin-bottom:10px;">Checklist diario (12/12 al 26/12 — 30 minutos por día)</h2>
+        <div class="grid" id="days-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SCRIPTS -->
+    <section id="tab-scripts" class="tab-panel hidden">
+      <div class="grid">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:15px;">Guion A · Opener 45s (Inglés directo)</strong>
+            <button class="btn copy-sc" data-target="sc-a">Copiar</button>
+          </div>
+          <pre id="sc-a">Hey [Name], this is Nico — I know I am catching you out of the blue. Do you have 30 seconds?
+
+I saw your [Miami/NY] property videos. Quick question: when someone comments or DMs on your listings, are you capturing and qualifying them automatically in under 2 minutes, or is your team still doing it manually?
+
+I actually built a working AI concierge demo for [City] luxury brokers — zero pitch, can I text or email you the live 1-minute link so you can test it?</pre>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:15px;">Guion B · Miami Bilingüe (Spanglish / EN)</strong>
+            <button class="btn copy-sc" data-target="sc-b">Copiar</button>
+          </div>
+          <pre id="sc-b">Hola [Name], soy Nico — sé que te agarro sin aviso, ¿tenés 30 segundos? (Or in English if you prefer!)
+
+Vi tus videos de propiedades de lujo en Miami. Te hago una pregunta rápida: cuando te escriben por un penthouse en Instagram o YouTube, ¿ya tenés un sistema que los califica en menos de 2 minutos o los contestan a mano?
+
+Armé una demo en vivo en nicopeak.cloud/ai-demo — y justo viajo a Miami en febrero. ¿Te paso el link para que lo pruebes y si te sirve charlamos 10 min?</pre>
+        </div>
+      </div>
+
+      <div class="card">
+        <strong style="font-size:15px;">Respuestas rápidas a las 4 objeciones más comunes en EE. UU.</strong>
+        <div class="grid" style="margin-top:10px;">
+          <div class="day-row" style="cursor:default;flex-direction:column;">
+            <strong>«Just send me an email / I am busy»</strong>
+            <span style="font-size:12px;color:var(--muted);">"Totally fair — what is the best email so I send the live 30-second interactive demo instead of a boring PDF?"</span>
+          </div>
+          <div class="day-row" style="cursor:default;flex-direction:column;">
+            <strong>«We already have an agency»</strong>
+            <span style="font-size:12px;color:var(--muted);">"Love that — we don't replace your agency, we plug in an AI speed-to-lead layer so none of the leads they generate go cold after hours."</span>
+          </div>
+          <div class="day-row" style="cursor:default;flex-direction:column;">
+            <strong>«How much does it cost?»</strong>
+            <span style="font-size:12px;color:var(--muted);">"Depends on volume, most brokers start with a flat pilot between $500 and $1,500 once they see the demo working. Want to test it first?"</span>
+          </div>
+          <div class="day-row" style="cursor:default;flex-direction:column;">
+            <strong>«Why are you calling from Argentina?»</strong>
+            <span style="font-size:12px;color:var(--muted);">"I build AI systems remotely from Buenos Aires for US teams, and I'll actually be in Miami February 20–28 — happy to meet for a quick coffee."</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const WEBHOOK = "https://n8n.nicopeak.cloud/webhook/ai-demo-chat";
+    const DAYS = [
+      { d: 1, f: "12/12", t: "Opener x20 en voz alta", p: "Leé el Guion A 20 veces lento, marcando pausas después de 'out of the blue' y '30 seconds?'." },
+      { d: 2, f: "13/12", t: "Roleplay: 'I'm busy'", p: "15 rondas en el simulador con escenario 2 hasta responder calmo en <10 seg." },
+      { d: 3, f: "14/12", t: "Velocidad y tono relajado", p: "Grabate 5 min con el celular hablando 20% más lento. Escuchate y repetí." },
+      { d: 4, f: "15/12", t: "Objeción: 'Send an email'", p: "Practicá pedir el mejor mail + permiso para mandar la Demo IA Viva sin sonar ansioso." },
+      { d: 5, f: "16/12", t: "Test mitad de semana (10 llamadas)", p: "10 llamadas seguidas en el simulador mezclando escenario 1 y 2." },
+      { d: 6, f: "17/12", t: "Objeción: 'Ya tengo agencia'", p: "Dominá la frase 'we don't replace your agency, we plug in speed-to-lead'." },
+      { d: 7, f: "18/12", t: "Preguntas de calificación", p: "Practicá hacer 2 preguntas cortas sobre cómo capturan leads hoy en IG/YT." },
+      { d: 8, f: "19/12", t: "Hablar de plata sin trabarte", p: "Escenario 4: decir 'pilot between $500 and $1,500' con total naturalidad." },
+      { d: 9, f: "20/12", t: "Explicar la Demo IA en 20s", p: "Explicá qué hace nicopeak.cloud/ai-demo en 3 oraciones simples." },
+      { d: 10, f: "21/12", t: "Maratón de objeciones (30 min)", p: "20 min de voz continua cambiando entre escenarios 2, 3 y 4." },
+      { d: 11, f: "22/12", t: "Discovery real de 5 minutos", p: "Escenario 5 completo: diagnóstico + proponer 2 horarios concretos." },
+      { d: 12, f: "23/12", t: "Pitch café en Miami (20-28 feb)", p: "Practicá mencionar tu viaje a Miami sin sonar a turista, como reunión de negocio." },
+      { d: 13, f: "24/12", t: "Simulacro de llamada real (x5)", p: "5 llamadas completas de principio a fin pidiendo mail o Zoom." },
+      { d: 14, f: "25/12", t: "Pulido de pronunciación difícil", p: "Repasá palabras clave: 'luxury', 'concierge', 'qualify', 'automatically', 'schedule'." },
+      { d: 15, f: "26/12", t: "Ensayo general pre-lanzamiento", p: "Último chequeo: mañana 27/12 activamos número EE. UU. y arrancan llamadas en Miami." }
+    ];
+
+    let history = [];
+    const logEl = document.getElementById("coach-log");
+    const doneSet = new Set(JSON.parse(localStorage.getItem("np_coach_days") || "[]"));
+
+    function addMsg(cls, txt) {
+      const d = document.createElement("div");
+      d.className = "msg " + cls;
+      d.textContent = txt;
+      logEl.appendChild(d);
+      logEl.scrollTop = logEl.scrollHeight;
+    }
+
+    function speakEn(txt) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(txt);
+      u.lang = "en-US";
+      u.rate = 1.03;
+      window.speechSynthesis.speak(u);
+    }
+
+    function resetCoach() {
+      history = [];
+      logEl.innerHTML = "";
+      const sc = document.getElementById("scenario").value;
+      const starts = {
+        cold_opener: "Ring... *picks up* Yeah, hello? Who is this?",
+        objection_busy: "Listen, I'm heading into a showing right now, just shoot me an email.",
+        objection_team: "We already have an in-house social media person handling all of that.",
+        objection_price: "Okay, quick question before we talk — how much do you actually charge?",
+        discovery: "Interesting... so how does this AI follow-up actually plug into our Instagram and listings?"
+      };
+      const first = starts[sc] || starts.cold_opener;
+      addMsg("broker", first);
+      speakEn(first);
+    }
+
+    async function sendAttempt(txt) {
+      const clean = txt.trim();
+      if (!clean) return;
+      addMsg("nico", clean);
+      document.getElementById("coach-input").value = "";
+      const sc = document.getElementById("scenario").value;
+      try {
+        const res = await fetch(WEBHOOK, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain" },
+          body: JSON.stringify({ mode: "coach", scenario: sc, message: clean, history })
+        });
+        const data = await res.json();
+        const brep = data.broker_reply || "Alright, tell me more in 15 seconds.";
+        const tip = data.feedback_es || "Buen intento, seguí con tono tranquilo.";
+        const score = data.score || 7;
+        addMsg("broker", brep);
+        addMsg("coach", `Coach (${score}/10): ${tip}`);
+        speakEn(brep);
+        history.push({ role: "user", content: clean }, { role: "assistant", content: brep });
+      } catch (e) {
+        addMsg("coach", "Error conectando con el servidor de voz. Verificá tu conexión e intentá de nuevo.");
+      }
+    }
+
+    document.getElementById("coach-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      sendAttempt(document.getElementById("coach-input").value);
+    });
+    document.getElementById("scenario").addEventListener("change", resetCoach);
+    document.getElementById("reset-coach").addEventListener("click", resetCoach);
+
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const micBtn = document.getElementById("mic-btn");
+    if (!SR) {
+      micBtn.textContent = "🎙 Micrófono no soportado (usá Chrome)";
+      micBtn.disabled = true;
+    } else {
+      micBtn.addEventListener("click", () => {
+        const rec = new SR();
+        rec.lang = "en-US";
+        rec.interimResults = false;
+        micBtn.textContent = "🎙 Escuchando...";
+        rec.onresult = (ev) => {
+          micBtn.textContent = "🎙 Hablar en inglés";
+          sendAttempt(ev.results[0][0].transcript);
+        };
+        rec.onerror = () => { micBtn.textContent = "🎙 Hablar en inglés"; };
+        rec.onend = () => { micBtn.textContent = "🎙 Hablar en inglés"; };
+        rec.start();
+      });
+    }
+
+    function renderDays() {
+      document.getElementById("prog-text").textContent = `${doneSet.size}/15 días`;
+      document.getElementById("days-grid").innerHTML = DAYS.map(x => `
+        <label class="day-row ${doneSet.has(x.d) ? 'done' : ''}">
+          <input type="checkbox" data-d="${x.d}" ${doneSet.has(x.d) ? 'checked' : ''} style="margin-top:4px;" />
+          <div>
+            <div style="font-size:13px;font-weight:700;">Día ${x.d} (${x.f}) · ${x.t}</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:3px;">${x.p}</div>
+          </div>
+        </label>
+      `).join("");
+      document.querySelectorAll("#days-grid input").forEach(inp => {
+        inp.addEventListener("change", () => {
+          const d = Number(inp.dataset.d);
+          if (inp.checked) doneSet.add(d); else doneSet.delete(d);
+          localStorage.setItem("np_coach_days", JSON.stringify([...doneSet]));
+          renderDays();
+        });
+      });
+    }
+
+    document.querySelectorAll(".tabs .btn").forEach(b => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
+        document.getElementById("tab-" + b.dataset.t).classList.remove("hidden");
+        document.querySelectorAll(".tabs .btn").forEach(x => x.classList.toggle("active", x === b));
+      });
+    });
+
+    document.querySelectorAll(".copy-sc").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const txt = document.getElementById(btn.dataset.target).textContent;
+        navigator.clipboard.writeText(txt);
+        btn.textContent = "¡Copiado!";
+        setTimeout(() => btn.textContent = "Copiar", 1400);
+      });
+    });
+
+    renderDays();
+    resetCoach();
+  </script>
+</body>
+</html>
