@@ -142,5 +142,8 @@
 
 <footer><div class="container"><p class="slogan">It was never about fitting in, but about reaching the peak.</p><p class="foot-row"><span>Nico Peak</span><a href="privacy/">Privacy</a><a href="mailto:nico@nicopeak.cloud">nico@nicopeak.cloud</a></p></div></footer>
 <script>const v = document.querySelector(".screen video"); v?.addEventListener("play", () => v.parentElement.classList.add("playing")); document.querySelector("button.play-mark")?.addEventListener("click", () => v.play());</script>
+<script>(()=>{const u='https://crm.nicopeak.cloud/api/web';let r='';try{r=new URL(document.referrer).hostname}catch{}
+const s=e=>navigator.sendBeacon?.(u,JSON.stringify({evento:e,pagina:location.pathname,origen:r}));s('vista');
+document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;if(a.href.includes('cal.com'))s('agendar');else if(a.href.startsWith('tel:'))s('llamar_demo')})})();</script>
 </body>
 </html>

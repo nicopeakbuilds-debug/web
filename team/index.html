@@ -183,5 +183,8 @@ form.addEventListener("submit", async e => {
   btn.disabled = false;
 });
 </script>
+<script>(()=>{const u='https://crm.nicopeak.cloud/api/web';let r='';try{r=new URL(document.referrer).hostname}catch{}
+const s=e=>navigator.sendBeacon?.(u,JSON.stringify({evento:e,pagina:location.pathname,origen:r}));s('vista');
+document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;if(a.href.includes('cal.com'))s('agendar');else if(a.href.startsWith('tel:'))s('llamar_demo')})})();</script>
 </body>
 </html>

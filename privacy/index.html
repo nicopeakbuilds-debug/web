@@ -21,10 +21,14 @@
 <section><div class="container split"><h2>Who we are</h2><p class="lead">Nico Peak runs nicopeak.cloud. For anything about your data, email <a href="mailto:nico@nicopeak.cloud">nico@nicopeak.cloud</a>.</p></div></section>
 <section><div class="container split"><h2>What you give us</h2><p class="lead">Messages you type into the demo chat; what you send through our forms (for clinics: name, clinic and contact; for caller applications: name, country, email, WhatsApp, English level, experience, hours, an optional link and notes); and bookings you make with us.</p></div></section>
 <section><div class="container split"><h2>Demo phone line</h2><p class="lead">Calls to the demo line are answered by an AI and may be recorded and transcribed. It is a demo: do not share real patient or health information.</p></div></section>
+<section><div class="container split"><h2>Visit counts</h2><p class="lead">We count page visits and clicks on the booking and demo-line buttons, by day, page and the site you came from. This count uses no cookies and does not store your IP address.</p></div></section>
 <section><div class="container split"><h2>Visitor identification</h2><p class="lead">We use RB2B, a data partner that uses cookies and similar technologies to link your visit to information such as your name, work email or professional profile. RB2B may use this data in its own database, which can be considered a sale or sharing under some state laws. You can opt out at <a href="https://app.retention.com/optout/">app.retention.com/optout</a>. We do not currently respond to browser Do Not Track signals.</p></div></section>
 <section><div class="container split"><h2>Who processes it</h2><p class="lead">GitHub Pages hosts the site. Our automation server, AI model providers (for demo replies), ElevenLabs (demo phone line), Cal.com (bookings), Telegram (our internal alerts), Google Fonts (fonts) process data needed to run these services.</p></div></section>
 <section><div class="container split"><h2>How long we keep it</h2><p class="lead">As long as we need it for the reason you gave it, or until you ask us to delete it. You can ask to see, correct or delete your data at any time.</p></div></section>
 </main>
 <footer><div class="container"><p class="slogan">It was never about fitting in, but about reaching the peak.</p><p class="foot-row"><span>Nico Peak</span><a href="/privacy/">Privacy</a><a href="mailto:nico@nicopeak.cloud">nico@nicopeak.cloud</a></p></div></footer>
+<script>(()=>{const u='https://crm.nicopeak.cloud/api/web';let r='';try{r=new URL(document.referrer).hostname}catch{}
+const s=e=>navigator.sendBeacon?.(u,JSON.stringify({evento:e,pagina:location.pathname,origen:r}));s('vista');
+document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;if(a.href.includes('cal.com'))s('agendar');else if(a.href.startsWith('tel:'))s('llamar_demo')})})();</script>
 </body>
 </html>
