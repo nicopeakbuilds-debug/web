@@ -121,15 +121,21 @@
       <ul><li>Every inquiry answered in under a minute</li><li>AI receptionist for missed calls</li><li>Follow-up to your old list</li><li>Alerts and a report every day</li><li>Full refund if fewer than 3 consultations are booked</li></ul>
       <div class="actions"><a class="btn" href="start/?plan=pilot">Start the pilot</a></div>
     </div>
-    <div class="plan">
+    <div class="plan" id="founder">
       <h3>Founder</h3>
-      <p class="price">$800 <small>a month</small></p>
-      <p class="plan-sub">+ $1,600 one-time setup. Month to month: cancel any time before your next payment.</p>
+      <div class="seg" role="radiogroup" aria-label="Billing">
+        <button type="button" role="radio" aria-checked="true" data-t="1">Monthly</button>
+        <button type="button" role="radio" aria-checked="false" data-t="6">6 months <em>save 12%</em></button>
+        <button type="button" role="radio" aria-checked="false" data-t="12">12 months <em>save 29%</em></button>
+      </div>
+      <div data-p="1"><p class="price">$800 <small>a month</small></p><p class="plan-sub">+ $1,600 one-time setup. Month to month: cancel any time before your next payment.</p></div>
+      <div data-p="6" hidden><p class="price">$5,600 <small>once, 6 months</small></p><p class="plan-sub">$1,600 setup + 5 months. The 6th month is free. $5,880 by card.</p></div>
+      <div data-p="12" hidden><p class="price">$8,000 <small>once, 12 months</small></p><p class="plan-sub">No setup fee and 2 months free: you save $3,200. $8,400 by card.</p></div>
       <ul><li>Everything in the pilot, running every day</li><li>Texts to patients who gave permission, once registered in your clinic’s name</li><li>Changes to answers and prices when you need them</li><li>Founder price, kept while you stay</li></ul>
-      <div class="actions"><a class="btn btn-quiet" href="start/?plan=founder">Skip the pilot</a></div>
+      <div class="actions"><a class="btn btn-quiet" id="founder-go" href="start/?plan=founder">Skip the pilot</a></div>
     </div>
   </div>
-  <p class="note">If your clinic bills insurance electronically, book a call first: HIPAA needs other software, billed separately.</p>
+  <p class="note">6 and 12 months are paid up front; prices shown are by bank transfer. Full refund in the first 30 days. If you need HIPAA (your clinic bills insurance electronically), book a call first: it needs other software, billed separately.</p>
   <p class="seats">I’m taking 5 clinics for January.</p>
   <div class="actions"><a class="btn" href="https://cal.com/nicolas-lopez-5qfq9x/15min" target="_blank" rel="noopener">Book a 15-minute call</a></div>
 </section>
@@ -144,6 +150,7 @@
       <details><summary>Do you text or call old leads?</summary><p>During the pilot, old leads get email only, and only where you have permission. Texting needs a carrier registration in your clinic&rsquo;s name that takes a few weeks, so we start it only if you continue. Replying STOP ends any message. Old leads are never called with an AI voice.</p></details>
       <details><summary>What happens after 7 days?</summary><p>Nothing renews by itself. If you want to continue, you move to the Founder plan: $1,600 setup and $800 a month, month to month.</p></details>
       <details><summary>Do you work with clinics outside the US?</summary><p>Yes, also in the UK, Canada, Australia, Ireland and New Zealand. Same pilot, priced in US dollars. Before we start, we check which privacy law applies to your clinic, such as UK GDPR, GDPR, PIPEDA or the Privacy Act.</p></details>
+      <details><summary>Is there a discount for paying ahead?</summary><p>Yes. 6 months: the 6th month is free ($5,600). 12 months: no setup fee and 2 months free ($8,000, you save $3,200). Paid up front by bank transfer; by card it costs 5% more. Full refund in the first 30 days. After that, if you leave early, the time you used is charged at the monthly price and you get the rest back.</p></details>
       <details><summary>Can I buy without a call?</summary><p>Yes. Pick a plan, fill in six fields and pay. I email you within one business day to start your setup.</p></details>
       <details><summary>How do I pay?</summary><p>By card, through a secure payment link, or by bank transfer (ACH). You pick on the order page. The pilot is paid before day one; if fewer than 3 consultations are booked in the 7 days, the full amount goes back to you.</p></details>
     </div>
@@ -163,6 +170,10 @@
 </main>
 
 <footer><div class="container"><p class="slogan">It was never about fitting in, but about reaching the peak.</p><p class="foot-row"><span>Nico Peak</span><a href="terms/">Terms</a><a href="privacy/">Privacy</a><a href="mailto:nico@nicopeak.cloud">nico@nicopeak.cloud</a></p></div></footer>
+<script>(()=>{const f=document.getElementById("founder");if(!f)return;const go=document.getElementById("founder-go");
+f.querySelectorAll("[data-t]").forEach(b=>b.addEventListener("click",()=>{const t=b.dataset.t;
+f.querySelectorAll("[data-t]").forEach(x=>x.setAttribute("aria-checked",x===b));
+f.querySelectorAll("[data-p]").forEach(x=>x.hidden=x.dataset.p!==t);go.href="start/?plan=founder"+(t==="1"?"":t)}))})();</script>
 <script>const v = document.querySelector(".screen video"); v?.addEventListener("play", () => v.parentElement.classList.add("playing")); document.querySelector("button.play-mark")?.addEventListener("click", () => v.play());</script>
 <script>(()=>{const u='https://crm.nicopeak.cloud/api/web';let r='';try{r=new URL(document.referrer).hostname}catch{}
 const s=e=>navigator.sendBeacon?.(u,JSON.stringify({evento:e,pagina:location.pathname,origen:r}));s('vista');

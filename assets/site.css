@@ -219,3 +219,14 @@ fieldset.field legend { font-size: var(--text-sm); color: var(--color-ink-2); ma
 .opts label:has(input:checked) { border-color: var(--color-ink); background: var(--color-paper-2); }
 .opts input[type=radio] { width: 20px; height: 20px; min-height: 0; padding: 0; margin: 0; flex: none; accent-color: var(--color-accent); }
 @media (max-width: 40rem) { .plans { grid-template-columns: minmax(0, 1fr); } }
+.seg { display: flex; flex-wrap: wrap; gap: var(--space-2xs); padding: var(--space-3xs); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-pill); align-self: flex-start; }
+.seg button { min-height: 40px; padding: 0 var(--space-md); border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--color-ink-2); font: inherit; font-size: var(--text-sm); cursor: pointer; }
+.seg button em { font-style: normal; color: var(--color-muted); margin-left: var(--space-3xs); }
+.seg button[aria-checked="true"] { background: var(--color-ink); color: var(--color-paper); }
+.seg button[aria-checked="true"] em { color: var(--color-paper); opacity: .7; }
+[data-p][hidden] { display: none; }
+@media (max-width: 40rem) {
+  .seg { display: grid; grid-template-columns: repeat(3, 1fr); align-self: stretch; border-radius: var(--radius-card); }
+  .seg button { padding: var(--space-2xs); line-height: 1.25; border-radius: calc(var(--radius-card) - 4px); }
+  .seg button em { display: block; margin: 0; }
+}

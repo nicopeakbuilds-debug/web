@@ -25,7 +25,9 @@
     <form id="form">
       <fieldset class="field wide"><legend>Plan</legend><div class="opts">
         <label><input type="radio" name="plan" value="piloto" checked> Pilot: $530</label>
-        <label><input type="radio" name="plan" value="fundador"> Founder: $1,600 setup + $800/month</label>
+        <label><input type="radio" name="plan" value="fundador"> Founder monthly: $1,600 setup + $800/month</label>
+        <label><input type="radio" name="plan" value="fundador6"> Founder 6 months: <span data-precio="fundador6">$5,600</span></label>
+        <label><input type="radio" name="plan" value="fundador12"> Founder 12 months: <span data-precio="fundador12">$8,000</span></label>
       </div></fieldset>
       <div class="field"><label for="clinica">Clinic name</label><input id="clinica" name="clinica" autocomplete="organization" maxlength="120" required></div>
       <div class="field"><label for="web">Clinic website</label><input id="web" name="web" inputmode="url" placeholder="yourclinic.com" maxlength="120" required></div>
@@ -36,7 +38,7 @@
       <fieldset class="field wide"><legend>How you pay</legend><div class="opts">
         <label><input type="radio" name="pago" value="tarjeta" checked> Card (secure payment link)</label>
         <label><input type="radio" name="pago" value="ach"> Bank transfer (ACH)</label>
-      </div></fieldset>
+      </div><small id="ahorro"></small></fieldset>
       <label class="check"><input type="checkbox" required><span>I agree to the <a href="/terms/" target="_blank">terms</a>.</span></label>
       <div class="visually-hidden" aria-hidden="true"><label for="empresa">Company</label><input id="empresa" name="empresa" tabindex="-1" autocomplete="off"></div>
       <button class="btn" type="submit" id="enviar">Continue to payment</button>
@@ -55,16 +57,25 @@ const CALL = "https://cal.com/nicolas-lopez-5qfq9x/15min";
 const PLANES = {
   piloto: ["Start the pilot.", "$530 once. Live within 3 business days of getting your details. Full refund if fewer than 3 consultations are booked in 7 days."],
   fundador: ["Start the Founder plan.", "$1,600 one-time setup today. $800 a month from the day it goes live, month to month: cancel any time before your next payment."],
+  fundador6: ["Founder, 6 months.", "$1,600 setup + 5 months, the 6th month free. Paid up front. Full refund in the first 30 days."],
+  fundador12: ["Founder, 12 months.", "No setup fee and 2 months free: you save $3,200. Paid up front. Full refund in the first 30 days."],
 };
+// Precio por transferencia y con tarjeta (los planes largos tienen descuento por transferencia).
+const PRECIO = { piloto: [530, 530], fundador: [1600, 1600], fundador6: [5600, 5880], fundador12: [8000, 8400] };
+const usd = n => "$" + n.toLocaleString("en-US");
 const f = document.getElementById("form"), st = document.getElementById("status"), btn = document.getElementById("enviar");
 const plan = () => f.plan.value;
 function pintar() {
   const [h, p] = PLANES[plan()];
   document.getElementById("titulo").textContent = h;
   document.getElementById("resumen").textContent = p;
+  const [ach, card] = PRECIO[plan()], tarjeta = f.pago.value === "tarjeta";
+  document.querySelectorAll("[data-precio]").forEach(s => s.textContent = usd(PRECIO[s.dataset.precio][tarjeta ? 1 : 0]));
+  document.getElementById("ahorro").textContent = card > ach ? (tarjeta ? `By card: ${usd(card)}. By bank transfer: ${usd(ach)}.` : `You save ${usd(card - ach)} paying by bank transfer.`) : "";
 }
-if (new URLSearchParams(location.search).get("plan") === "founder") f.plan.value = "fundador";
-f.querySelectorAll("[name=plan]").forEach(r => r.addEventListener("change", pintar));
+const pedido = new URLSearchParams(location.search).get("plan") || "";
+if (pedido.startsWith("founder")) f.plan.value = "fundador" + pedido.slice(7);
+f.querySelectorAll("[name=plan], [name=pago]").forEach(r => r.addEventListener("change", pintar));
 pintar();
 f.seguros.addEventListener("change", () => {
   const llamar = f.seguros.value === "si" || f.seguros.value === "nose";
