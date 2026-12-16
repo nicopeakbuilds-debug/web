@@ -120,7 +120,7 @@
   <div class="split">
     <div>
       <h2><span lang="en">Apply for a seat</span><span lang="es">Postúlate</span></h2>
-      <p class="lead"><span lang="en">We read every application and reply by WhatsApp or email.</span><span lang="es">Leemos cada postulación y respondemos por WhatsApp o mail.</span></p>
+      <p class="lead"><span lang="en">We listen to every voice note and reply by email within 48 hours. If you move forward, you get a link to a short online training.</span><span lang="es">Escuchamos cada audio y respondemos por mail en 48 horas. Si sigues, recibes un link a un entrenamiento online corto.</span></p>
       <p class="fine"><span lang="en">We use your details to review your application and, if you join, to work with you. Email nico@nicopeak.cloud to delete them. <a href="/privacy/">Privacy policy</a>.</span><span lang="es">Usamos tus datos para revisar tu postulación y, si entras, para trabajar contigo. Escribe a nico@nicopeak.cloud para borrarlos. <a href="/privacy/">Política de privacidad</a>.</span></p>
     </div>
     <form id="form">
@@ -131,7 +131,11 @@
       <div class="field"><label for="english"><span lang="en">Spoken English level</span><span lang="es">Nivel de inglés hablado</span></label><select id="english" name="english" required><option value=""></option><option>B1</option><option>B2</option><option>C1</option><option>C2</option><option value="Native">Native / Nativo</option></select></div>
       <div class="field"><label for="experience"><span lang="en">Years of cold calling</span><span lang="es">Años haciendo llamadas en frío</span></label><select id="experience" name="experience" required><option value=""></option><option>0</option><option value="&lt;1">&lt; 1</option><option>1-3</option><option>3+</option></select></div>
       <div class="field"><label for="hours"><span lang="en">Hours a day you can call</span><span lang="es">Horas por día que puedes llamar</span></label><input id="hours" name="hours" type="number" min="1" max="12" inputmode="numeric" required></div>
-      <div class="field"><label for="audio"><span lang="en">Link to a 60-second voice note in English</span><span lang="es">Link a un audio de 60 segundos en inglés</span></label><input id="audio" name="audio" type="url" placeholder="https://" maxlength="300"><small><span lang="en">Optional, but it helps a lot. Vocaroo or Drive.</span><span lang="es">Opcional, pero ayuda mucho. Vocaroo o Drive.</span></small></div>
+      <div class="field"><label for="schedule"><span lang="en">When can you call?</span><span lang="es">¿En qué horario puedes llamar?</span></label><select id="schedule" name="schedule" required><option value=""></option><option value="us">US business hours</option><option value="au">Australia / New Zealand business hours</option><option value="uk">UK / Ireland business hours</option></select></div>
+      <div class="field wide"><label><span lang="en">60-second voice note in English: “Why would a business owner give you 1 minute?”</span><span lang="es">Audio de 60 segundos en inglés: «Why would a business owner give you 1 minute?»</span></label>
+        <div class="rec"><button type="button" class="btn btn-quiet" id="rec"><span lang="en">Record</span><span lang="es">Grabar</span></button><span id="recinfo" class="fine"></span></div>
+        <audio id="recplay" controls hidden style="width:100%;margin-top:8px"></audio>
+        <small><span lang="en">Or upload a file:</span><span lang="es">O sube un archivo:</span> <input id="audiofile" type="file" accept="audio/*" style="min-height:0;border:0;padding:0;width:auto"></small></div>
       <div class="field wide"><label for="about"><span lang="en">Anything we should know</span><span lang="es">Algo que tengamos que saber</span></label><textarea id="about" name="about" rows="3" maxlength="800"></textarea></div>
       <label class="check"><input type="checkbox" required><span><span lang="en">I’m 18 or older and I understand this is commission only, with no base pay.</span><span lang="es">Soy mayor de 18 y entiendo que es solo a comisión, sin sueldo fijo.</span></span></label>
       <div class="visually-hidden" aria-hidden="true"><label for="company">Company</label><input id="company" name="company" tabindex="-1" autocomplete="off"></div>
@@ -146,7 +150,7 @@
 <footer><div class="container"><p class="slogan">It was never about fitting in, but about reaching the peak.</p><p class="foot-row"><span>Nico Peak</span><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="mailto:nico@nicopeak.cloud">nico@nicopeak.cloud</a></p></div></footer>
 
 <script>
-const WEBHOOK = "https://n8n.nicopeak.cloud/webhook/team-apply-6c1f0e9b2d";
+const CRM = "https://crm.nicopeak.cloud/api/team";
 const root = document.documentElement;
 const params = new URLSearchParams(location.search);
 function setLang(l) {
@@ -160,26 +164,49 @@ setLang(params.get("lang") || (navigator.language.startsWith("es") ? "es" : "en"
 const MSG = {
   sending: { en: "Sending…", es: "Enviando…" },
   ok: { en: "Application sent. We’ll write to you soon.", es: "Postulación enviada. Te escribimos pronto." },
-  error: { en: "It didn’t send. Email nico@nicopeak.cloud instead.", es: "No se pudo enviar. Escríbenos a nico@nicopeak.cloud." }
+  error: { en: "It didn’t send. Email nico@nicopeak.cloud instead.", es: "No se pudo enviar. Escríbenos a nico@nicopeak.cloud." },
+  noaudio: { en: "Please record or upload your 60-second voice note.", es: "Por favor graba o sube tu audio de 60 segundos." },
+  audiofail: { en: "Your details arrived but the audio didn’t upload. Press Send again to retry the audio.", es: "Tus datos llegaron pero el audio no subió. Presiona Enviar de nuevo para reintentar el audio." },
+  rec: { en: "Recording… press again to stop (60 s max).", es: "Grabando… presiona de nuevo para parar (máx. 60 s)." },
+  mic: { en: "We couldn’t use the microphone. Upload a file instead.", es: "No pudimos usar el micrófono. Sube un archivo." }
 };
+// Audio: grabado en el navegador o archivo. Se manda en dos pasos (datos y después el audio) con text/plain para no necesitar preflight de CORS.
+let audio = null, grab = null, trozos = [], corta = null, token = null;
+const recBtn = document.getElementById("rec"), recInfo = document.getElementById("recinfo"), recPlay = document.getElementById("recplay");
+function ponerAudio(blob) { audio = blob; recPlay.src = URL.createObjectURL(blob); recPlay.hidden = false; }
+recBtn.addEventListener("click", async () => {
+  if (grab && grab.state === "recording") { grab.stop(); return; }
+  try {
+    const flujo = await navigator.mediaDevices.getUserMedia({ audio: true });
+    trozos = []; grab = new MediaRecorder(flujo);
+    grab.ondataavailable = e => trozos.push(e.data);
+    grab.onstop = () => { clearTimeout(corta); flujo.getTracks().forEach(t => t.stop()); recInfo.textContent = ""; ponerAudio(new Blob(trozos, { type: grab.mimeType || "audio/webm" })); };
+    grab.start(); recInfo.textContent = MSG.rec[root.dataset.lang]; corta = setTimeout(() => grab.state === "recording" && grab.stop(), 62000);
+  } catch (err) { recInfo.textContent = MSG.mic[root.dataset.lang]; }
+});
+document.getElementById("audiofile").addEventListener("change", e => { if (e.target.files[0]) ponerAudio(e.target.files[0]); });
 const form = document.getElementById("form");
 const status = document.getElementById("status");
-form.querySelector("button").disabled = false;
+form.querySelector("button[type=submit]").disabled = false;
 form.addEventListener("submit", async e => {
   e.preventDefault();
-  const btn = form.querySelector("button");
+  const btn = form.querySelector("button[type=submit]");
   btn.disabled = true; delete status.dataset.state; status.textContent = MSG.sending[root.dataset.lang];
-  let ok = false;
+  let ok = false, msg = "error", srv = "";
+  if (!audio) { status.dataset.state = "error"; status.textContent = MSG.noaudio[root.dataset.lang]; btn.disabled = false; return; }
   try {
-    const data = Object.fromEntries(new FormData(form));
-    data.lang = root.dataset.lang;
-    data.ref = params.get("ref") || "";
-    const res = await fetch(WEBHOOK, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(data), signal: AbortSignal.timeout(20000) });
-    ok = res.ok && (await res.json()).ok === true;
-  } catch (err) {}
+    if (!token) {
+      const data = Object.fromEntries(new FormData(form));
+      delete data.audiofile; data.lang = root.dataset.lang; data.ref = params.get("ref") || "";
+      const res = await fetch(CRM + "/postular", { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(data), signal: AbortSignal.timeout(20000) });
+      const j = await res.json(); if (!res.ok || !j.ok) throw new Error(j.error || "x"); token = j.token;
+    }
+    const up = await fetch(CRM + "/audio/" + token + "?tipo=" + encodeURIComponent(audio.type || "audio/webm"), { method: "POST", headers: { "Content-Type": "text/plain" }, body: new Blob([audio], { type: "text/plain" }), signal: AbortSignal.timeout(60000) });
+    if (!up.ok) throw new Error("audio"); ok = true;
+  } catch (err) { if (token) msg = "audiofail"; else if (/^[A-Z].{10,}/.test(err.message) && !/fetch|abort|timeout|signal/i.test(err.message)) srv = err.message; }
   status.dataset.state = ok ? "ok" : "error";
-  status.textContent = MSG[ok ? "ok" : "error"][root.dataset.lang];
-  if (ok) form.reset();
+  status.textContent = srv || MSG[ok ? "ok" : msg][root.dataset.lang];
+  if (ok) { form.reset(); audio = null; token = null; recPlay.hidden = true; }
   btn.disabled = false;
 });
 </script>
