@@ -35,6 +35,15 @@
       box.replaceChildren(v); box.classList.add("live");
     } catch {}
   });
+  // Entrada suave: los bloques aparecen al llegar a la pantalla (solo con JS y sin "reducir movimiento").
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
+    document.querySelectorAll("main :is(.card,.plan,.cal > li,.perks > *,.rows > li,.gets > div,.two > div,.pay,details,.video,.proof > *)").forEach((n, i) => {
+      if (n.closest("#quiz")) return;
+      n.classList.add("rv"); n.style.setProperty("--d", (i % 4) * 70 + "ms"); io.observe(n);
+    });
+    window.NP_REVEAL = () => document.querySelectorAll(".rv").forEach(n => n.classList.add("in"));
+  }
   // Conteo de visitas del CRM.
   const u = "https://crm.nicopeak.cloud/api/web";
   let r = ""; try { r = new URL(document.referrer).hostname; } catch {}

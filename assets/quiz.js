@@ -184,16 +184,11 @@
     frame([bar((i + 1) / (act.length + 1) * 100), h, sub, form]); fn.focus({ preventScroll: true });
   }
 
-  async function listo(j, body) {
-    let numero = ""; try { numero = String((await (await fetch("https://crm.nicopeak.cloud/api/config")).json()).whatsapp_ventas || "").replace(/\D/g, ""); } catch {}
+  function listo(j, body) {
     const h = el("h2", "q-sys-h", "Saved."); const ul = el("ul", "q-sys");
-    const add = (t, d, extra) => { const li = el("li"); li.append(el("b", "", t), el("span", "", d)); if (extra) li.append(extra); ul.append(li); };
-    if (numero) {
-      const a = el("a", "btn", "Open WhatsApp"); a.target = "_blank"; a.rel = "noopener";
-      a.href = `https://wa.me/${numero}?text=` + encodeURIComponent(`Hi! I'm ${body.nombre} from ${body.empresa}. Ref ${j.ref}`);
-      add("Open WhatsApp", "Send the message that is ready for you and we pick it up from there.", a);
-    }
-    add("We’ll send you the link", body.email ? `We emailed your link to ${body.email}. Open it on any device to finish.` : "We’ll send you your link so you can finish on any device.");
+    const add = (t, d) => { const li = el("li"); li.append(el("b", "", t), el("span", "", d)); ul.append(li); };
+    if (body.whatsapp) add("We’ll message you on WhatsApp", `We’ll write to ${body.whatsapp} so you can pick up where you left off.`);
+    if (body.email) add("We’ll send you the link", `We emailed your link to ${body.email}. Open it on any device to finish.`);
     root.replaceChildren(bar(100), h, el("p", "q-sub", `Your reference is ${j.ref}.`), ul);
     root.scrollIntoView({ block: "start", behavior: "smooth" });
   }
