@@ -53,6 +53,16 @@ def blk(inner, cls="blk"): return f'<section class="{cls}"><div class="wrap">\n{
 def title_block(h1, lead=None):
     return f'<section class="hero"><div class="wrap"><h1>{h1}</h1>' + (f'<p class="lead">{lead}</p>' if lead else '') + '</div></section>'
 
+def coming(slug):
+    trades = RUBROS[slug]["nicho"] in ("roofing", "hvac", "plumbing")
+    items = ([("transfer", "Live emergency transfer", "Urgent calls ring your on-call phone.")] if trades else []) + [
+        ("callback", "60-second callback", "New web leads get a call within a minute."),
+        ("sms", "Missed-call text-back", "Texts the caller right after a missed call."),
+        ("software", "Connects to your software", "Works with Jobber, Housecall Pro and ServiceTitan." if trades else "Syncs with your scheduling software."),
+        ("dm", "Instagram and Facebook DMs", "Answers the messages sent to your pages.")]
+    lis = "".join(f'<li><div class="coming-top">{ic(i, "ic")}<h3>{t}</h3><span class="chip">Coming soon</span></div><p>{x}</p></li>' for i, t, x in items)
+    return blk(f'<h2>What we are building next.</h2><ul class="coming c{len(items)}">{lis}</ul><p class="fine">Not included today. You are never charged for features that are not live yet.</p>')
+
 def spots(slug):
     if slug in ("hvac", "plumbing"):
         return '<p class="spots"><i></i><span>We take a limited number of pilots each month</span></p>'
@@ -105,7 +115,8 @@ def build_rubro(slug, r):
     parts = [title_block("Pricing.", None),
              blk(f'<h2>{get_h2(pt)}</h2>' + two_icons(drop_h2(pt))),
              blk(f'<h2>{get_h2(pl)}</h2>' + drop_h2(pl)),
-             blk(f'<div class="actions">{book_btn(slug, "btn")}</div>', "blk pad-s")]
+             coming(slug),
+             blk(f'<div class="actions">{book_btn(slug, "btn btn-alt")}</div>', "blk pad-s")]
     write(base + "pricing/", sticky(page(head(f"Pricing | Nico Peak for {label.lower()}", f"The 7-day pilot ({price}) and the Founder plan, with the full refund guarantee.", base + "pricing/"), slug, "pricing", "\n".join(parts)), slug))
     # --- FAQ ---
     fq = clean(unwrap(d["faq"]), slug)
@@ -155,8 +166,34 @@ def refresh_hand():
         if fm: t = t.replace(fm.group(0), footer(slug, trades_row=os.path.abspath(f) != os.path.abspath(os.path.join(ROOT, "index.html"))))
         if t != old: open(f, "w", encoding="utf8", newline="").write(t)
 
+HL = [  # (texto del titulo, frase clave en lima)
+ ("I build AI receptionists that answer every call.", "every call."),
+ ("A missed call can cost you a roof.", "cost you a roof."), ("A missed call can cost you a furnace job.", "cost you a furnace job."),
+ ("A missed call can cost you a burst-pipe job.", "cost you a burst-pipe job."), ("A missed call can cost you a consultation.", "cost you a consultation."),
+ ("One missed call can be a $7,000 to $15,000 patient.", "a $7,000 to $15,000 patient."),
+ ("How it works.", "it works."), ("Pricing.", "Pricing."), ("Questions owners ask.", "owners ask."),
+ ("Ask it what your patients ask.", "your patients ask."), ("Ask it what your customers ask.", "your customers ask."), ("Start the pilot.", "the pilot."),
+ ("Get paid when they pay.", "Get paid when they pay."), ("Earn 15% of what the client pays.", "Earn 15% of what the client pays."),
+ ("Cobra cuando pagan.", "Cobra cuando pagan."), ("Cobra el 15% de lo que paga el cliente.", "Cobra el 15% de lo que paga el cliente."),
+]
+def highlight_titles():
+    """Pone en lima la frase clave de cada titulo h1 (idempotente)."""
+    import glob
+    for f in glob.glob(os.path.join(ROOT, "**/index.html"), recursive=True):
+        if any(x in f for x in ("_build", "node_modules")): continue
+        t = open(f, encoding="utf8").read(); old = t
+        def one(m):
+            seg = m.group(0)
+            for _, key in HL:
+                if key in seg and f'<span class="hl">{key}' not in seg:
+                    seg = seg.replace(key, f'<span class="hl">{key}</span>', 1)
+            return seg
+        t = re.sub(r'<h1[^>]*>.*?</h1>', one, t, flags=re.S)
+        if t != old: open(f, "w", encoding="utf8", newline="").write(t)
+
 if __name__ == "__main__":
     for s, r in RUBROS.items(): build_rubro(s, r)
     build_general()
     refresh_hand()
+    highlight_titles()
     print("listo")

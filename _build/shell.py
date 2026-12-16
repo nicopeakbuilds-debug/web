@@ -38,6 +38,11 @@ def icons():
      "playsolid": '<path d="M8 5v14l11-7z"/>',
      "menu": '<path d="M4 8h16M4 16h16"/>',
      "arrow": '<path d="M5 12h14M13 6l6 6-6 6"/>',
+     "transfer": '<path d="M3 12h12M11 7l5 5-5 5"/><rect x="19" y="5" width="2.5" height="14" rx="1"/>',
+     "callback": '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/><path d="M15 3a6 6 0 0 1 6 6"/>',
+     "sms": '<path d="M4 5h16v11H10l-4 4v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/>',
+     "software": '<path d="M9 7H7a4 4 0 0 0 0 8h2M15 7h2a4 4 0 0 1 0 8h-2M8 11h8"/>',
+     "dm": '<path d="M4 4h11v8H9l-3 3v-3H4z"/><path d="M19 9v8h-2v3l-3-3H9"/>',
     }
     return '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>' + "".join(
         f'<symbol id="i-{k}" viewBox="0 0 24 24">{v}</symbol>' for k, v in P.items()) + '</defs></svg>'
@@ -70,7 +75,7 @@ def header(slug=None, current=None):
         home = f"/{slug}/"
     else:
         links = ""
-        right = f'<a class="btn" href="{YT}" target="_blank" rel="noopener">Watch on YouTube</a>'
+        right = f'<a class="btn btn-alt" href="{YT}" target="_blank" rel="noopener">Watch on YouTube</a>'
         home = "/"
     menu = "" if not links else f'<details class="menu"><summary aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary><nav class="menu-links" aria-label="Menu">{links}</nav></details>'
     return (f'<!--shell:header--><header class="nav"><a class="wordmark" href="{home}">{MARK}Nico Peak</a>'
