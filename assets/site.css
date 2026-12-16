@@ -3,7 +3,7 @@
   --bg: #07080a; --ink: #f4f5f2; --ink2: #b9bdc4; --muted: #868b94; --dis: #4b5058;
   --lime: #c4f25a; --lime-h: #d4f77e; --lime-p: #a8d63c; --lime-ink: #0c1400; --lime-grad: linear-gradient(180deg, #c4f25a, #86d61f); --chip-bg: rgb(196 242 90 / .10); --chip-bd: rgb(196 242 90 / .35);
   --g1: #0e1013; --g2: #15181c; --g3: #1d2126; --coral: #ff6b6b; --amber: #ffb547;
-  --glass: linear-gradient(160deg, var(--g2), var(--g1));
+  --sheen: radial-gradient(120% 70% at 0 0, rgb(255 255 255 / .07), transparent 62%); --glass: var(--sheen), linear-gradient(160deg, rgb(21 24 28 / .64), rgb(14 16 19 / .5)); --glass-hi: var(--sheen), linear-gradient(160deg, rgb(29 33 38 / .74), rgb(21 24 28 / .6)); --blur: blur(12px) saturate(1.15);
   --line: rgb(255 255 255 / .10); --line2: rgb(255 255 255 / .18);
   --err: var(--coral); --ok: var(--lime); --loss: var(--coral);
   --font: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -44,7 +44,7 @@ section, .blk { padding-block: calc(var(--gap) / 2); }
 .eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink2); background: rgb(255 255 255 / .04); }
 
 /* menu flotante de vidrio */
-.nav { position: sticky; top: 12px; z-index: 50; width: min(var(--wrap), calc(100% - 24px)); margin: 12px auto 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 8px 8px 20px; border: 1px solid var(--line); border-radius: 999px; background: rgb(14 16 19 / .96); backdrop-filter: blur(18px) saturate(1.2); -webkit-backdrop-filter: blur(18px) saturate(1.2); box-shadow: 0 20px 50px rgb(0 0 0 / .45), inset 0 1px 0 rgb(255 255 255 / .08); }
+.nav { position: sticky; top: 12px; z-index: 50; width: min(var(--wrap), calc(100% - 24px)); margin: 12px auto 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 8px 8px 20px; border: 1px solid var(--line); border-radius: 999px; background: rgb(14 16 19 / .72); backdrop-filter: blur(18px) saturate(1.2); -webkit-backdrop-filter: blur(18px) saturate(1.2); box-shadow: 0 20px 50px rgb(0 0 0 / .45), inset 0 1px 0 rgb(255 255 255 / .08); }
 .wordmark { display: inline-flex; align-items: center; gap: 12px; font-weight: 600; letter-spacing: -.025em; text-decoration: none; white-space: nowrap; }
 .wordmark svg { width: 24px; height: 24px; }
 .nav-links { display: flex; align-items: center; gap: 4px; }
@@ -76,7 +76,7 @@ section, .blk { padding-block: calc(var(--gap) / 2); }
 
 /* tarjetas de vidrio liviano */
 .card, .plan, .coming > li, .cal > li, .two > div, .rows > li, .gets > div, .card-data > div, .week, .proof > *, details, .order-done, .chat, .pay, .send li, .credit, form.panel {
-  background: var(--glass); border: 1px solid var(--line); border-radius: 24px; box-shadow: 0 24px 60px rgb(0 0 0 / .35), inset 0 1px 0 rgb(255 255 255 / .09); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+  background: var(--glass); border: 1px solid var(--line); border-radius: 24px; box-shadow: 0 24px 60px rgb(0 0 0 / .3), inset 0 1px 0 rgb(255 255 255 / .2); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); }
 .ic { width: 28px; height: 28px; fill: none; stroke: var(--ink2); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 20px; opacity: 1; }
 
 /* portada de cada rubro */
@@ -136,7 +136,7 @@ section, .blk { padding-block: calc(var(--gap) / 2); }
 /* precios */
 .plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
 .plan { display: flex; flex-direction: column; gap: 16px; padding: 36px; position: relative; }
-.plan.main { border-color: var(--chip-bd); background: linear-gradient(160deg, var(--g3), var(--g2)); }
+.plan.main { border-color: var(--chip-bd); background: var(--glass-hi); }
 .plan h3 { color: var(--ink2); font-weight: 400; }
 .price { font-size: var(--l); font-weight: 600; letter-spacing: -.025em; line-height: 1; background: var(--lime-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .price small { font-size: var(--s); font-weight: 400; letter-spacing: 0; color: var(--muted); -webkit-text-fill-color: var(--muted); margin-left: 8px; }
@@ -379,3 +379,20 @@ input[type="file"] { background: transparent; max-width: 100%; min-width: 0; }
 .coming h3 { font-size: var(--s); font-weight: 600; letter-spacing: -.01em; }
 @media (max-width: 62rem) { .coming-top { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 16px; } .coming .chip { grid-column: 2; justify-self: start; } .coming > li > p { padding-left: 40px; } }
 @media (max-width: 40rem) { .coming > li > p { padding-left: 40px; } }
+@media (max-width: 40rem) { :root { --blur: blur(8px); } }
+@supports not (backdrop-filter: blur(1px)) { :root { --glass: linear-gradient(160deg, #15181c, #0e1013); --glass-hi: linear-gradient(160deg, #1d2126, #15181c); } }
+
+.has-deco { position: relative; }
+.deco { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; -webkit-mask-image: radial-gradient(ellipse 75% 85% at 50% 35%, #000 25%, transparent 78%); mask-image: radial-gradient(ellipse 75% 85% at 50% 35%, #000 25%, transparent 78%); }
+.hero-home.has-deco .deco { bottom: auto; height: min(520px, 62%); }
+.hero.has-deco .deco { -webkit-mask-image: linear-gradient(270deg, #000 0, transparent 85%); mask-image: linear-gradient(270deg, #000 0, transparent 85%); }
+.deco svg { width: 100%; height: 100%; fill: none; stroke: #fff; stroke-opacity: .13; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+.hero.has-deco .deco svg { stroke-opacity: .16; }
+.has-deco > .wrap { position: relative; z-index: 1; }
+.sep { display: block; margin: 0 0 48px; fill: none; stroke: #fff; stroke-opacity: .16; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+.sep rect { stroke: none; }
+.trade .ic { margin-bottom: 18px; }
+.deco svg { stroke-opacity: .24; } .hero.has-deco .deco svg { stroke-opacity: .26; }
+.deco { -webkit-mask-image: radial-gradient(ellipse 80% 90% at 50% 40%, #000 35%, transparent 85%); mask-image: radial-gradient(ellipse 80% 90% at 50% 40%, #000 35%, transparent 85%); }
+.trade .ic { width: 32px; height: 32px; }
+@media (max-width: 40rem) { .deco svg, .hero.has-deco .deco svg { stroke-opacity: .22; stroke-width: 1.4; } .hero-home.has-deco .deco { height: 440px; } }

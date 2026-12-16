@@ -44,6 +44,7 @@ def icons():
      "software": '<path d="M9 7H7a4 4 0 0 0 0 8h2M15 7h2a4 4 0 0 1 0 8h-2M8 11h8"/>',
      "dm": '<path d="M4 4h11v8H9l-3 3v-3H4z"/><path d="M19 9v8h-2v3l-3-3H9"/>',
     }
+    import deco; P.update(deco.ICONS)
     return '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>' + "".join(
         f'<symbol id="i-{k}" viewBox="0 0 24 24">{v}</symbol>' for k, v in P.items()) + '</defs></svg>'
 

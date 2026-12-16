@@ -1,9 +1,10 @@
 """Genera la portada general y, por rubro, portada / How it works / Pricing / FAQ.
 Uso:  python _build/build.py     (desde la carpeta del repo)
 El texto de cada rubro sale de _build/content/<rubro>.json; cabecera, pie y botones de shell.py."""
-import json, os, re, sys
+import json, os, re, sys, glob
 sys.path.insert(0, os.path.dirname(__file__))
 from shell import *
+import deco
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def write(path, s):
@@ -54,12 +55,14 @@ def title_block(h1, lead=None):
     return f'<section class="hero"><div class="wrap"><h1>{h1}</h1>' + (f'<p class="lead">{lead}</p>' if lead else '') + '</div></section>'
 
 def coming(slug):
-    trades = RUBROS[slug]["nicho"] in ("roofing", "hvac", "plumbing")
-    items = [("transfer", "Live emergency transfer", "Urgent calls ring your on-call phone."),
-        ("callback", "60-second callback on new web leads", "Starts as soon as the form is sent."),
+    nicho = RUBROS[slug]["nicho"]
+    trades = nicho in ("roofing", "hvac", "plumbing")
+    items = [("callback", "60-second callback on new web leads", "Starts as soon as the form is sent."),
         ("software", "Connects to your software", "Works with Jobber, Housecall Pro and ServiceTitan." if trades else "Works with your scheduling software.")]
+    if trades: items.insert(0, ("transfer", "Live emergency transfer", "Urgent calls ring your on-call phone."))
+    elif nicho == "plastica": items.insert(0, ("transfer", "Live post-op transfer", "Post-op concerns reach your on-call surgeon live."))
     lis = "".join(f'<li><div class="coming-top">{ic(i, "ic")}<h3>{t}</h3><span class="chip">Coming soon</span></div><p>{x}</p></li>' for i, t, x in items)
-    return blk(f'<h2>What we are building next.</h2><ul class="coming c{len(items)}">{lis}</ul><p class="fine">Not included today. You are never charged for features that are not live yet.</p>')
+    return blk(f'{deco.sep(slug)}<h2>What we are building next.</h2><ul class="coming c{len(items)}">{lis}</ul><p class="fine">Coming soon to Founder plans. You are never charged for features that are not live yet.</p>')
 
 def spots(slug):
     if slug in ("hvac", "plumbing"):
@@ -127,7 +130,7 @@ def build_rubro(slug, r):
 
 # ---- portada general: Nico y su marca ----
 def build_general():
-    cards = "".join(f'<a class="trade card" href="/{s}/"><h3>{v["name"]}</h3><p>{v["blurb"]}</p><span class="go">See how it works {ic("arrow", "ic arr")}</span></a>' for s, v in RUBROS.items())
+    cards = "".join(f'<a class="trade card" href="/{s}/">{ic("rub_" + s.split("-")[0])}<h3>{v["name"]}</h3><p>{v["blurb"]}</p><span class="go">See how it works {ic("arrow", "ic arr")}</span></a>' for s, v in RUBROS.items())
     body = f'''<section class="hero-home left"><div class="wrap about">
 <div><span class="eyebrow">For clinics and home services</span>
 <h1 style="margin-top:22px">I build AI receptionists that answer every call.</h1>
@@ -142,7 +145,7 @@ def build_general():
 <li>{ic("repeat")}<h3>Follows up</h3><p>Old inquiries get a message in your company’s name, and STOP ends it.</p></li>
 <li>{ic("bell")}<h3>Tells your team</h3><p>An alert when a person is needed, and a report every day.</p></li></ul></div></section>
 <section class="blk" id="trades"><div class="wrap"><h2>Pick your industry</h2><div class="trades" style="margin-top:40px">{cards}
-<div class="trade card"><h3>Not on the list?</h3><p><a href="mailto:nico@nicopeak.cloud">Write to me</a> and tell me what your business does.</p></div></div></div></section>
+<div class="trade card">{ic("add")}<h3>Not on the list?</h3><p><a href="mailto:nico@nicopeak.cloud">Write to me</a> and tell me what your business does.</p></div></div></div></section>
 <section class="blk pad"><div class="wrap center"><h2>See the work on YouTube.</h2>
 <div class="actions"><a class="btn" href="{YT}" target="_blank" rel="noopener">Watch on YouTube</a></div></div></section>'''
     h = head("Nico Peak | AI receptionists for small businesses", "Nico Peak builds AI receptionists that answer every missed call and web inquiry in under a minute for clinics, roofers, heating and cooling and plumbing companies.", "/", slug="hair-transplant", ld=True)
@@ -174,6 +177,19 @@ HL = [  # (texto del titulo, frase clave en lima)
  ("Get paid when they pay.", "Get paid when they pay."), ("Earn 15% of what the client pays.", "Earn 15% of what the client pays."),
  ("Cobra cuando pagan.", "Cobra cuando pagan."), ("Cobra el 15% de lo que paga el cliente.", "Cobra el 15% de lo que paga el cliente."),
 ]
+def add_deco():
+    """Una ilustracion de linea del rubro detras del titulo de cada pagina (idempotente)."""
+    for s in RUBROS:
+        for f in glob.glob(os.path.join(ROOT, s, "**/index.html"), recursive=True):
+            if any(x in f for x in ("terms", "privacy")): continue
+            t = open(f, encoding="utf8").read()
+            if 'class="deco"' in t: continue
+            home = os.path.abspath(f) == os.path.abspath(os.path.join(ROOT, s, "index.html"))
+            a = '<section class="hero-home">' if home else '<section class="hero">'
+            if a not in t: continue
+            t = t.replace(a, a.replace('">', ' has-deco">') + deco.hero(s), 1)
+            open(f, "w", encoding="utf8", newline="").write(t)
+
 def highlight_titles():
     """Pone en lima la frase clave de cada titulo h1 (idempotente)."""
     import glob
@@ -194,4 +210,5 @@ if __name__ == "__main__":
     build_general()
     refresh_hand()
     highlight_titles()
+    add_deco()
     print("listo")
