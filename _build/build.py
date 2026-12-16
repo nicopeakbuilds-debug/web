@@ -74,18 +74,17 @@ def build_rubro(slug, r):
 <span class="eyebrow">{label}</span>
 <h1>{d["h1"]}</h1>
 <p class="tag">{r["tag"]}</p>
-<div class="video" data-src="/video/{slug}.mp4" data-poster="/img/poster.jpg" data-label="Intro video for {label.lower()}">
-<img src="/img/poster.jpg" alt="" width="1920" height="1080" fetchpriority="high">
+<div class="video" data-src="/video/{slug}.mp4" data-poster="/img/poster-c.webp" data-label="Intro video for {label.lower()}">
+<img src="/img/poster-c.webp" alt="" width="1920" height="1080" fetchpriority="high">
 <a class="vplay" href="{base}demo/" aria-label="Watch how it works, 60 seconds"><span class="pbtn">{ic("playsolid", "")}</span><span class="pcap">Watch how it works <small>(60 s)</small></span></a></div>
 {cta(slug)}
-<p class="assure">{d["assure"]}</p><p class="assure tight">A free 15-minute video call with one of our closers. {demo}</p>
+<p class="assure">{re.sub(r"^[^.]*\$\d[\d,]*\.\s*", "", d["assure"])}</p><p class="assure tight">A free 15-minute video call with one of our closers.</p>
 {spots(slug)}
 <ul class="perks">
 <li>{ic("clock")}<b>Answers in under a minute</b><span>Every call and web inquiry, day or night.</span></li>
 <li>{ic("calendar")}<b>Books the {r["visit"]}</b><span>People pick a day and time themselves.</span></li>
 <li>{ic("bell")}<b>Tells your team</b><span>An email alert when a person is needed, and a daily report.</span></li></ul>
 </div></section>'''
-    home += f'<section class="close"><div class="wrap"><h2>Start with the 7-day pilot.</h2><p>Full refund if the results are not there.</p>{cta(slug)}</div></section>'
     desc = d["desc"]
     write(base, page(head(d["title"], desc, base, nicho=nic, slug=slug, ld=True), slug, None, home))
     # --- How it works ---
@@ -106,7 +105,7 @@ def build_rubro(slug, r):
     parts = [title_block("Pricing.", None),
              blk(f'<h2>{get_h2(pt)}</h2>' + two_icons(drop_h2(pt))),
              blk(f'<h2>{get_h2(pl)}</h2>' + drop_h2(pl)),
-             blk(cta(slug), "blk pad-s")]
+             blk(f'<div class="actions">{book_btn(slug, "btn")}</div>', "blk pad-s")]
     write(base + "pricing/", sticky(page(head(f"Pricing | Nico Peak for {label.lower()}", f"The 7-day pilot ({price}) and the Founder plan, with the full refund guarantee.", base + "pricing/"), slug, "pricing", "\n".join(parts)), slug))
     # --- FAQ ---
     fq = clean(unwrap(d["faq"]), slug)
@@ -121,11 +120,11 @@ def build_rubro(slug, r):
 def build_general():
     cards = "".join(f'<a class="trade card" href="/{s}/"><h3>{v["name"]}</h3><p>{v["blurb"]}</p><span class="go">See how it works {ic("arrow", "ic arr")}</span></a>' for s, v in RUBROS.items())
     body = f'''<section class="hero-home left"><div class="wrap about">
-<div><span class="eyebrow">Nico Peak</span>
+<div><span class="eyebrow">For clinics and home services</span>
 <h1 style="margin-top:22px">I build AI receptionists that answer every call.</h1>
-<p class="lead">I help small businesses stop losing customers to missed calls and slow replies. I share the work on my YouTube channel.</p>
-<div class="actions"><a class="btn" href="{YT}" target="_blank" rel="noopener">Watch on YouTube</a><a class="btn btn-quiet" href="#trades">Pick your industry</a></div></div>
-<figure><img src="/img/poster.jpg" alt="Nico Peak in a dark blazer, holding its lapels" width="1920" height="1080" fetchpriority="high"></figure>
+<p class="lead">I help small businesses stop losing customers to missed calls and slow replies.</p>
+<div class="actions"><a class="btn" href="#trades">Pick your industry</a></div></div>
+<figure><img src="/img/nico-hero.webp" alt="Nico Peak in a dark blazer, holding its lapels" width="864" height="1080" fetchpriority="high"></figure>
 </div></section>
 <section class="blk pad"><div class="wrap"><h2>What it does</h2>
 <ul class="rows">
@@ -134,24 +133,27 @@ def build_general():
 <li>{ic("repeat")}<h3>Follows up</h3><p>Old inquiries get a message in your company’s name, and STOP ends it.</p></li>
 <li>{ic("bell")}<h3>Tells your team</h3><p>An alert when a person is needed, and a report every day.</p></li></ul></div></section>
 <section class="blk" id="trades"><div class="wrap"><h2>Pick your industry</h2><div class="trades" style="margin-top:40px">{cards}
-<div class="trade card"><h3>Not on the list?</h3><p>Write to <a href="mailto:nico@nicopeak.cloud">nico@nicopeak.cloud</a> and tell me what your business does.</p></div></div></div></section>
+<div class="trade card"><h3>Not on the list?</h3><p><a href="mailto:nico@nicopeak.cloud">Write to me</a> and tell me what your business does.</p></div></div></div></section>
 <section class="blk pad"><div class="wrap center"><h2>See the work on YouTube.</h2>
 <div class="actions"><a class="btn" href="{YT}" target="_blank" rel="noopener">Watch on YouTube</a></div></div></section>'''
     h = head("Nico Peak | AI receptionists for small businesses", "Nico Peak builds AI receptionists that answer every missed call and web inquiry in under a minute for clinics, roofers, heating and cooling and plumbing companies.", "/", slug="hair-transplant", ld=True)
-    write("/", page(h, None, None, body))
+    write("/", re.sub(r'<p class="foot-row foot-trades">.*?</p>', "", page(h, None, None, body), flags=re.S))
 
 def refresh_hand():
-    """Paginas hechas a mano (start, demo, terms, privacy): se les renueva solo el menu de arriba."""
+    """Paginas hechas a mano (start, demo, terms, privacy, team): se les renueva el menu de arriba y el pie."""
     import glob
     for f in glob.glob(os.path.join(ROOT, "**/index.html"), recursive=True):
-        t = open(f, encoding="utf8").read()
+        t = open(f, encoding="utf8").read(); old = t
         m = re.search(r'<!--shell:header-->(.*?)<!--/shell:header-->', t, re.S)
-        if not m: continue
-        home = re.search(r'class="wordmark" href="([^"]+)"', m.group(1)).group(1).strip("/")
-        slug = home if home in RUBROS else None
-        cur = re.search(r'href="/[a-z-]+/([a-z-]+)/" aria-current="page"', m.group(1))
-        new = header(slug, cur.group(1) if cur else None)
-        if new != m.group(0): open(f, "w", encoding="utf8", newline="").write(t.replace(m.group(0), new))
+        slug = None
+        if m:
+            home = re.search(r'class="wordmark" href="([^"]+)"', m.group(1)).group(1).strip("/")
+            slug = home if home in RUBROS else None
+            cur = re.search(r'href="/[a-z-]+/([a-z-]+)/" aria-current="page"', m.group(1))
+            t = t.replace(m.group(0), header(slug, cur.group(1) if cur else None))
+        fm = re.search(r'<!--shell:footer-->.*?<!--/shell:footer-->', t, re.S)
+        if fm: t = t.replace(fm.group(0), footer(slug, trades_row=os.path.abspath(f) != os.path.abspath(os.path.join(ROOT, "index.html"))))
+        if t != old: open(f, "w", encoding="utf8", newline="").write(t)
 
 if __name__ == "__main__":
     for s, r in RUBROS.items(): build_rubro(s, r)

@@ -69,21 +69,23 @@ def header(slug=None, current=None):
         right = pilot_btn(slug, "Start the pilot")
         home = f"/{slug}/"
     else:
-        links = f'<a href="/#trades">Industries</a><a href="{YT}" target="_blank" rel="noopener">YouTube</a>'
+        links = ""
         right = f'<a class="btn" href="{YT}" target="_blank" rel="noopener">Watch on YouTube</a>'
         home = "/"
-    menu = f'<details class="menu"><summary aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary><nav class="menu-links" aria-label="Menu">{links}</nav></details>'
+    menu = "" if not links else f'<details class="menu"><summary aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary><nav class="menu-links" aria-label="Menu">{links}</nav></details>'
     return (f'<!--shell:header--><header class="nav"><a class="wordmark" href="{home}">{MARK}Nico Peak</a>'
             f'<nav class="nav-links" aria-label="Main">{links}</nav><div class="nav-end">{right}{menu}</div></header><!--/shell:header-->')
 
-def footer(slug=None):
+def footer(slug=None, trades_row=True):
     r = RUBROS.get(slug) if slug else None
     terms, priv = (r["terms"], r["privacy"]) if r else ("/terms/", "/privacy/")
-    trades = "".join(f'<a href="/{s}/">{v["short"]}</a>' for s, v in RUBROS.items())
-    team = '<a href="/team/">Join the team</a>' if not slug else ""
+    # sin repetir: el logo ya lleva al inicio y al rubro actual; el pie solo suma lo que el menu no tiene
+    trades = "".join(f'<a href="/{s}/">{v["short"]}</a>' for s, v in RUBROS.items() if s != slug)
+    first = '<a href="/">All industries</a>' if slug else '<a href="/team/">Join the team</a>'
+    row2 = f'<p class="foot-row foot-trades">{trades}</p>' if trades_row else ""
     return (f'<!--shell:footer--><footer><div class="wrap"><p class="slogan">It was never about fitting in, but about reaching the peak.</p>'
-            f'<p class="foot-row"><span>Nico Peak</span><a href="/">Home</a><a href="{terms}">Terms</a><a href="{priv}">Privacy</a><a href="mailto:nico@nicopeak.cloud">nico@nicopeak.cloud</a>{team}</p>'
-            f'<p class="foot-row foot-trades">{trades}</p></div></footer><!--/shell:footer-->')
+            f'<p class="foot-row">{first}<a href="{terms}">Terms</a><a href="{priv}">Privacy</a><a href="mailto:nico@nicopeak.cloud">nico@nicopeak.cloud</a></p>'
+            f'{row2}</div></footer><!--/shell:footer-->')
 
 def head(title, desc, path, prefix="", nicho=None, slug=None, extra="", noindex=False, ld=False, og=True):
     canon = f"https://nicopeak.cloud{path}"
