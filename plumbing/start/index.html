@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en" data-nicho="plumbing">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start | Nico Peak for plumbing companies</title>
+<meta name="description" content="Start the 7-day pilot ($297) or the Founder plan for your company. Pay by card or bank transfer.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://nicopeak.cloud/plumbing/start/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..700&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/config.js"></script>
+</head>
+<body class="legal">
+<header class="container top">
+  <a class="wordmark" href="/plumbing/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 9 L29 28 H3 Z" fill="var(--color-ink)"/><path d="M16 9 L29 28 H19 Z" fill="var(--color-muted)"/><path d="M16 9 V2" stroke="var(--color-ink)" stroke-width="1.4"/><path d="M16 2.2 L22 4.2 L16 6.2 Z" fill="var(--color-ink)"/></svg>Nico Peak</a>
+</header>
+<main>
+<section class="hero"><div class="container"><h1 id="titulo">Start the pilot.</h1><p class="lead" id="resumen">$297 once. Live within 3 business days of getting your details. Full refund if fewer than 3 service visits are booked in 7 days.</p></div></section>
+<section><div class="container split">
+  <h2>Your order</h2>
+  <div>
+    <form id="form">
+      <fieldset class="field wide plan-pick"><legend>Plan</legend><div class="opts">
+        <label><input type="radio" name="plan" value="piloto" checked> Pilot: $297</label>
+        <label class="solo-listo"><input type="radio" name="plan" value="fundador"> Founder monthly: $1,000 setup + $500/month</label>
+      </div></fieldset>
+      <div class="field"><label for="clinica">Company name</label><input id="clinica" name="clinica" autocomplete="organization" maxlength="120" required></div>
+      <div class="field"><label for="web">Company website</label><input id="web" name="web" inputmode="url" placeholder="yourcompany.com" maxlength="120" required></div>
+      <div class="field"><label for="nombre">Your name</label><input id="nombre" name="nombre" autocomplete="name" maxlength="80" required></div>
+      <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" maxlength="120" required></div>
+      <div class="field"><label for="telefono">Phone</label><input id="telefono" name="telefono" type="tel" autocomplete="tel" maxlength="30"><small>Optional.</small></div>
+      <fieldset class="field wide"><legend>How you pay</legend><div class="opts">
+        <label><input type="radio" name="pago" value="tarjeta" checked> Card (secure payment link)</label>
+        <label><input type="radio" name="pago" value="ach"> Bank transfer (ACH)</label>
+      </div><small id="ahorro"></small><small>Canadian company? Pay by card.</small></fieldset>
+      <label class="check"><input type="checkbox" required><span>I agree to the <a href="/plumbing/terms/" target="_blank">terms</a>.</span></label>
+      <div class="visually-hidden" aria-hidden="true"><label for="empresa">Company</label><input id="empresa" name="empresa" tabindex="-1" autocomplete="off"></div>
+      <button class="btn" type="submit" id="enviar">Continue to payment</button>
+      <p class="status" id="status" role="status"></p>
+    </form>
+    <div class="order-done" id="espera" hidden><h3>This month’s pilots are full.</h3><p>I take <span data-cupo-n>40</span> pilots a month. Join the waitlist and I write to you when the next month opens.</p><div class="actions"><a class="btn" href="mailto:nico@nicopeak.cloud?subject=Waitlist%3A%20pilot">Join the waitlist</a></div></div>
+    <div class="order-done" id="listo" hidden></div>
+    <noscript><p>To order, email <a href="mailto:nico@nicopeak.cloud">nico@nicopeak.cloud</a>.</p></noscript>
+  </div>
+</div></section>
+<section><div class="container split"><h2>What happens next</h2><p class="lead">You pay. Within one business day I email you the short list of what I need: your common questions, price ranges, service hours and the areas you serve, access to your form, forwarding for missed calls and your domain settings. It goes live within 3 business days of getting them. Questions? <a href="https://cal.com/nicolas-lopez-5qfq9x/15min">Book a 15-minute call</a> or email <a href="mailto:nico@nicopeak.cloud">nico@nicopeak.cloud</a>.</p></div></section>
+</main>
+<footer><div class="container"><p class="slogan">It was never about fitting in, but about reaching the peak.</p><p class="foot-row"><span>Nico Peak</span><a href="/plumbing/">Back to the plumbing page</a><a href="/plumbing/terms/">Terms</a><a href="/plumbing/privacy/">Privacy</a><a href="mailto:nico@nicopeak.cloud">nico@nicopeak.cloud</a></p></div></footer>
+<script>
+const API = "https://crm.nicopeak.cloud/api/compra";
+const PLANES = {
+  piloto: ["Start the pilot.", "$297 once. Live within 3 business days of getting your details. Full refund if fewer than 3 service visits are booked in 7 days. Your $297 counts toward any Founder plan if you start it within 7 days after the pilot ends."],
+  fundador: ["Start the Founder plan.", "$1,000 one-time setup today. $500 a month from the day it goes live, month to month: cancel any time before your next payment."],
+};
+// Precio por transferencia y con tarjeta (sin descuento en estos planes).
+const PRECIO = { piloto: [297, 297], fundador: [1000, 1000] };
+const usd = n => "$" + n.toLocaleString("en-US");
+const f = document.getElementById("form"), st = document.getElementById("status"), btn = document.getElementById("enviar");
+const plan = () => f.plan.value;
+function pintar() {
+  const [h, p] = PLANES[plan()];
+  document.getElementById("titulo").textContent = h;
+  document.getElementById("resumen").textContent = p;
+  const [ach, card] = PRECIO[plan()], tarjeta = f.pago.value === "tarjeta";
+  document.querySelectorAll("[data-precio]").forEach(s => s.textContent = usd(PRECIO[s.dataset.precio][tarjeta ? 1 : 0]));
+  document.getElementById("ahorro").textContent = card > ach ? (tarjeta ? `By card: ${usd(card)}. By bank transfer: ${usd(ach)}.` : `You save ${usd(card - ach)} paying by bank transfer.`) : "";
+}
+const pedido = new URLSearchParams(location.search).get("plan") || "";
+const fundadorAbierto = document.documentElement.dataset.fundador === "listo", lleno = document.documentElement.dataset.cupo === "lleno";
+if (pedido.startsWith("founder") && fundadorAbierto) f.plan.value = "fundador" + pedido.slice(7);
+// Cupo lleno: el piloto pasa a lista de espera (se ve el aviso y no el formulario).
+const espera = () => { const e = lleno && plan() === "piloto"; document.getElementById("espera").hidden = !e; f.hidden = e; };
+f.querySelectorAll("[name=plan]").forEach(r => r.addEventListener("change", espera));
+espera();
+f.querySelectorAll("[name=plan], [name=pago]").forEach(r => r.addEventListener("change", pintar));
+pintar();
+f.addEventListener("submit", async e => {
+  e.preventDefault();
+  btn.disabled = true; st.dataset.state = ""; st.textContent = "Sending…";
+  const datos = Object.fromEntries(new FormData(f)); datos.plan = "plomeriab_" + datos.plan; datos.rubro = "plomeria";
+  // Link propio del llamador (?l=codigo): el CRM valida el código; si no sirve, la compra sigue igual.
+  datos.l = (new URLSearchParams(location.search).get("l") || "").slice(0, 40);
+  try {
+    // text/plain: no CORS preflight
+    const r = await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(datos) });
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.error || "Something went wrong");
+    navigator.sendBeacon?.("https://crm.nicopeak.cloud/api/web", JSON.stringify({ evento: "comprar", pagina: "/plumbing/start/confirmed", origen: "" }));
+    const listo = document.getElementById("listo");
+    const monto = "$" + j.monto.toLocaleString("en-US");
+    let html = `<h3>Order ${j.ref} received.</h3>`;
+    if (j.link_pendiente) html += `<p>Pay ${monto} by card on the secure page. I start as soon as it goes through.</p><div class="actions"><button class="btn" type="button" id="pagar">Pay ${monto} by card</button></div><p class="status" id="pagar-st" role="status"></p>`;
+    else if (j.ach) {
+      const p = document.createElement("p"); p.textContent = j.ach;
+      html += `<p>Send ${monto} by ACH to the account below, with <b>${j.ref}</b> in the memo. ACH usually takes 1 to 3 business days.</p>${p.outerHTML}`;
+    } else html += `<p>I’ll email your secure ${datos.pago === "ach" ? "bank transfer details" : "payment link"} for ${monto} within one business day.</p>`;
+    html += `<p class="note">Questions: <a href="mailto:nico@nicopeak.cloud">nico@nicopeak.cloud</a></p>`;
+    listo.innerHTML = html;
+    const pagar = document.getElementById("pagar");
+    if (pagar) {
+      const t0 = Date.now(), pst = document.getElementById("pagar-st");
+      // El servidor entrega el link recién pasados ~4 s de la compra; si responde "Please wait", se reintenta.
+      const pedir = async (intento = 0) => {
+        pagar.disabled = true; pst.dataset.state = ""; pst.textContent = "One moment…";
+        if (Date.now() - t0 < 4500) await new Promise(r => setTimeout(r, 4500 - (Date.now() - t0)));
+        try {
+          const r = await fetch(API + "/link", { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ ref: j.ref, token: j.token, empresa: "" }) });
+          const k = await r.json();
+          if (!r.ok && /wait/i.test(k.error || "") && intento < 2) { await new Promise(x => setTimeout(x, 4000)); return pedir(intento + 1); }
+          if (!r.ok) throw new Error(k.error || "Something went wrong");
+          if (/^https:\/\//.test(k.link || "")) { location.href = k.link; return; }
+          pst.textContent = "I’ll email your secure payment link within one business day.";
+        } catch (err) { pst.dataset.state = "error"; pst.textContent = err.message + ". You can also email nico@nicopeak.cloud."; pagar.disabled = false; }
+      };
+      pagar.addEventListener("click", () => pedir());
+    }
+    f.hidden = true; listo.hidden = false;
+    listo.scrollIntoView({ behavior: "smooth", block: "start" });
+  } catch (err) {
+    st.dataset.state = "error";
+    st.textContent = err.message + ". You can also email nico@nicopeak.cloud.";
+    btn.disabled = false;
+  }
+});
+</script>
+<script>(()=>{const u='https://crm.nicopeak.cloud/api/web';let r='';try{r=new URL(document.referrer).hostname}catch{}
+navigator.sendBeacon?.(u,JSON.stringify({evento:'vista',pagina:location.pathname,origen:r}))})();</script>
+</body>
+</html>
