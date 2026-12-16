@@ -85,6 +85,7 @@ def build_rubro(slug, r):
 <li>{ic("calendar")}<b>Books the {r["visit"]}</b><span>People pick a day and time themselves.</span></li>
 <li>{ic("bell")}<b>Tells your team</b><span>An email alert when a person is needed, and a daily report.</span></li></ul>
 </div></section>'''
+    home += f'<section class="close"><div class="wrap"><h2>Start with the 7-day pilot.</h2><p>Full refund if the results are not there.</p>{cta(slug)}</div></section>'
     desc = d["desc"]
     write(base, page(head(d["title"], desc, base, nicho=nic, slug=slug, ld=True), slug, None, home))
     # --- How it works ---

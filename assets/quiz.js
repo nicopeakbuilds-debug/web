@@ -89,7 +89,7 @@
     if (i >= act.length) return system();
     const qi = act[i], [text, key, multi, opts] = Q[qi];
     const pb = bar((i + 1) / (act.length + 1) * 100); pb.setAttribute("role", "progressbar"); pb.removeAttribute("aria-hidden"); pb.setAttribute("aria-valuemin", 1); pb.setAttribute("aria-valuemax", act.length); pb.setAttribute("aria-valuenow", i + 1);
-    const step = el("p", "q-step", `Question ${i + 1} of ${act.length}`);
+    const step = el("p", "q-step", `Question ${i + 1} of ${act.length}` + (i === 0 ? " · about a minute" : ""));
     const fs = el("fieldset", "q-set"); fs.append(el("legend", "q-title", text));
     const list = el("div", "q-opts"), cur = A[key];
     opts.forEach(([v, t]) => {

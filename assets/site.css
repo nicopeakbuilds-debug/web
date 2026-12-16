@@ -331,3 +331,6 @@ html[data-cupo="lleno"] .spots i { background: var(--loss); box-shadow: none; }
 .rv { opacity: 0; transform: translateY(16px); transition: opacity .6s cubic-bezier(.2, .7, .2, 1) var(--d, 0ms), transform .6s cubic-bezier(.2, .7, .2, 1) var(--d, 0ms); }
 .rv.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; } }
+
+.close { padding-block: 64px 24px; text-align: center; } .close .wrap { display: grid; justify-items: center; gap: 16px; padding: 48px 24px; border-top: 1px solid var(--line); }
+.close h2, .close p { margin: 0; } .close p { color: var(--ink2); } .close .actions { margin-top: 16px; justify-content: center; }
