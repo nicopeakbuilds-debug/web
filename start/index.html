@@ -106,13 +106,31 @@ f.addEventListener("submit", async e => {
     const listo = document.getElementById("listo");
     const monto = "$" + j.monto.toLocaleString("en-US");
     let html = `<h3>Order ${j.ref} received.</h3>`;
-    if (j.link) html += `<p>Pay ${monto} by card on the secure page. I start as soon as it goes through.</p><div class="actions"><a class="btn" href="${encodeURI(j.link)}" rel="noopener">Pay ${monto} now</a></div>`;
+    if (j.link_pendiente) html += `<p>Pay ${monto} by card on the secure page. I start as soon as it goes through.</p><div class="actions"><button class="btn" type="button" id="pagar">Pay ${monto} by card</button></div><p class="status" id="pagar-st" role="status"></p>`;
     else if (j.ach) {
       const p = document.createElement("p"); p.textContent = j.ach;
       html += `<p>Send ${monto} by ACH to the account below, with <b>${j.ref}</b> in the memo. ACH usually takes 1 to 3 business days.</p>${p.outerHTML}`;
     } else html += `<p>I’ll email your secure ${datos.pago === "ach" ? "bank transfer details" : "payment link"} for ${monto} within one business day.</p>`;
     html += `<p class="note">Questions: <a href="mailto:nico@nicopeak.cloud">nico@nicopeak.cloud</a></p>`;
     listo.innerHTML = html;
+    const pagar = document.getElementById("pagar");
+    if (pagar) {
+      const t0 = Date.now(), pst = document.getElementById("pagar-st");
+      // El servidor entrega el link recién pasados ~4 s de la compra; si responde "Please wait", se reintenta.
+      const pedir = async (intento = 0) => {
+        pagar.disabled = true; pst.dataset.state = ""; pst.textContent = "One moment…";
+        if (Date.now() - t0 < 4500) await new Promise(r => setTimeout(r, 4500 - (Date.now() - t0)));
+        try {
+          const r = await fetch(API + "/link", { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ ref: j.ref, token: j.token, empresa: "" }) });
+          const k = await r.json();
+          if (!r.ok && /wait/i.test(k.error || "") && intento < 2) { await new Promise(x => setTimeout(x, 4000)); return pedir(intento + 1); }
+          if (!r.ok) throw new Error(k.error || "Something went wrong");
+          if (/^https:\/\//.test(k.link || "")) { location.href = k.link; return; }
+          pst.textContent = "I’ll email your secure payment link within one business day.";
+        } catch (err) { pst.dataset.state = "error"; pst.textContent = err.message + ". You can also email nico@nicopeak.cloud."; pagar.disabled = false; }
+      };
+      pagar.addEventListener("click", () => pedir());
+    }
     f.hidden = true; listo.hidden = false;
     listo.scrollIntoView({ behavior: "smooth", block: "start" });
   } catch (err) {
