@@ -8,16 +8,12 @@
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://nicopeak.cloud/roofing/start/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..700&display=swap">
-<link rel="stylesheet" href="../../assets/site.css">
-<script src="../../assets/config.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300..700&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/config.js"></script>
 </head>
 <body class="legal">
-<header class="container top">
-  <a class="wordmark" href="/roofing/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 9 L29 28 H3 Z" fill="var(--color-ink)"/><path d="M16 9 L29 28 H19 Z" fill="var(--color-muted)"/><path d="M16 9 V2" stroke="var(--color-ink)" stroke-width="1.4"/><path d="M16 2.2 L22 4.2 L16 6.2 Z" fill="var(--color-ink)"/></svg>Nico Peak</a>
-</header>
+<!--shell:header--><header class="nav"><a class="wordmark" href="/roofing/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 9 L29 28 H3 Z" fill="#f3f3f5"/><path d="M16 9 L29 28 H19 Z" fill="#9b9ba4"/><path d="M16 9 V2" stroke="#f3f3f5" stroke-width="1.4"/><path d="M16 2.2 L22 4.2 L16 6.2 Z" fill="#f3f3f5"/></svg>Nico Peak</a><nav class="nav-links" aria-label="Main"><a href="/roofing/how-it-works/">How it works</a><a href="/roofing/pricing/">Pricing</a><a href="/roofing/faq/">FAQ</a></nav><a class="btn" data-piloto href="/roofing/start/?plan=pilot">Start the pilot</a></header><!--/shell:header-->
 <main>
 <section class="hero"><div class="container"><h1 id="titulo">Start the pilot.</h1><p class="lead" id="resumen">$297 once. Live within 3 business days of getting your details. Full refund if fewer than 3 inspections are booked in 7 days.</p></div></section>
 <section><div class="container split">
@@ -49,9 +45,9 @@
     <noscript><p>To order, email <a href="mailto:nico@nicopeak.cloud">nico@nicopeak.cloud</a>.</p></noscript>
   </div>
 </div></section>
-<section><div class="container split"><h2>What happens next</h2><p class="lead">You pay. Within one business day I email you the short list of what I need: your common questions, price ranges, inspection hours and the areas you serve, access to your form, forwarding for missed calls and your domain settings. It goes live within 3 business days of getting them. Questions? <a href="https://cal.com/nicolas-lopez-5qfq9x/15min">Book a 15-minute call</a> or email <a href="mailto:nico@nicopeak.cloud">nico@nicopeak.cloud</a>.</p></div></section>
+<section><div class="container split"><h2>What happens next</h2><p class="lead">You pay. Within one business day I email you the short list of what I need: your common questions, price ranges, inspection hours and the areas you serve, access to your form, forwarding for missed calls and your domain settings. It goes live within 3 business days of getting them. Questions? Email <a href="mailto:nico@nicopeak.cloud">nico@nicopeak.cloud</a> or <a data-book="roofing" href="https://crm.nicopeak.cloud/book?rubro=roofing">book a free call</a>.</p></div></section>
 </main>
-<footer><div class="container"><p class="slogan">It was never about fitting in, but about reaching the peak.</p><p class="foot-row"><span>Nico Peak</span><a href="/roofing/">Back to the roofing page</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="mailto:nico@nicopeak.cloud">nico@nicopeak.cloud</a></p></div></footer>
+<!--shell:footer--><footer><div class="wrap"><p class="slogan">It was never about fitting in, but about reaching the peak.</p><p class="foot-row"><span>Nico Peak</span><a href="/">Home</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="mailto:nico@nicopeak.cloud">nico@nicopeak.cloud</a></p><p class="foot-row foot-trades"><a href="/hair-transplant/">Hair transplant</a><a href="/plastic-surgery/">Cosmetic surgery</a><a href="/roofing/">Roofing</a><a href="/hvac/">Heating and cooling</a><a href="/plumbing/">Plumbing</a></p></div></footer><!--/shell:footer-->
 <script>
 const API = "https://crm.nicopeak.cloud/api/compra";
 const PLANES = {
@@ -87,7 +83,7 @@ f.addEventListener("submit", async e => {
   btn.disabled = true; st.dataset.state = ""; st.textContent = "Sending…";
   const datos = Object.fromEntries(new FormData(f)); datos.plan = "techo_" + datos.plan;
   // Link propio del llamador (?l=codigo): el CRM valida el código; si no sirve, la compra sigue igual.
-  datos.l = (new URLSearchParams(location.search).get("l") || "").slice(0, 40);
+  datos.l = (new URLSearchParams(location.search).get("l") || window.NPL || "").slice(0, 40);
   try {
     // text/plain: no CORS preflight
     const r = await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(datos) });
@@ -131,7 +127,6 @@ f.addEventListener("submit", async e => {
   }
 });
 </script>
-<script>(()=>{const u='https://crm.nicopeak.cloud/api/web';let r='';try{r=new URL(document.referrer).hostname}catch{}
-navigator.sendBeacon?.(u,JSON.stringify({evento:'vista',pagina:location.pathname,origen:r}))})();</script>
+<script src="/assets/np.js"></script>
 </body>
 </html>

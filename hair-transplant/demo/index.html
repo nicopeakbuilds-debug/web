@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Ask a demo AI assistant what your hair clinic’s patients ask.">
+<meta name="robots" content="noindex,nofollow">
+<title>Live demo: a hair clinic’s AI assistant | Nico Peak</title>
+<script>!function(key) {if (window.reb2b) return;window.reb2b = {loaded: true};var s = document.createElement("script");s.async = true;s.src = "https://ddwl4m2hdecbv.cloudfront.net/b/" + key + "/" + key + ".js.gz";document.getElementsByTagName("script")[0].parentNode.insertBefore(s, document.getElementsByTagName("script")[0]);}("W6Z57HD5W5OX");</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300..700&display=swap">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<!--shell:header--><header class="nav"><a class="wordmark" href="/hair-transplant/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 9 L29 28 H3 Z" fill="#f3f3f5"/><path d="M16 9 L29 28 H19 Z" fill="#9b9ba4"/><path d="M16 9 V2" stroke="#f3f3f5" stroke-width="1.4"/><path d="M16 2.2 L22 4.2 L16 6.2 Z" fill="#f3f3f5"/></svg>Nico Peak</a><nav class="nav-links" aria-label="Main"><a href="/hair-transplant/how-it-works/">How it works</a><a href="/hair-transplant/pricing/">Pricing</a><a href="/hair-transplant/faq/">FAQ</a></nav><a class="btn" data-piloto href="/hair-transplant/start/?plan=pilot">Start the pilot</a></header><!--/shell:header-->
+
+<main>
+<section class="hero">
+  <div class="container split">
+    <div>
+      <h1 id="title">Ask it what your patients ask.</h1>
+      <p class="lead">This is Ava, an AI assistant for a made-up clinic, Summit Hair Restoration. The prices and offers are made up too. Please don’t enter real patient information.</p>
+      <!-- LINEA DEMO: cuando exista el número, reemplazar la frase por <a class="btn" href="tel:+1XXXXXXXXXX">Call the demo line</a> -->
+      <div class="actions"><a class="btn btn-quiet" href="tel:+17868285284">Call +1 786 828 5284</a></div>
+      <p class="fine">Calls to the demo line may be recorded and transcribed.</p>
+    </div>
+    <div class="chat">
+      <div class="log" id="log" aria-live="polite"></div>
+      <div class="chips" id="chips">
+        <button type="button" class="btn btn-quiet">Cost of 2,000 FUE grafts?</button>
+        <button type="button" class="btn btn-quiet">Back to work in a week?</button>
+        <button type="button" class="btn btn-quiet">Monthly payments?</button>
+      </div>
+      <noscript><p class="fine">The chat needs JavaScript. Email <a href="mailto:nico@nicopeak.cloud">nico@nicopeak.cloud</a> instead.</p></noscript>
+      <form class="ask" id="ask">
+        <label class="visually-hidden" for="q">Your question</label>
+        <input id="q" maxlength="500" placeholder="Type as a patient" autocomplete="off">
+        <button class="btn" type="submit">Send</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="crm" hidden>
+  <div class="container">
+    <h2>What your team receives</h2>
+    <dl class="card-data">
+      <div><dt>Interest</dt><dd id="c-intent">Not mentioned</dd></div>
+      <div><dt>Budget</dt><dd id="c-budget">Not yet</dd></div>
+      <div><dt>Location</dt><dd id="c-location">Not yet</dd></div>
+      <div><dt>Timing</dt><dd id="c-timeline">Not yet</dd></div>
+      <div><dt>Priority</dt><dd id="c-score">Not yet</dd></div>
+      <div><dt>Next step</dt><dd id="c-next_step">Not yet</dd></div>
+      <div><dt>Replied in</dt><dd id="c-speed">Not yet</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section>
+  <div class="container split">
+    <div>
+      <h2>Want it with your clinic’s answers?</h2>
+      <p class="lead">Book a free call with our team, or leave your details and I’ll write to you.</p>
+      <div class="actions"><a class="btn" data-book="hair-transplant" href="https://crm.nicopeak.cloud/book?rubro=hair-transplant" rel="noopener">Book a free call</a></div>
+    </div>
+    <form id="lead">
+      <div class="field"><label for="name">Your name</label><input id="name" autocomplete="name" maxlength="80" required></div>
+      <div class="field"><label for="firm">Clinic and city</label><input id="firm" autocomplete="organization" maxlength="120" required></div>
+      <div class="field wide"><label for="contact">Email or phone</label><input id="contact" maxlength="120" required></div>
+      <button class="btn btn-quiet" type="submit">Request my demo</button>
+      <p class="status" id="status" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<!--shell:footer--><footer><div class="wrap"><p class="slogan">It was never about fitting in, but about reaching the peak.</p><p class="foot-row"><span>Nico Peak</span><a href="/">Home</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="mailto:nico@nicopeak.cloud">nico@nicopeak.cloud</a></p><p class="foot-row foot-trades"><a href="/hair-transplant/">Hair transplant</a><a href="/plastic-surgery/">Cosmetic surgery</a><a href="/roofing/">Roofing</a><a href="/hvac/">Heating and cooling</a><a href="/plumbing/">Plumbing</a></p></div></footer><!--/shell:footer-->
+
+<script>
+const WEBHOOK = "https://n8n.nicopeak.cloud/webhook/ai-demo-chat";
+const clinic = (new URLSearchParams(location.search).get("clinic") || "").trim().slice(0, 80);
+const $ = id => document.getElementById(id);
+const post = body => fetch(WEBHOOK, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(body), signal: AbortSignal.timeout(20000) }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+let history = [], busy = false;
+
+function add(cls, text) {
+  const p = document.createElement("p");
+  p.className = cls;
+  p.textContent = text;
+  $("log").appendChild(p);
+  $("log").scrollTop = $("log").scrollHeight;
+  return p;
+}
+add("msg", "Hi, I’m Ava, an AI assistant for Summit Hair Restoration (demo). What would you like to know?");
+
+if (clinic) {
+  $("title").textContent = "Prepared for " + clinic + ".";
+  $("firm").value = clinic;
+  if (!sessionStorage.getItem("np_visit_" + clinic)) {
+    sessionStorage.setItem("np_visit_" + clinic, "1");
+    post({ mode: "visit", broker: clinic }).catch(() => {});
+  }
+}
+
+async function send(text) {
+  const message = text.trim();
+  if (!message || busy) return;
+  busy = true;
+  add("msg me", message);
+  $("q").value = "";
+  const typing = add("time", "Ava is typing…");
+  try {
+    const data = await post({ mode: "clinic", message, history });
+    if (!data.reply) throw new Error("empty");
+    typing.remove();
+    add("msg", data.reply);
+    $("crm").hidden = false;
+    history.push({ role: "user", content: message }, { role: "assistant", content: data.reply });
+    const crm = data.crm || {};
+    for (const k of ["intent", "budget", "location", "timeline", "score", "next_step"]) if (crm[k]) $("c-" + k).textContent = crm[k];
+    if (data.latency_ms) $("c-speed").textContent = (data.latency_ms / 1000).toFixed(1) + " seconds";
+  } catch (e) {
+    typing.remove();
+    add("time", "The demo didn’t answer. Please try again in a moment.");
+    $("q").value = message;
+  }
+  busy = false;
+}
+$("ask").addEventListener("submit", e => { e.preventDefault(); send($("q").value); });
+$("chips").addEventListener("click", e => { const b = e.target.closest("button"); if (b) send(b.textContent); });
+
+$("lead").addEventListener("submit", async e => {
+  e.preventDefault();
+  const btn = e.target.querySelector("button"), st = $("status");
+  btn.disabled = true; st.textContent = "";
+  let ok = false;
+  try {
+    ok = (await post({ mode: "book", firm: $("firm").value, lead: { name: $("name").value, firm: $("firm").value, contact: $("contact").value, goal: "Demo con respuestas de su clínica (clínica capilar)" } })).ok === true;
+  } catch (err) {}
+  st.dataset.state = ok ? "ok" : "error";
+  st.textContent = ok ? "Sent. I’ll write to you soon." : "It didn’t send. Email nico@nicopeak.cloud instead.";
+  if (ok) e.target.reset();
+  btn.disabled = false;
+});
+</script>
+<script src="/assets/np.js"></script>
+</body>
+</html>

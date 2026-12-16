@@ -13,14 +13,12 @@
 <meta property="og:image" content="https://nicopeak.cloud/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..700&display=swap">
-<link rel="stylesheet" href="../assets/site.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300..700&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
-<header class="container top">
-  <a class="wordmark" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 9 L29 28 H3 Z" fill="var(--color-ink)"/><path d="M16 9 L29 28 H19 Z" fill="var(--color-muted)"/><path d="M16 9 V2" stroke="var(--color-ink)" stroke-width="1.4"/><path d="M16 2.2 L22 4.2 L16 6.2 Z" fill="var(--color-ink)"/></svg>Nico Peak</a>
+<header class="nav">
+  <a class="wordmark" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 9 L29 28 H3 Z" fill="#f3f3f5"/><path d="M16 9 L29 28 H19 Z" fill="#9b9ba4"/><path d="M16 9 V2" stroke="#f3f3f5" stroke-width="1.4"/><path d="M16 2.2 L22 4.2 L16 6.2 Z" fill="#f3f3f5"/></svg>Nico Peak</a>
   <div class="top-actions">
     <div class="lang" role="group" aria-label="Language">
       <button type="button" data-set="en" aria-pressed="true">English</button>
@@ -59,7 +57,7 @@
       <table class="pay" data-for="closer"><tbody>
         <tr><th scope="row">15%</th><td><span lang="en">of what the client you close pays: the pilot, the setup and the first 3 monthly payments</span><span lang="es">de lo que paga el cliente que cierras: el piloto, el armado y las 3 primeras mensualidades</span></td></tr>
         <tr><th scope="row">15 min</th><td><span lang="en">video meetings with business owners, booked for you by our callers</span><span lang="es">de reunión de video con dueños de negocios, que te agendan nuestros llamadores</span></td></tr>
-        <tr><th scope="row">1 &amp; 15</th><td><span lang="en">paid on the 1st and the 15th of each month, in USDT</span><span lang="es">pago los días 1 y 15 de cada mes, en USDT</span></td></tr>
+        <tr><th scope="row">1st<br>15th</th><td><span lang="en">paid on the 1st and the 15th of each month, in USDT</span><span lang="es">pago los días 1 y 15 de cada mes, en USDT</span></td></tr>
       </tbody></table>
       <p class="fine" data-for="caller"><span lang="en">Amounts in US dollars. Everything is paid only from money clients actually pay us. The percentages apply to the clients you booked.</span><span lang="es">Montos en dólares. Todo se paga solo con plata que los clientes efectivamente nos pagan. Los porcentajes son sobre los clientes que tú agendaste.</span></p>
       <p class="fine" data-for="closer"><span lang="en">Everything is paid only from money clients actually pay us. The 15% applies to the clients you close. We don’t promise any income.</span><span lang="es">Todo se paga solo con plata que los clientes efectivamente nos pagan. El 15% es sobre los clientes que tú cierras. No prometemos ningún ingreso.</span></p>
@@ -201,7 +199,7 @@
 </section>
 </main>
 
-<footer><div class="container"><p class="slogan">It was never about fitting in, but about reaching the peak.</p><p class="foot-row"><span>Nico Peak</span><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="mailto:nico@nicopeak.cloud">nico@nicopeak.cloud</a></p></div></footer>
+<!--shell:footer--><footer><div class="wrap"><p class="slogan">It was never about fitting in, but about reaching the peak.</p><p class="foot-row"><span>Nico Peak</span><a href="/">Home</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="mailto:nico@nicopeak.cloud">nico@nicopeak.cloud</a><a href="/team/">Join the team</a></p><p class="foot-row foot-trades"><a href="/hair-transplant/">Hair transplant</a><a href="/plastic-surgery/">Cosmetic surgery</a><a href="/roofing/">Roofing</a><a href="/hvac/">Heating and cooling</a><a href="/plumbing/">Plumbing</a></p></div></footer><!--/shell:footer-->
 
 <script>
 const CRM = "https://crm.nicopeak.cloud/api/team";
@@ -277,8 +275,6 @@ form.addEventListener("submit", async e => {
   btn.disabled = false;
 });
 </script>
-<script>(()=>{const u='https://crm.nicopeak.cloud/api/web';let r='';try{r=new URL(document.referrer).hostname}catch{}
-const s=e=>navigator.sendBeacon?.(u,JSON.stringify({evento:e,pagina:location.pathname,origen:r}));s('vista');
-document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;if(a.href.includes('cal.com'))s('agendar');else if(a.href.startsWith('tel:'))s('llamar_demo')})})();</script>
+<script src="/assets/np.js"></script>
 </body>
 </html>

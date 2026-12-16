@@ -1,0 +1,131 @@
+"""Genera la portada general y, por rubro, portada / How it works / Pricing / FAQ.
+Uso:  python _build/build.py     (desde la carpeta del repo)
+El texto de cada rubro sale de _build/content/<rubro>.json; cabecera, pie y botones de shell.py."""
+import json, os, re, sys
+sys.path.insert(0, os.path.dirname(__file__))
+from shell import *
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+def write(path, s):
+    p = os.path.join(ROOT, path.strip("/"), "index.html"); os.makedirs(os.path.dirname(p), exist_ok=True)
+    open(p, "w", encoding="utf8", newline="\n").write(s)
+
+def page(h, slug, current, body, scripts=""):
+    return h + f'<body>\n{icons()}\n{header(slug, current)}\n<main id="top">\n{body}\n</main>\n{footer(slug)}\n<script src="/assets/np.js"></script>{scripts}\n</body>\n</html>\n'
+
+# ---- trozos del contenido viejo ----
+def unwrap(f):
+    f = f.strip()
+    if f.startswith('<div class="container'):
+        f = re.sub(r'^<div class="container[^"]*">', '', f); f = re.sub(r'</div>\s*$', '', f)
+    return f.strip()
+def drop_h2(f): return re.sub(r'<h2[^>]*>.*?</h2>\s*', '', f, count=1, flags=re.S)
+def get_h2(f): return re.sub(r'<[^>]+>', '', re.search(r'<h2[^>]*>(.*?)</h2>', f, re.S).group(1)).strip()
+def clean(f, slug):
+    f = re.sub(r'<div class="actions">(?:(?!</div>).)*cal\.com(?:(?!</div>).)*</div>\s*', '', f, flags=re.S)   # fuera los botones a Cal.com
+    f = re.sub(r'<a [^>]*cal\.com[^>]*>.*?</a>', '', f, flags=re.S)
+    f = re.sub(r'<div class="actions">\s*</div>\s*', '', f)
+    f = f.replace('src="../img/', 'src="/img/').replace('src="img/', 'src="/img/')
+    f = f.replace('href="start/', f'href="/{slug}/start/').replace(' id="plans-h"', '').replace(' id="faq-h"', '')
+    f = re.sub(r'<h3 style="[^"]*">', '<h3 class="sub">', f)
+    f = re.sub(r' id="(?:week|real|how|pilot|says)-h"', '', f)
+    for a, b in TEXT.items(): f = f.replace(a, b)
+    return f
+# Textos que mencionaban reuniones con Nico: ahora las atiende el equipo.
+TEXT = {
+  "Pick a plan. Buy it here, or talk to me first.": "Pick a plan. Buy it here, or book a call first.",
+  "a 20-minute call with me": "a 20-minute review call with our team",
+  "No call needed.": "No call needed.",
+  "&amp;": "and",
+  "/img/nico-real.webp": "/img/nico-portrait.webp",
+  "Nico Peak in a suit, smiling": "Nico Peak in a dark blazer",
+}
+def rows_icons(f, names):
+    it = iter(names)
+    return re.sub(r'<li><h3>', lambda m: f'<li>{ic(next(it))}<h3>', f)
+def two_icons(f):
+    f = f.replace('<div><h3>', f'<div><h3>{ic("check", "ic sm")}', 1)
+    i = f.rfind('<div><h3>'); return f[:i] + f'<div><h3>{ic("undo", "ic sm")}' + f[i + len('<div><h3>'):]
+def split_send(pilot):
+    m = re.search(r'<h3 class="sub">What you send me</h3>\s*<ul class="send">.*?</ul>', pilot, re.S)
+    return pilot.replace(m.group(0), ''), m.group(0)
+def blk(inner, cls="blk"): return f'<section class="{cls}"><div class="wrap">\n{inner}\n</div></section>'
+def title_block(h1, lead=None):
+    return f'<section class="hero"><div class="wrap"><h1>{h1}</h1>' + (f'<p class="lead">{lead}</p>' if lead else '') + '</div></section>'
+
+def build_rubro(slug, r):
+    d = json.load(open(os.path.join(ROOT, "_build/content", r["src"] + ".json"), encoding="utf8"))
+    price = "$%d" % r["pilot"]
+    assert price in d["plans"] and price in d["assure"], slug      # los precios salen del contenido viejo: tienen que coincidir
+    nic, label = r["nicho"], r["name"]
+    base = f"/{slug}/"
+    # --- portada: titulo corto, video, 2 botones ---
+    demo = f'<a href="{base}demo/">See it working</a>'
+    home = f'''<section class="hero-home"><div class="wrap">
+<span class="eyebrow">{label}</span>
+<h1>{d["h1"]}</h1>
+<p class="tag">{r["tag"]}</p>
+<div class="video" data-src="/video/{slug}.mp4" data-poster="/img/poster.jpg" data-label="Intro video for {label.lower()}">
+<img src="/img/poster.jpg" alt="Nico Peak in a dark blazer, holding its lapels" width="1920" height="1080" fetchpriority="high">
+<span class="soon-pill">{ic("play", "")}Intro video coming soon</span></div>
+{cta(slug)}
+<p class="assure">{d["assure"]}</p><p class="assure tight">A free 15-minute video call with one of our closers. {demo}</p>
+</div></section>'''
+    desc = d["desc"]
+    write(base, page(head(d["title"], desc, base, nicho=nic, slug=slug, ld=True), slug, None, home))
+    # --- How it works ---
+    pilot_main, send = split_send(clean(unwrap(d["pilot"]), slug))
+    parts = [title_block("How it works.", d["lead"])]
+    parts.append(blk(drop_h2(clean(unwrap(d["week"]), slug)).join([f'<h2>{get_h2(d["week"])}</h2>\n', ''])))
+    if "says" in d:
+        s = clean(unwrap(d["says"]), slug); parts.append(blk(f'<h2>{get_h2(s)}</h2>' + rows_icons(drop_h2(s), ["tag", "plus", "image", "alert"])))
+    if "real" in d:
+        parts.append(blk(clean(unwrap(d["real"]), slug)))
+    hw = clean(unwrap(d["how"]), slug); parts.append(blk(f'<h2>{get_h2(hw)}</h2>' + rows_icons(drop_h2(hw), ["form", "phone", "repeat", "bell"])))
+    parts.append(blk(send.replace('<h3 class="sub">', '<h2>').replace('</h3>', '</h2>', 1)))
+    parts.append(blk(f'{cta(slug)}<p class="assure" style="margin-inline:0">Want to see it first? {demo}.</p>', "blk pad-s"))
+    write(base + "how-it-works/", page(head(f"How it works | Nico Peak for {label.lower()}", f"What the AI receptionist does for {label.lower()}, step by step, and what you send to start.", base + "how-it-works/"), slug, "how-it-works", "\n".join(parts)))
+    # --- Pricing ---
+    pl = clean(unwrap(d["plans"]), slug)
+    pt = pilot_main
+    parts = [title_block("Pricing.", None),
+             blk(f'<h2>{get_h2(pt)}</h2>' + two_icons(drop_h2(pt))),
+             blk(f'<h2>{get_h2(pl)}</h2>' + drop_h2(pl)),
+             blk(cta(slug), "blk pad-s")]
+    write(base + "pricing/", page(head(f"Pricing | Nico Peak for {label.lower()}", f"The 7-day pilot ({price}) and the Founder plan, with the full refund guarantee.", base + "pricing/"), slug, "pricing", "\n".join(parts)))
+    # --- FAQ ---
+    fq = clean(unwrap(d["faq"]), slug)
+    pr = clean(d["person"], slug)
+    person = re.search(r'<div class="person">.*</div>\s*$', pr, re.S).group(0)
+    person = re.sub(r'<div class="actions">.*?</div>', '', person, flags=re.S)    # ya hay botones abajo
+    person = person.replace('<div class="person">', '<div class="person card">', 1)
+    parts = [title_block(get_h2(fq)), blk(re.search(r'<div class="faq">.*</div>', fq, re.S).group(0), "blk pad-t0"), blk(person), blk(cta(slug), "blk pad-s")]
+    write(base + "faq/", page(head(f"FAQ | Nico Peak for {label.lower()}", f"Answers for owners of {label.lower()}: pricing, the pilot, privacy and what happens after 7 days.", base + "faq/"), slug, "faq", "\n".join(parts)))
+
+# ---- portada general: Nico y su marca ----
+def build_general():
+    cards = "".join(f'<a class="trade card" href="/{s}/"><h3>{v["name"]}</h3><p>{v["blurb"]}</p><span class="go">See how it works {ic("arrow", "ic arr")}</span></a>' for s, v in RUBROS.items())
+    body = f'''<section class="hero-home left"><div class="wrap about">
+<div><span class="eyebrow">Nico Peak</span>
+<h1 style="margin-top:22px">I build AI receptionists that answer every call.</h1>
+<p class="lead">I help small businesses stop losing customers to missed calls and slow replies. I share the work on my YouTube channel.</p>
+<div class="actions"><a class="btn" href="{YT}" target="_blank" rel="noopener">Watch on YouTube</a><a class="btn btn-quiet" href="#trades">Pick your industry</a></div></div>
+<figure><img src="/img/poster.jpg" alt="Nico Peak in a dark blazer, holding its lapels" width="1920" height="1080" fetchpriority="high"></figure>
+</div></section>
+<section class="blk pad"><div class="wrap"><h2>What it does</h2>
+<ul class="rows">
+<li>{ic("clock")}<h3>Answers in under a minute</h3><p>Every missed call and web inquiry gets a reply, day or night.</p></li>
+<li>{ic("calendar")}<h3>Books the appointment</h3><p>People pick a day and time from a link, with no phone tag.</p></li>
+<li>{ic("repeat")}<h3>Follows up</h3><p>Old inquiries get a message in your company’s name, and STOP ends it.</p></li>
+<li>{ic("bell")}<h3>Tells your team</h3><p>An alert when a person is needed, and a report every day.</p></li></ul></div></section>
+<section class="blk" id="trades"><div class="wrap"><h2>Pick your industry</h2><div class="trades" style="margin-top:40px">{cards}
+<div class="trade card"><h3>Not on the list?</h3><p>Write to <a href="mailto:nico@nicopeak.cloud">nico@nicopeak.cloud</a> and tell me what your business does.</p></div></div></div></section>
+<section class="blk pad"><div class="wrap center"><h2>See the work on YouTube.</h2>
+<div class="actions"><a class="btn" href="{YT}" target="_blank" rel="noopener">Watch on YouTube</a></div></div></section>'''
+    h = head("Nico Peak | AI receptionists for small businesses", "Nico Peak builds AI receptionists that answer every missed call and web inquiry in under a minute for clinics, roofers, heating and cooling and plumbing companies.", "/", slug="hair-transplant", ld=True)
+    write("/", page(h, None, None, body))
+
+if __name__ == "__main__":
+    for s, r in RUBROS.items(): build_rubro(s, r)
+    build_general()
+    print("listo")
