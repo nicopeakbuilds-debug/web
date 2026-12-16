@@ -95,6 +95,8 @@ f.addEventListener("submit", async e => {
   if (f.seguros.value !== "no") { location.href = CALL; return; }
   btn.disabled = true; st.dataset.state = ""; st.textContent = "Sending…";
   const datos = Object.fromEntries(new FormData(f));
+  // Link propio del llamador (?l=codigo): el CRM valida el código; si no sirve, la compra sigue igual.
+  datos.l = (new URLSearchParams(location.search).get("l") || "").slice(0, 40);
   try {
     // text/plain: no CORS preflight
     const r = await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(datos) });
