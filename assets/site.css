@@ -3,7 +3,7 @@
   --bg: #050506; --ink: #f3f3f5; --ink2: rgb(243 243 245 / .74); --muted: rgb(243 243 245 / .56);
   --glass: linear-gradient(160deg, rgb(255 255 255 / .075), rgb(255 255 255 / .025) 55%, rgb(255 255 255 / .04));
   --line: rgb(255 255 255 / .11); --line2: rgb(255 255 255 / .22);
-  --blue: linear-gradient(135deg, #bcd0ff 0%, #5f86ff 55%, #2b59ff 100%);
+  --blue: linear-gradient(180deg, #ffffff 0%, #c9ccd6 100%);
   --err: #ff9a9a; --ok: #6fe0a6; --loss: #e59a9a;
   --font: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --s: 1rem; --m: clamp(1.3rem, 0.5vw + 1.15rem, 1.65rem); --l: clamp(2.3rem, 3.6vw + 1.2rem, 4.2rem);
