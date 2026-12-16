@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en" data-nicho="plumbing">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Ask a demo AI receptionist what your plumbing customers ask.">
+<meta name="robots" content="noindex,nofollow">
+<title>Live demo: a plumbing company’s AI receptionist | Nico Peak</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..700&display=swap">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="container top">
+  <a class="wordmark" href="../../"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 9 L29 28 H3 Z" fill="var(--color-ink)"/><path d="M16 9 L29 28 H19 Z" fill="var(--color-muted)"/><path d="M16 9 V2" stroke="var(--color-ink)" stroke-width="1.4"/><path d="M16 2.2 L22 4.2 L16 6.2 Z" fill="var(--color-ink)"/></svg>Nico Peak</a>
+  <div class="top-actions">
+    <a class="btn keep" href="https://cal.com/nicolas-lopez-5qfq9x/15min" target="_blank" rel="noopener">Book my 15-minute call</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="container split">
+    <div>
+      <h1>Ask it what your customers ask.</h1>
+      <p class="lead">This is Ava, an AI assistant for a made-up plumbing company, Lantern Creek Plumbing. Everything it says is an example. It gives no prices or arrival times, because in this demo the owner approved none, and it never gives repair or safety advice. Please don’t enter real customer information.</p>
+      <p class="fine">Try a question, or tap one of the examples. Your messages go to a demo assistant only.</p>
+    </div>
+    <div class="chat">
+      <div class="log" id="log" aria-live="polite"></div>
+      <div class="chips" id="chips">
+        <button type="button" class="btn btn-quiet">How much to fix a burst pipe?</button>
+        <button type="button" class="btn btn-quiet">My pipe froze this morning</button>
+        <button type="button" class="btn btn-quiet">Do you work on weekends?</button>
+      </div>
+      <noscript><p class="fine">The chat needs JavaScript. Email <a href="mailto:nico@nicopeak.cloud">nico@nicopeak.cloud</a> instead.</p></noscript>
+      <form class="ask" id="ask">
+        <label class="visually-hidden" for="q">Your question</label>
+        <input id="q" maxlength="500" placeholder="Type as a homeowner" autocomplete="off">
+        <button class="btn" type="submit">Send</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="crm" hidden>
+  <div class="container">
+    <h2>What your team receives</h2>
+    <dl class="card-data">
+      <div><dt>Job type</dt><dd id="c-job_type">Not yet</dd></div>
+      <div><dt>Urgency</dt><dd id="c-urgency">Not yet</dd></div>
+      <div><dt>Area</dt><dd id="c-area">Not yet</dd></div>
+      <div><dt>Next step</dt><dd id="c-next_step">Not yet</dd></div>
+      <div><dt>Replied in</dt><dd id="c-speed">Not yet</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section>
+  <div class="container split">
+    <div>
+      <h2>Want it with your company’s answers?</h2>
+      <p class="lead">In the real thing it uses only the answers and prices you approve. Book a 15-minute call, or leave your details and I’ll write to you.</p>
+      <div class="actions"><a class="btn" href="https://cal.com/nicolas-lopez-5qfq9x/15min" target="_blank" rel="noopener">Book my 15-minute call</a><a class="btn btn-quiet" href="../#pilot">See the 7-day pilot</a></div>
+    </div>
+    <form id="lead">
+      <div class="field"><label for="name">Your name</label><input id="name" autocomplete="name" maxlength="80" required></div>
+      <div class="field"><label for="firm">Company and city</label><input id="firm" autocomplete="organization" maxlength="120" required></div>
+      <div class="field wide"><label for="contact">Email or phone</label><input id="contact" maxlength="120" required></div>
+      <button class="btn btn-quiet" type="submit">Request my demo</button>
+      <p class="status" id="status" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><div class="container"><p class="slogan">It was never about fitting in, but about reaching the peak.</p><p class="foot-row"><span>Nico Peak</span><a href="../">Plumbing</a><a href="../../terms/">Terms</a><a href="../../privacy/">Privacy</a><a href="mailto:nico@nicopeak.cloud">nico@nicopeak.cloud</a></p></div></footer>
+
+<script>
+const WEBHOOK = "https://n8n.nicopeak.cloud/webhook/ai-demo-chat";
+const $ = id => document.getElementById(id);
+const post = body => fetch(WEBHOOK, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(body), signal: AbortSignal.timeout(20000) }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+let history = [], busy = false;
+
+function add(cls, text) {
+  const p = document.createElement("p");
+  p.className = cls;
+  p.textContent = text;
+  $("log").appendChild(p);
+  $("log").scrollTop = $("log").scrollHeight;
+  return p;
+}
+add("msg", "Hi, I’m Ava, an AI assistant for Lantern Creek Plumbing (demo). What would you like to know?");
+
+async function send(text) {
+  const message = text.trim();
+  if (!message || busy) return;
+  busy = true;
+  add("msg me", message);
+  $("q").value = "";
+  const typing = add("time", "Ava is typing…");
+  try {
+    const data = await post({ mode: "plumbing", message, history });
+    if (!data.reply) throw new Error("empty");
+    typing.remove();
+    add("msg", data.reply);
+    $("crm").hidden = false;
+    history.push({ role: "user", content: message }, { role: "assistant", content: data.reply });
+    const crm = data.crm || {};
+    for (const k of ["job_type", "urgency", "area", "next_step"]) if (crm[k]) $("c-" + k).textContent = crm[k];
+    if (data.latency_ms) $("c-speed").textContent = (data.latency_ms / 1000).toFixed(1) + " seconds";
+  } catch (e) {
+    typing.remove();
+    add("time", "The demo didn’t answer. Please try again in a moment.");
+    $("q").value = message;
+  }
+  busy = false;
+}
+$("ask").addEventListener("submit", e => { e.preventDefault(); send($("q").value); });
+$("chips").addEventListener("click", e => { const b = e.target.closest("button"); if (b) send(b.textContent); });
+
+$("lead").addEventListener("submit", async e => {
+  e.preventDefault();
+  const btn = e.target.querySelector("button"), st = $("status");
+  btn.disabled = true; st.textContent = "";
+  let ok = false;
+  try {
+    ok = (await post({ mode: "book", firm: $("firm").value, lead: { name: $("name").value, firm: $("firm").value, contact: $("contact").value, goal: "Demo con respuestas de su empresa (plomeria / plumbing)" } })).ok === true;
+  } catch (err) {}
+  st.dataset.state = ok ? "ok" : "error";
+  st.textContent = ok ? "Sent. I’ll write to you soon." : "It didn’t send. Email nico@nicopeak.cloud instead.";
+  if (ok) e.target.reset();
+  btn.disabled = false;
+});
+</script>
+</body>
+</html>
