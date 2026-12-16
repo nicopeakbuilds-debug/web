@@ -21,8 +21,8 @@
   <a class="wordmark" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 9 L29 28 H3 Z" fill="#f3f3f5"/><path d="M16 9 L29 28 H19 Z" fill="#9b9ba4"/><path d="M16 9 V2" stroke="#f3f3f5" stroke-width="1.4"/><path d="M16 2.2 L22 4.2 L16 6.2 Z" fill="#f3f3f5"/></svg>Nico Peak</a>
   <div class="top-actions">
     <div class="lang" role="group" aria-label="Language">
-      <button type="button" data-set="en" aria-pressed="true">English</button>
-      <button type="button" data-set="es" aria-pressed="false">Español</button>
+      <button type="button" data-set="en" aria-pressed="true" aria-label="English">EN</button>
+      <button type="button" data-set="es" aria-pressed="false" aria-label="Español">ES</button>
     </div>
     <a class="btn keep" href="#apply"><span lang="en">Apply</span><span lang="es">Postularme</span></a>
   </div>
@@ -138,8 +138,8 @@
   <div class="person">
     <figure><img src="../img/nico-smile.jpg" alt="Nico Peak smiling" width="900" height="900" loading="lazy"></figure>
     <div>
-      <p class="letter"><span lang="en">You’d work with me, Nico.</span><span lang="es">Vas a trabajar conmigo, Nico.</span></p>
-      <p class="letter"><span lang="en">I build an AI receptionist for local businesses: hair transplant and plastic surgery clinics, roofers, and heating and plumbing companies. This is our first calling team, so there are no client results to show yet, and I won’t make any up.</span><span lang="es">Armo una recepcionista con IA para negocios locales: clínicas capilares y de cirugía plástica, techistas y empresas de calefacción y plomería. Este es nuestro primer equipo de llamadas: todavía no hay resultados de clientes para mostrar, y no voy a inventar ninguno.</span></p>
+      <p class="letter"><span lang="en">You’d work with the Nico Peak team.</span><span lang="es">Vas a trabajar con el equipo de Nico Peak.</span></p>
+      <p class="letter"><span lang="en">We build an AI receptionist for local businesses: hair transplant and plastic surgery clinics, roofers, and heating and plumbing companies. This is our first calling team, so there are no client results to show yet, and we won’t make any up.</span><span lang="es">Armamos una recepcionista con IA para negocios locales: clínicas capilares y de cirugía plástica, techistas y empresas de calefacción y plomería. Este es nuestro primer equipo de llamadas: todavía no hay resultados de clientes para mostrar, y no vamos a inventar ninguno.</span></p>
       <div class="actions"><a class="btn" href="#apply"><span lang="en">Apply</span><span lang="es">Postularme</span></a></div>
     </div>
   </div>
@@ -223,7 +223,9 @@ function setRole(r) {
 document.querySelectorAll("[data-rol]").forEach(b => b.addEventListener("click", () => setRole(b.dataset.rol)));
 setRole((params.get("role") || params.get("rol")) === "closer" ? "closer" : "caller");
 document.querySelectorAll("[data-set]").forEach(b => b.addEventListener("click", () => setLang(b.dataset.set)));
-setLang(params.get("lang") || (navigator.language.startsWith("es") ? "es" : "en"));
+// Idioma: ?lang=, si no el del navegador (el primero de la lista); español si empieza con "es", inglés en cualquier otro caso.
+const pedido = params.get("lang"), nav = (navigator.languages && navigator.languages[0]) || navigator.language || "en";
+setLang(pedido === "es" || pedido === "en" ? pedido : (nav.toLowerCase().startsWith("es") ? "es" : "en"));
 
 const MSG = {
   sending: { en: "Sending…", es: "Enviando…" },

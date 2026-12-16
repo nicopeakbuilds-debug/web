@@ -47,7 +47,7 @@ def two_icons(f):
     f = f.replace('<div><h3>', f'<div><h3>{ic("check", "ic sm")}', 1)
     i = f.rfind('<div><h3>'); return f[:i] + f'<div><h3>{ic("undo", "ic sm")}' + f[i + len('<div><h3>'):]
 def split_send(pilot):
-    m = re.search(r'<h3 class="sub">What you send me</h3>\s*<ul class="send">.*?</ul>', pilot, re.S)
+    m = re.search(r'<h3 class="sub">What you send (?:me|us)</h3>\s*<ul class="send">.*?</ul>', pilot, re.S)
     return pilot.replace(m.group(0), ''), m.group(0)
 def blk(inner, cls="blk"): return f'<section class="{cls}"><div class="wrap">\n{inner}\n</div></section>'
 def title_block(h1, lead=None):
@@ -66,10 +66,14 @@ def build_rubro(slug, r):
 <h1>{d["h1"]}</h1>
 <p class="tag">{r["tag"]}</p>
 <div class="video" data-src="/video/{slug}.mp4" data-poster="/img/poster.jpg" data-label="Intro video for {label.lower()}">
-<img src="/img/poster.jpg" alt="Nico Peak in a dark blazer, holding its lapels" width="1920" height="1080" fetchpriority="high">
-<span class="soon-pill">{ic("play", "")}Intro video coming soon</span></div>
+<img src="/img/poster.jpg" alt="" width="1920" height="1080" fetchpriority="high">
+<a class="vplay" href="{base}demo/" aria-label="Watch how it works, 60 seconds"><span class="pbtn">{ic("playsolid", "")}</span><span class="pcap">Watch how it works <small>(60 s)</small></span></a></div>
 {cta(slug)}
 <p class="assure">{d["assure"]}</p><p class="assure tight">A free 15-minute video call with one of our closers. {demo}</p>
+<ul class="perks">
+<li>{ic("clock")}<b>Answers in under a minute</b><span>Every call and web inquiry, day or night.</span></li>
+<li>{ic("calendar")}<b>Books the {r["visit"]}</b><span>People pick a day and time themselves.</span></li>
+<li>{ic("bell")}<b>Tells your team</b><span>An email alert when a person is needed, and a daily report.</span></li></ul>
 </div></section>'''
     desc = d["desc"]
     write(base, page(head(d["title"], desc, base, nicho=nic, slug=slug, ld=True), slug, None, home))
@@ -125,7 +129,21 @@ def build_general():
     h = head("Nico Peak | AI receptionists for small businesses", "Nico Peak builds AI receptionists that answer every missed call and web inquiry in under a minute for clinics, roofers, heating and cooling and plumbing companies.", "/", slug="hair-transplant", ld=True)
     write("/", page(h, None, None, body))
 
+def refresh_hand():
+    """Paginas hechas a mano (start, demo, terms, privacy): se les renueva solo el menu de arriba."""
+    import glob
+    for f in glob.glob(os.path.join(ROOT, "**/index.html"), recursive=True):
+        t = open(f, encoding="utf8").read()
+        m = re.search(r'<!--shell:header-->(.*?)<!--/shell:header-->', t, re.S)
+        if not m: continue
+        home = re.search(r'class="wordmark" href="([^"]+)"', m.group(1)).group(1).strip("/")
+        slug = home if home in RUBROS else None
+        cur = re.search(r'href="/[a-z-]+/([a-z-]+)/" aria-current="page"', m.group(1))
+        new = header(slug, cur.group(1) if cur else None)
+        if new != m.group(0): open(f, "w", encoding="utf8", newline="").write(t.replace(m.group(0), new))
+
 if __name__ == "__main__":
     for s, r in RUBROS.items(): build_rubro(s, r)
     build_general()
+    refresh_hand()
     print("listo")

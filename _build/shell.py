@@ -8,15 +8,15 @@ FONT = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="pr
 
 # slug de la URL, clave de config.js (data-nicho), nombre para frases, precio del piloto
 RUBROS = {
-  "hair-transplant": dict(src="hair", nicho="clinicas", name="Hair transplant clinics", short="Hair transplant", pilot=530, terms="/terms/", privacy="/privacy/",
+  "hair-transplant": dict(visit="consultation", src="hair", nicho="clinicas", name="Hair transplant clinics", short="Hair transplant", pilot=530, terms="/terms/", privacy="/privacy/",
     blurb="Every inquiry answered in under a minute, and the consultation booked.", tag="Every inquiry answered in under a minute, and the consultation booked.", demo_label="See it working"),
-  "plastic-surgery": dict(src="plastic", nicho="plastica", name="Cosmetic surgery practices", short="Cosmetic surgery", pilot=530, terms="/terms/", privacy="/privacy/",
+  "plastic-surgery": dict(visit="consultation", src="plastic", nicho="plastica", name="Cosmetic surgery practices", short="Cosmetic surgery", pilot=530, terms="/terms/", privacy="/privacy/",
     blurb="Every missed call and web inquiry answered, with no surgical prices and no medical advice.", tag="Every missed call and web inquiry answered in under a minute."),
-  "roofing": dict(src="roofing", nicho="roofing", name="Roofing contractors", short="Roofing", pilot=297, terms="/terms/", privacy="/privacy/",
+  "roofing": dict(visit="inspection", src="roofing", nicho="roofing", name="Roofing contractors", short="Roofing", pilot=297, terms="/terms/", privacy="/privacy/",
     blurb="Every missed call answered in under a minute, with inspection times offered.", tag="Every missed call answered in under a minute, with inspection times offered."),
-  "hvac": dict(src="hvac", nicho="hvac", name="Heating and cooling companies", short="Heating and cooling", pilot=297, terms="/hvac/terms/", privacy="/hvac/privacy/",
+  "hvac": dict(visit="service visit", src="hvac", nicho="hvac", name="Heating and cooling companies", short="Heating and cooling", pilot=297, terms="/hvac/terms/", privacy="/hvac/privacy/",
     blurb="Every missed call answered in under a minute, with the details taken.", tag="Every missed call answered in under a minute, with the details taken."),
-  "plumbing": dict(src="plumbing", nicho="plumbing", name="Plumbing companies", short="Plumbing", pilot=297, terms="/plumbing/terms/", privacy="/plumbing/privacy/",
+  "plumbing": dict(visit="service visit", src="plumbing", nicho="plumbing", name="Plumbing companies", short="Plumbing", pilot=297, terms="/plumbing/terms/", privacy="/plumbing/privacy/",
     blurb="Every missed call answered in under a minute, with the details taken.", tag="Every missed call answered in under a minute, with the details taken."),
 }
 
@@ -35,6 +35,8 @@ def icons():
      "undo": '<path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/>',
      "clock": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
      "calendar": '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+     "playsolid": '<path d="M8 5v14l11-7z"/>',
+     "menu": '<path d="M4 8h16M4 16h16"/>',
      "arrow": '<path d="M5 12h14M13 6l6 6-6 6"/>',
     }
     return '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>' + "".join(
@@ -70,8 +72,9 @@ def header(slug=None, current=None):
         links = f'<a href="/#trades">Industries</a><a href="{YT}" target="_blank" rel="noopener">YouTube</a>'
         right = f'<a class="btn" href="{YT}" target="_blank" rel="noopener">Watch on YouTube</a>'
         home = "/"
+    menu = f'<details class="menu"><summary aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary><nav class="menu-links" aria-label="Menu">{links}</nav></details>'
     return (f'<!--shell:header--><header class="nav"><a class="wordmark" href="{home}">{MARK}Nico Peak</a>'
-            f'<nav class="nav-links" aria-label="Main">{links}</nav>{right}</header><!--/shell:header-->')
+            f'<nav class="nav-links" aria-label="Main">{links}</nav><div class="nav-end">{right}{menu}</div></header><!--/shell:header-->')
 
 def footer(slug=None):
     r = RUBROS.get(slug) if slug else None
