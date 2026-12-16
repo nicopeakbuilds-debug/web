@@ -55,11 +55,9 @@ def title_block(h1, lead=None):
 
 def coming(slug):
     trades = RUBROS[slug]["nicho"] in ("roofing", "hvac", "plumbing")
-    items = ([("transfer", "Live emergency transfer", "Urgent calls ring your on-call phone.")] if trades else []) + [
-        ("callback", "60-second callback", "New web leads get a call within a minute."),
-        ("sms", "Missed-call text-back", "Texts the caller right after a missed call."),
-        ("software", "Connects to your software", "Works with Jobber, Housecall Pro and ServiceTitan." if trades else "Syncs with your scheduling software."),
-        ("dm", "Instagram and Facebook DMs", "Answers the messages sent to your pages.")]
+    items = [("transfer", "Live emergency transfer", "Urgent calls ring your on-call phone."),
+        ("callback", "60-second callback on new web leads", "Starts as soon as the form is sent."),
+        ("software", "Connects to your software", "Works with Jobber, Housecall Pro and ServiceTitan." if trades else "Works with your scheduling software.")]
     lis = "".join(f'<li><div class="coming-top">{ic(i, "ic")}<h3>{t}</h3><span class="chip">Coming soon</span></div><p>{x}</p></li>' for i, t, x in items)
     return blk(f'<h2>What we are building next.</h2><ul class="coming c{len(items)}">{lis}</ul><p class="fine">Not included today. You are never charged for features that are not live yet.</p>')
 
