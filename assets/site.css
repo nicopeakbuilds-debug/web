@@ -396,3 +396,8 @@ input[type="file"] { background: transparent; max-width: 100%; min-width: 0; }
 .deco { -webkit-mask-image: radial-gradient(ellipse 80% 90% at 50% 40%, #000 35%, transparent 85%); mask-image: radial-gradient(ellipse 80% 90% at 50% 40%, #000 35%, transparent 85%); }
 .trade .ic { width: 32px; height: 32px; }
 @media (max-width: 40rem) { .deco svg, .hero.has-deco .deco svg { stroke-opacity: .22; stroke-width: 1.4; } .hero-home.has-deco .deco { height: 440px; } }
+
+/* ilustraciones: solo en los costados, nunca detras del texto; sin lugar (menos de 62rem) no se muestran */
+.hero-home.has-deco .deco { -webkit-mask-image: linear-gradient(90deg, #000 0, #000 12%, transparent 23%, transparent 77%, #000 88%, #000 100%); mask-image: linear-gradient(90deg, #000 0, #000 12%, transparent 23%, transparent 77%, #000 88%, #000 100%); }
+.hero.has-deco .deco { -webkit-mask-image: linear-gradient(90deg, transparent 0, transparent 66%, #000 84%); mask-image: linear-gradient(90deg, transparent 0, transparent 66%, #000 84%); }
+@media (max-width: 62rem) { .deco { display: none; } }
