@@ -32,7 +32,7 @@
   <div class="container">
     <h1>A missed call can cost you a roof.</h1>
     <p class="lead">I set up an AI receptionist for roofing companies. It answers every missed call and web inquiry in under a minute, and offers the inspection times.</p>
-    <div class="actions"><a class="btn" data-piloto data-pago="piloto" data-sin="Reserve the pilot: $297" data-asunto="Roofing pilot" href="#plans">Start the pilot: $297</a><a class="btn btn-quiet" href="https://cal.com/nicolas-lopez-5qfq9x/15min" target="_blank" rel="noopener">Book a 15-minute call</a></div>
+    <div class="actions"><a class="btn" data-piloto href="start/?plan=pilot">Start the pilot: $297</a><a class="btn btn-quiet" href="https://cal.com/nicolas-lopez-5qfq9x/15min" target="_blank" rel="noopener">Book a 15-minute call</a></div>
     <p class="assure">7-day pilot, $297. Full refund if fewer than 3 inspections are booked.</p>
   </div>
 </section>
@@ -84,16 +84,15 @@
 </section>
 
 <section class="container" id="plans" aria-labelledby="plans-h">
-  <h2 id="plans-h">Pick a plan.</h2>
-  <p class="lead">Pay by card or bank transfer. I email you within one business day to start your setup.</p>
+  <h2 id="plans-h">Pick a plan. Buy it here, or talk to me first.</h2>
+  <p class="lead">No call needed. Fill in six fields, pay by card or bank transfer, and I start your setup.</p>
   <div class="plans">
     <div class="plan main">
       <h3>Pilot</h3>
       <p class="price">$297 <small>once, 7 days</small></p>
       <ul><li>Every web inquiry answered in under a minute</li><li>AI receptionist for missed calls</li><li>One follow-up to your old list (up to 300 contacts, email only)</li><li>Alerts and a daily report</li><li>English only, standard voice and wording</li><li>Full refund if fewer than 3 inspections are booked</li></ul>
       <p class="after">Your $297 counts toward any Founder plan if you start it within 7 days after the pilot ends.</p>
-      <div class="actions"><a class="btn" data-piloto data-pago="piloto" data-sin="Reserve the pilot" data-asunto="Roofing pilot" href="#plans">Start the pilot</a></div>
-      <p class="alt">Prefer bank transfer (ACH)? <a href="mailto:nico@nicopeak.cloud?subject=Roofing%20pilot%20by%20ACH">Email me</a> and I send the details.</p>
+      <div class="actions"><a class="btn" data-piloto href="start/?plan=pilot">Start the pilot</a></div>
     </div>
     <div class="plan" id="founder">
       <h3>Founder</h3>
@@ -121,7 +120,7 @@
         <li>Founder price, kept while you stay</li>
       </ul>
       <p class="soon solo-lista">The Founder plan opens when everything in it is built. Join the list and I write to you first.</p>
-      <div class="actions"><a class="btn btn-quiet solo-listo" id="founder-go" data-pago="fundador" data-sin="Reserve the Founder plan" data-asunto="Roofing Founder plan" href="#plans">Skip the pilot</a><a class="btn btn-quiet solo-lista" href="mailto:nico@nicopeak.cloud?subject=Roofing%20Founder%20list">Join the founder list</a></div>
+      <div class="actions"><a class="btn btn-quiet solo-listo" id="founder-go" href="start/?plan=founder">Skip the pilot</a><a class="btn btn-quiet solo-lista" href="mailto:nico@nicopeak.cloud?subject=Roofing%20Founder%20list">Join the founder list</a></div>
     </div>
   </div>
   <p class="credit">Start with the pilot, then take the 12-month plan within 7 days: <b>$5,000 in total, pilot included.</b></p>
@@ -154,7 +153,7 @@
     <div>
       <p class="letter">I’m Nico. I build this and I run it myself.</p>
       <p class="letter">I’m just starting, so I have no testimonials to show you yet. That is why you get the $297 back if fewer than 3 inspections are booked.</p>
-      <div class="actions"><a class="btn" data-piloto data-pago="piloto" data-sin="Reserve the pilot: $297" data-asunto="Roofing pilot" href="#plans">Start the pilot: $297</a><a class="btn btn-quiet" href="https://cal.com/nicolas-lopez-5qfq9x/15min" target="_blank" rel="noopener">Book a 15-minute call</a></div>
+      <div class="actions"><a class="btn" data-piloto href="start/?plan=pilot">Start the pilot: $297</a><a class="btn btn-quiet" href="https://cal.com/nicolas-lopez-5qfq9x/15min" target="_blank" rel="noopener">Book a 15-minute call</a></div>
     </div>
   </div>
 </section>
@@ -166,9 +165,9 @@ const go=document.getElementById("founder-go");
 f.querySelectorAll("[data-t]").forEach(b=>b.addEventListener("click",()=>{const t=b.dataset.t;
 f.querySelectorAll("[data-t]").forEach(x=>x.setAttribute("aria-checked",x===b));
 f.querySelectorAll("[data-p]").forEach(x=>x.hidden=x.dataset.p!==t);
-go.dataset.pago="fundador"+(t==="1"?"":t);go.dataset.asunto="Roofing Founder plan"+(t==="1"?" (monthly)":" ("+t+" months)");NP.enlazar(go)}))})();</script>
+go.href="start/?plan=founder"+(t==="1"?"":t)}))})();</script>
 <script>(()=>{const u='https://crm.nicopeak.cloud/api/web';let r='';try{r=new URL(document.referrer).hostname}catch{}
 const s=e=>navigator.sendBeacon?.(u,JSON.stringify({evento:e,pagina:location.pathname,origen:r}));s('vista');
-document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;if(a.href.includes('cal.com'))s('agendar')})})();</script>
+document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;if(a.href.includes('cal.com'))s('agendar');else if(a.href.includes('/start/'))s('comprar')})})();</script>
 </body>
 </html>

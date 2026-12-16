@@ -10,25 +10,8 @@ window.NP = {
   roofing: {
     cupo: 40, lleno: false,
     fundadorListo: false, // igual que arriba, para los techistas
-    // LINKS DE PAGO DE TAKENOS (tarjeta) de /roofing. Pegar acá, entre comillas, cuando existan.
-    // Vacío = el botón dice "Reserve" y le abre un mail a Nico; no se inventa ningún link.
-    links: {
-      piloto: "",      // USD 297
-      fundador: "",    // USD 1.000 de armado (después 500/mes)
-      fundador6: "",   // USD 3.675 con tarjeta (3.500 por ACH)
-      fundador12: "",  // USD 5.250 con tarjeta (5.000 por ACH)
-    },
+  // Los links de pago de Takenos NO van acá: se cargan en el CRM → Ajustes (crm.nicopeak.cloud).
   },
-};
-// Links de pago (solo /roofing): con link va directo al pago; sin link abre un mail a Nico.
-window.NP.enlazar = a => {
-  const d = document.documentElement, nicho = window.NP[d.dataset.nicho] || window.NP.clinicas;
-  a.dataset.con = a.dataset.con || a.textContent;
-  if (nicho.lleno && a.dataset.pago === "piloto") return; // lista de espera: lo maneja el otro bloque
-  const link = (nicho.links || {})[a.dataset.pago];
-  if (/^https:\/\//.test(link || "")) { a.href = link; a.rel = "noopener"; a.textContent = a.dataset.con; return; }
-  a.textContent = a.dataset.sin || a.dataset.con;
-  a.href = "mailto:nico@nicopeak.cloud?subject=" + encodeURIComponent(a.dataset.asunto || "Roofing order");
 };
 (() => {
   const d = document.documentElement, np = window.NP;
@@ -43,6 +26,5 @@ window.NP.enlazar = a => {
       a.textContent = "Join the waitlist";
       a.href = "mailto:nico@nicopeak.cloud?subject=" + encodeURIComponent("Waitlist: " + (d.dataset.nicho === "roofing" ? "roofing pilot" : "pilot"));
     });
-    document.querySelectorAll("a[data-pago]").forEach(window.NP.enlazar);
   });
 })();
