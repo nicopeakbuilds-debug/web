@@ -248,3 +248,9 @@ html[data-cupo="lleno"] .solo-abierto { display: none !important; }
 [data-nicho="roofing"] .seg { display: grid; grid-template-columns: repeat(3, 1fr); align-self: stretch; border-radius: var(--radius-card); }
 [data-nicho="roofing"] .seg button { padding: var(--space-2xs); line-height: 1.25; border-radius: calc(var(--radius-card) - 4px); }
 [data-nicho="roofing"] .seg button em { display: block; margin: 0; }
+
+/* /team: selector Caller / Closer; lo que no es del rol elegido se oculta */
+html[data-role="closer"] [data-for="caller"], html[data-role="caller"] [data-for="closer"] { display: none !important; }
+.seg.role { margin-bottom: var(--space-lg); }
+.field .seg.role { margin-bottom: 0; }
+@media (max-width: 40rem) { .seg.role { grid-template-columns: repeat(2, 1fr); } }

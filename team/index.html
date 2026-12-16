@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="en" data-lang="en">
+<html lang="en" data-lang="en" data-role="caller">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Caller team | Nico Peak</title>
-<meta name="description" content="Commission-only cold calling to hair transplant clinics in the US and other English-speaking countries. Book the owner, earn when they pay. Apply in English or Spanish.">
+<title>Caller and closer team | Nico Peak</title>
+<meta name="description" content="Commission-only remote sales team. Callers book the meeting, closers run it, and everyone is paid when the client pays. Apply in English or Spanish.">
 <link rel="canonical" href="https://nicopeak.cloud/team/">
-<meta property="og:title" content="Caller team | Nico Peak">
-<meta property="og:description" content="Commission-only cold calling to hair transplant clinics in the US and other English-speaking countries. Book the owner, get paid when they pay.">
+<meta property="og:title" content="Caller and closer team | Nico Peak">
+<meta property="og:description" content="Commission-only remote sales team. Callers book the meeting, closers run it, and everyone is paid when the client pays.">
 <meta property="og:url" content="https://nicopeak.cloud/team/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://nicopeak.cloud/img/og.png">
@@ -34,23 +34,40 @@
 <section class="container">
   <div class="split" style="align-items:center">
     <div>
+      <div class="seg role" role="radiogroup" aria-label="Role">
+        <button type="button" role="radio" data-rol="caller" aria-checked="true"><span lang="en">Caller</span><span lang="es">Llamador</span><em><span lang="en">books</span><span lang="es">agenda</span></em></button>
+        <button type="button" role="radio" data-rol="closer" aria-checked="false"><span lang="en">Closer</span><span lang="es">Closer</span><em><span lang="en">closes</span><span lang="es">cierra</span></em></button>
+      </div>
+      <div data-for="caller">
       <h1><span lang="en">Book clinic owners. Get paid when they pay.</span><span lang="es">Agenda dueños de clínicas. Cobra cuando pagan.</span></h1>
       <p class="lead"><span lang="en">Commission-only cold calling to hair transplant clinics in the US and other English-speaking countries, from home.</span><span lang="es">Llamadas en frío a clínicas capilares de EE. UU. y otros países de habla inglesa, desde tu casa y solo a comisión.</span></p>
       <div class="actions"><a class="btn" href="#apply"><span lang="en">Apply for a seat</span><span lang="es">Postularme</span></a><a class="btn btn-quiet" href="#pay"><span lang="en">When you get paid</span><span lang="es">Cuándo se cobra</span></a></div>
+      </div>
+      <div data-for="closer">
+      <h1><span lang="en">Run the meeting. Earn 15% of what the client pays.</span><span lang="es">Haz la reunión. Cobra el 15% de lo que paga el cliente.</span></h1>
+      <p class="lead"><span lang="en">15-minute video meetings with business owners in the US and Australia, booked for you by our callers. Commission only, from home.</span><span lang="es">Reuniones de video de 15 minutos con dueños de negocios de EE. UU. y Australia, que te agendan nuestros llamadores. Desde tu casa y solo a comisión.</span></p>
+      <div class="actions"><a class="btn" href="#apply"><span lang="en">Apply as a closer</span><span lang="es">Postularme como closer</span></a><a class="btn btn-quiet" href="#pay"><span lang="en">When you get paid</span><span lang="es">Cuándo se cobra</span></a></div>
+      </div>
     </div>
     <div>
-      <table class="pay"><tbody>
+      <table class="pay" data-for="caller"><tbody>
         <tr><th scope="row">50%</th><td><span lang="en">of the 7-day pilot: $265 of each $530</span><span lang="es">del piloto de 7 días: USD 265 de cada USD 530</span></td></tr>
         <tr><th scope="row">25%</th><td><span lang="en">of the founding setup fee, when the clinic continues</span><span lang="es">del armado del plan fundador, si la clínica sigue</span></td></tr>
         <tr><th scope="row">10%</th><td><span lang="en">of the monthly fee for the first 3 months</span><span lang="es">del abono mensual durante los primeros 3 meses</span></td></tr>
         <tr><th scope="row">$20</th><td><span lang="en">per meeting held with the owner or decision maker, from a shared pool ($0 if no clinic pays)</span><span lang="es">por reunión hecha con el dueño o quien decide, de un fondo común (USD 0 si ninguna clínica paga)</span></td></tr>
       </tbody></table>
-      <p class="fine"><span lang="en">Amounts in US dollars. Everything is paid only from money clinics actually pay us. The percentages apply to the clinics you booked.</span><span lang="es">Montos en dólares. Todo se paga solo con plata que las clínicas efectivamente nos pagan. Los porcentajes son sobre las clínicas que tú agendaste.</span></p>
+      <table class="pay" data-for="closer"><tbody>
+        <tr><th scope="row">15%</th><td><span lang="en">of what the client you close pays: the pilot, the setup and the first 3 monthly payments</span><span lang="es">de lo que paga el cliente que cierras: el piloto, el armado y las 3 primeras mensualidades</span></td></tr>
+        <tr><th scope="row">15 min</th><td><span lang="en">video meetings with business owners, booked for you by our callers</span><span lang="es">de reunión de video con dueños de negocios, que te agendan nuestros llamadores</span></td></tr>
+        <tr><th scope="row">1 &amp; 15</th><td><span lang="en">paid on the 1st and the 15th of each month, in USDT</span><span lang="es">pago los días 1 y 15 de cada mes, en USDT</span></td></tr>
+      </tbody></table>
+      <p class="fine" data-for="caller"><span lang="en">Amounts in US dollars. Everything is paid only from money clinics actually pay us. The percentages apply to the clinics you booked.</span><span lang="es">Montos en dólares. Todo se paga solo con plata que las clínicas efectivamente nos pagan. Los porcentajes son sobre las clínicas que tú agendaste.</span></p>
+      <p class="fine" data-for="closer"><span lang="en">Everything is paid only from money clients actually pay us. The 15% applies to the clients you close. We don’t promise any income.</span><span lang="es">Todo se paga solo con plata que los clientes efectivamente nos pagan. El 15% es sobre los clientes que tú cierras. No prometemos ningún ingreso.</span></p>
     </div>
   </div>
 </section>
 
-<section>
+<section data-for="caller">
   <div class="container">
     <h2><span lang="en">You open the door. Nico walks through it.</span><span lang="es">Tú abres la puerta. Nico entra.</span></h2>
     <ol class="rows steps">
@@ -62,31 +79,59 @@
   </div>
 </section>
 
+<section data-for="closer">
+  <div class="container">
+    <h2><span lang="en">Callers book it. You close it.</span><span lang="es">Los llamadores agendan. Tú cierras.</span></h2>
+    <ol class="rows steps">
+      <li><h3><span lang="en">A caller books the meeting</span><span lang="es">Un llamador agenda la reunión</span></h3><p><span lang="en">15 minutes by video with a business owner in the US or Australia. Keep your availability open on your free Cal.com account.</span><span lang="es">15 minutos por video con un dueño de negocio de EE. UU. o Australia. Mantén tu disponibilidad abierta en tu cuenta gratis de Cal.com.</span></p></li>
+      <li><h3><span lang="en">You meet the owner</span><span lang="es">Te reúnes con el dueño</span></h3><p><span lang="en">Listen first, then show what the AI receptionist would do for their business.</span><span lang="es">Primero escuchas, después muestras qué haría la recepcionista con IA por su negocio.</span></p></li>
+      <li><h3><span lang="en">You close it</span><span lang="es">Cierras</span></h3><p><span lang="en">You never promise results or make up numbers. The offer is the pilot first, then the plan.</span><span lang="es">Nunca prometes resultados ni inventas cifras. La oferta es el piloto primero y después el plan.</span></p></li>
+      <li><h3><span lang="en">The client pays, you get paid</span><span lang="es">El cliente paga, tú cobras</span></h3><p><span lang="en">15% of the pilot, the setup and the first 3 monthly payments.</span><span lang="es">El 15% del piloto, del armado y de las 3 primeras mensualidades.</span></p></li>
+    </ol>
+  </div>
+</section>
+
 <section class="container" id="pay">
   <h2><span lang="en">From their payment to yours.</span><span lang="es">Del pago de ellos al tuyo.</span></h2>
   <ol class="cal three">
     <li><b><span lang="en">The clinic pays</span><span lang="es">La clínica paga</span></b><span><span lang="en">If no clinic pays, you are not paid. We don’t promise any income.</span><span lang="es">Si ninguna clínica paga, no cobras. No prometemos ningún ingreso.</span></span></li>
     <li><b><span lang="en">7 days</span><span lang="es">7 días</span></b><span><span lang="en">The refund window. Your pilot share waits until it closes. A refunded payment earns no commission.</span><span lang="es">El plazo de devolución. Tu parte del piloto espera a que venza. Un pago devuelto no genera comisión.</span></span></li>
-    <li class="end"><b><span lang="en">You get paid</span><span lang="es">Cobras</span></b><span><span lang="en">Within 48 hours, by Wise, Payoneer or USDT. Everything else within 48 hours of us collecting it.</span><span lang="es">En 48 horas, por Wise, Payoneer o USDT. Todo lo demás, dentro de las 48 horas de que nosotros cobramos.</span></span></li>
+    <li class="end"><b><span lang="en">You get paid</span><span lang="es">Cobras</span></b><span><span lang="en">On the 1st and 15th of each month, in USDT, only for what we have collected. The pilot share goes out on the first of those days after the 7 days close.</span><span lang="es">Los días 1 y 15 de cada mes, en USDT, y solo por lo que ya cobramos. La parte del piloto sale el primero de esos días después de que vencen los 7 días.</span></span></li>
   </ol>
   <ul class="rows">
     <li><h3><span lang="en">No base salary</span><span lang="es">Sin sueldo fijo</span></h3><p><span lang="en">No hourly pay either.</span><span lang="es">Tampoco pago por hora.</span></p></li>
-    <li><h3><span lang="en">The $20 meeting fee</span><span lang="es">Los USD 20 por reunión</span></h3><p><span lang="en">From a shared fund: 25% of every clinic payment. What it can’t cover yet waits for the next one. If no clinic has paid by February 28, 2027, it closes at zero.</span><span lang="es">Salen de un fondo común: el 25% de cada pago de una clínica. Lo que no alcanza a cubrir espera al siguiente. Si al 28 de febrero de 2027 ninguna pagó, se cierra en cero.</span></p></li>
-    <li><h3><span lang="en">In writing first</span><span lang="es">Primero por escrito</span></h3><p><span lang="en">These terms go into the agreement you sign before your first call.</span><span lang="es">Estas condiciones van en el acuerdo que firmas antes de tu primera llamada.</span></p></li>
+    <li data-for="caller"><h3><span lang="en">The $20 meeting fee</span><span lang="es">Los USD 20 por reunión</span></h3><p><span lang="en">From a shared fund: 25% of every clinic payment. What it can’t cover yet waits for the next one. If no clinic has paid by February 28, 2027, it closes at zero.</span><span lang="es">Salen de un fondo común: el 25% de cada pago de una clínica. Lo que no alcanza a cubrir espera al siguiente. Si al 28 de febrero de 2027 ninguna pagó, se cierra en cero.</span></p></li>
+    <li data-for="closer"><h3><span lang="en">The 15%</span><span lang="es">El 15%</span></h3><p><span lang="en">It is calculated on what the client actually pays: the pilot, the setup and the first 3 monthly payments. A refunded payment earns no commission.</span><span lang="es">Se calcula sobre lo que el cliente efectivamente paga: el piloto, el armado y las 3 primeras mensualidades. Un pago devuelto no genera comisión.</span></p></li>
+    <li><h3><span lang="en">USDT only</span><span lang="es">Solo en USDT</span></h3><p><span lang="en">The network fee of the transfer comes out of your commission.</span><span lang="es">El costo de la red de la transferencia se descuenta de tu comisión.</span></p></li>
+    <li><h3><span lang="en">In writing first</span><span lang="es">Primero por escrito</span></h3><p><span lang="en">These terms go into the agreement you sign before you start.</span><span lang="es">Estas condiciones van en el acuerdo que firmas antes de empezar.</span></p></li>
   </ul>
 </section>
 
-<section>
+<section data-for="caller">
   <div class="container">
-    <h2><span lang="en">We pay for the line. You bring the voice.</span><span lang="es">La línea la pagamos nosotros. La voz la pones tú.</span></h2>
+    <h2><span lang="en">The line is yours. We pay it back.</span><span lang="es">La línea la pones tú. Te la devolvemos.</span></h2>
     <ul class="rows">
-      <li><h3><span lang="en">A US phone line</span><span lang="es">Una línea de EE. UU.</span></h3><p><span lang="en">On KrispCall, paid by us.</span><span lang="es">En KrispCall, la pagamos nosotros.</span></p></li>
+      <li><h3><span lang="en">Your own phone line</span><span lang="es">Tu propia línea</span></h3><p><span lang="en">You pay for it from the start (we recommend KrispCall). We refund it with the first payment from a clinic you brought. If none of yours pays, it isn’t refunded.</span><span lang="es">La pagas tú desde el principio (recomendamos KrispCall). Te la devolvemos con el primer cobro de una clínica que trajiste tú. Si ninguna de las tuyas paga, no se devuelve.</span></p></li>
       <li><h3><span lang="en">Your own panel</span><span lang="es">Tu propio panel</span></h3><p><span lang="en">Your calls, your meetings and what you’re owed.</span><span lang="es">Tus llamadas, tus reuniones y lo que te corresponde cobrar.</span></p></li>
       <li><h3><span lang="en">A list every morning</span><span lang="es">Una lista cada mañana</span></h3><p><span lang="en">The clinics to call, with notes on each one.</span><span lang="es">Las clínicas a llamar, con datos de cada una.</span></p></li>
     </ul>
     <div class="two">
       <div><h3><span lang="en">December 28</span><span lang="es">28 de diciembre</span></h3><p><span lang="en">Onboarding for the first team of 8.</span><span lang="es">Inducción del primer equipo de 8.</span></p></div>
       <div><h3><span lang="en">January 4, 2027</span><span lang="es">4 de enero de 2027</span></h3><p><span lang="en">Calls start.</span><span lang="es">Empiezan las llamadas.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section data-for="closer">
+  <div class="container">
+    <h2><span lang="en">What you bring.</span><span lang="es">Lo que traes tú.</span></h2>
+    <ul class="rows">
+      <li><h3><span lang="en">Near-native English</span><span lang="es">Inglés casi nativo</span></h3><p><span lang="en">You run the meeting and present the offer in English. Your voice note is how we hear it first.</span><span lang="es">Llevas la reunión y presentas la oferta en inglés. Con tu audio lo escuchamos primero.</span></p></li>
+      <li><h3><span lang="en">A free Cal.com account</span><span lang="es">Una cuenta gratis de Cal.com</span></h3><p><span lang="en">Your availability lives there. It costs nothing to open one at cal.com.</span><span lang="es">Ahí está tu disponibilidad. Abrirla en cal.com no cuesta nada.</span></p></li>
+      <li><h3><span lang="en">US and Australia hours</span><span lang="es">Horario de EE. UU. y Australia</span></h3><p><span lang="en">Owners are met in their business hours. Tell us in the form which window you cover.</span><span lang="es">Los dueños se atienden en su horario de oficina. En el formulario cuéntanos qué franja cubres.</span></p></li>
+    </ul>
+    <div class="two">
+      <div><h3><span lang="en">January 4, 2027</span><span lang="es">4 de enero de 2027</span></h3><p><span lang="en">Calls start and the first meetings follow.</span><span lang="es">Empiezan las llamadas y llegan las primeras reuniones.</span></p></div>
     </div>
   </div>
 </section>
@@ -106,12 +151,15 @@
   <div class="container faq-wrap">
     <h2><span lang="en">Before you ask</span><span lang="es">Antes de que preguntes</span></h2>
     <div class="faq">
-      <details><summary><span lang="en">What do I need?</span><span lang="es">¿Qué necesito?</span></summary><p><span lang="en">Clear, confident spoken English, a computer or phone, a good headset and stable internet. You must be 18 or older.</span><span lang="es">Inglés hablado claro y con seguridad, una computadora o celular, buenos auriculares con micrófono e internet estable. Tienes que ser mayor de 18.</span></p></details>
-      <details><summary><span lang="en">Do I need cold calling experience?</span><span lang="es">¿Necesito experiencia en llamadas en frío?</span></summary><p><span lang="en">It helps. Tell us what you’ve done in the form, and send a short voice note so we can hear you.</span><span lang="es">Suma. Cuéntanos qué hiciste en el formulario y manda un audio corto para escucharte.</span></p></details>
-      <details><summary><span lang="en">What hours are the calls?</span><span lang="es">¿En qué horario son las llamadas?</span></summary><p><span lang="en">The clinic’s local business hours. For an East Coast clinic, 9 a.m. to 5 p.m. is 14:00 to 22:00 UTC in winter. Other countries have different windows.</span><span lang="es">En el horario local de la clínica. Para una clínica de la costa este, de 9 a 17 h son las 14 a 22 h UTC en invierno (11 a 19 h en Argentina). Otros países tienen otros horarios.</span></p></details>
-      <details><summary><span lang="en">Where can I live?</span><span lang="es">¿Desde qué país puedo llamar?</span></summary><p><span lang="en">Anywhere, if you can call during those hours and receive money by Wise, Payoneer or USDT.</span><span lang="es">Desde cualquiera, si puedes llamar en ese horario y cobrar por Wise, Payoneer o USDT.</span></p></details>
-      <details><summary><span lang="en">Do I pay anything to join?</span><span lang="es">¿Tengo que pagar algo para entrar?</span></summary><p><span lang="en">No. There is no fee, course or deposit.</span><span lang="es">No. No hay cuota, curso ni depósito.</span></p></details>
-      <details><summary><span lang="en">Will my calls be recorded?</span><span lang="es">¿Se graban mis llamadas?</span></summary><p><span lang="en">You don’t record anything. The phone system keeps a log with the time and length of each call.</span><span lang="es">No tienes que grabar nada. El sistema de teléfono guarda un registro con la hora y la duración de cada llamada.</span></p></details>
+      <details data-for="caller"><summary><span lang="en">What do I need?</span><span lang="es">¿Qué necesito?</span></summary><p><span lang="en">Clear, confident spoken English, a computer or phone, a good headset and stable internet. You must be 18 or older.</span><span lang="es">Inglés hablado claro y con seguridad, una computadora o celular, buenos auriculares con micrófono e internet estable. Tienes que ser mayor de 18.</span></p></details>
+      <details data-for="caller"><summary><span lang="en">Do I need cold calling experience?</span><span lang="es">¿Necesito experiencia en llamadas en frío?</span></summary><p><span lang="en">It helps. Tell us what you’ve done in the form, and send a short voice note so we can hear you.</span><span lang="es">Suma. Cuéntanos qué hiciste en el formulario y manda un audio corto para escucharte.</span></p></details>
+      <details data-for="caller"><summary><span lang="en">What hours are the calls?</span><span lang="es">¿En qué horario son las llamadas?</span></summary><p><span lang="en">The clinic’s local business hours. For an East Coast clinic, 9 a.m. to 5 p.m. is 14:00 to 22:00 UTC in winter. Other countries have different windows.</span><span lang="es">En el horario local de la clínica. Para una clínica de la costa este, de 9 a 17 h son las 14 a 22 h UTC en invierno (11 a 19 h en Argentina). Otros países tienen otros horarios.</span></p></details>
+      <details data-for="closer"><summary><span lang="en">What do I need?</span><span lang="es">¿Qué necesito?</span></summary><p><span lang="en">Near-native spoken English, a computer with a camera, a good headset, stable internet and a free Cal.com account. You must be 18 or older.</span><span lang="es">Inglés hablado casi nativo, una computadora con cámara, buenos auriculares con micrófono, internet estable y una cuenta gratis de Cal.com. Tienes que ser mayor de 18.</span></p></details>
+      <details data-for="closer"><summary><span lang="en">Do I need sales experience?</span><span lang="es">¿Necesito experiencia en ventas?</span></summary><p><span lang="en">It helps a lot. Tell us what you’ve sold in the form, and the voice note is your pitch.</span><span lang="es">Ayuda mucho. Cuéntanos qué vendiste en el formulario; el audio es tu presentación de venta.</span></p></details>
+      <details data-for="closer"><summary><span lang="en">What hours are the meetings?</span><span lang="es">¿En qué horario son las reuniones?</span></summary><p><span lang="en">US business hours and Australia business hours. The form asks which one you cover.</span><span lang="es">En horario de oficina de EE. UU. y de Australia. El formulario pregunta cuál cubres.</span></p></details>
+      <details><summary><span lang="en">Where can I live?</span><span lang="es">¿Desde qué país puedo trabajar?</span></summary><p><span lang="en">Anywhere, if you can work during your window and receive money in USDT.</span><span lang="es">Desde cualquiera, si puedes trabajar en tu horario y cobrar en USDT.</span></p></details>
+      <details><summary><span lang="en">Do I pay anything to join?</span><span lang="es">¿Tengo que pagar algo para entrar?</span></summary><p><span lang="en" data-for="caller">There is no fee, course or deposit. The only cost is your own phone line, and we refund it with the first payment from a clinic you brought.</span><span lang="es" data-for="caller">No hay cuota, curso ni depósito. El único gasto es tu propia línea, y te la devolvemos con el primer cobro de una clínica que trajiste tú.</span><span lang="en" data-for="closer">No. There is no fee, course or deposit. The Cal.com account is free.</span><span lang="es" data-for="closer">No. No hay cuota, curso ni depósito. La cuenta de Cal.com es gratis.</span></p></details>
+      <details data-for="caller"><summary><span lang="en">Will my calls be recorded?</span><span lang="es">¿Se graban mis llamadas?</span></summary><p><span lang="en">You don’t record anything. The phone system keeps a log with the time and length of each call.</span><span lang="es">No tienes que grabar nada. El sistema de teléfono guarda un registro con la hora y la duración de cada llamada.</span></p></details>
     </div>
   </div>
 </section>
@@ -120,19 +168,25 @@
   <div class="split">
     <div>
       <h2><span lang="en">Apply for a seat</span><span lang="es">Postúlate</span></h2>
-      <p class="lead"><span lang="en">We listen to every voice note and reply by email within 48 hours. If you move forward, you get a link to a short online training.</span><span lang="es">Escuchamos cada audio y respondemos por mail en 48 horas. Si sigues, recibes un link a un entrenamiento online corto.</span></p>
+      <p class="lead" data-for="caller"><span lang="en">We listen to every voice note and reply by email within 48 hours. If you move forward, you get a link to a short online training.</span><span lang="es">Escuchamos cada audio y respondemos por mail en 48 horas. Si sigues, recibes un link a un entrenamiento online corto.</span></p>
+      <p class="lead" data-for="closer"><span lang="en">We listen to every sales pitch and reply by email within 48 hours.</span><span lang="es">Escuchamos cada presentación de venta y respondemos por mail en 48 horas.</span></p>
       <p class="fine"><span lang="en">We use your details to review your application and, if you join, to work with you. Email nico@nicopeak.cloud to delete them. <a href="/privacy/">Privacy policy</a>.</span><span lang="es">Usamos tus datos para revisar tu postulación y, si entras, para trabajar contigo. Escribe a nico@nicopeak.cloud para borrarlos. <a href="/privacy/">Política de privacidad</a>.</span></p>
     </div>
     <form id="form">
+      <div class="field wide"><label id="rolelab"><span lang="en">I’m applying as</span><span lang="es">Me postulo como</span></label><div class="seg role" role="radiogroup" aria-label="I’m applying as">
+        <button type="button" role="radio" data-rol="caller" aria-checked="true"><span lang="en">Caller</span><span lang="es">Llamador</span><em><span lang="en">books</span><span lang="es">agenda</span></em></button>
+        <button type="button" role="radio" data-rol="closer" aria-checked="false"><span lang="en">Closer</span><span lang="es">Closer</span><em><span lang="en">closes</span><span lang="es">cierra</span></em></button>
+      </div></div>
       <div class="field"><label for="name"><span lang="en">Full name</span><span lang="es">Nombre completo</span></label><input id="name" name="name" autocomplete="name" maxlength="80" required></div>
       <div class="field"><label for="country"><span lang="en">Country you live in</span><span lang="es">País donde vives</span></label><input id="country" name="country" autocomplete="country-name" maxlength="60" required></div>
       <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" maxlength="120" required></div>
       <div class="field"><label for="whatsapp"><span lang="en">WhatsApp, with country code</span><span lang="es">WhatsApp, con código de país</span></label><input id="whatsapp" name="whatsapp" type="tel" autocomplete="tel" maxlength="30" required></div>
       <div class="field"><label for="english"><span lang="en">Spoken English level</span><span lang="es">Nivel de inglés hablado</span></label><select id="english" name="english" required><option value=""></option><option>B1</option><option>B2</option><option>C1</option><option>C2</option><option value="Native">Native / Nativo</option></select></div>
-      <div class="field"><label for="experience"><span lang="en">Years of cold calling</span><span lang="es">Años haciendo llamadas en frío</span></label><select id="experience" name="experience" required><option value=""></option><option>0</option><option value="&lt;1">&lt; 1</option><option>1-3</option><option>3+</option></select></div>
-      <div class="field"><label for="hours"><span lang="en">Hours a day you can call</span><span lang="es">Horas por día que puedes llamar</span></label><input id="hours" name="hours" type="number" min="1" max="12" inputmode="numeric" required></div>
-      <div class="field"><label for="schedule"><span lang="en">When can you call?</span><span lang="es">¿En qué horario puedes llamar?</span></label><select id="schedule" name="schedule" required><option value=""></option><option value="us">US business hours</option><option value="au">Australia / New Zealand business hours</option><option value="uk">UK / Ireland business hours</option></select></div>
-      <div class="field wide"><label><span lang="en">60-second voice note in English: “Why would a business owner give you 1 minute?”</span><span lang="es">Audio de 60 segundos en inglés: «Why would a business owner give you 1 minute?»</span></label>
+      <div class="field"><label for="experience"><span lang="en" data-for="caller">Years of cold calling</span><span lang="es" data-for="caller">Años haciendo llamadas en frío</span><span lang="en" data-for="closer">Years of sales or closing experience</span><span lang="es" data-for="closer">Años de experiencia vendiendo o cerrando</span></label><select id="experience" name="experience" required><option value=""></option><option>0</option><option value="&lt;1">&lt; 1</option><option>1-3</option><option>3+</option></select></div>
+      <div class="field"><label for="hours"><span lang="en" data-for="caller">Hours a day you can call</span><span lang="es" data-for="caller">Horas por día que puedes llamar</span><span lang="en" data-for="closer">Hours a day you can take meetings</span><span lang="es" data-for="closer">Horas por día que puedes tomar reuniones</span></label><input id="hours" name="hours" type="number" min="1" max="12" inputmode="numeric" required></div>
+      <div class="field"><label for="schedule"><span lang="en" data-for="caller">When can you call?</span><span lang="es" data-for="caller">¿En qué horario puedes llamar?</span><span lang="en" data-for="closer">Which hours can you cover?</span><span lang="es" data-for="closer">¿Qué horario puedes cubrir?</span></label><select id="schedule" name="schedule" required><option value=""></option><option value="us">US business hours</option><option value="au">Australia / New Zealand business hours</option><option value="uk">UK / Ireland business hours</option></select></div>
+      <div class="field" data-for="closer"><label for="cal"><span lang="en">Your Cal.com link (free account)</span><span lang="es">Tu link de Cal.com (cuenta gratis)</span></label><input id="cal" name="cal" type="url" inputmode="url" maxlength="160" placeholder="https://cal.com/your-name"></div>
+      <div class="field wide"><label><span lang="en" data-for="caller">60-second voice note in English: “Why would a business owner give you 1 minute?”</span><span lang="es" data-for="caller">Audio de 60 segundos en inglés: «Why would a business owner give you 1 minute?»</span><span lang="en" data-for="closer">60-second voice note in English: give us a sales pitch, as if we were a business owner you’re meeting for the first time. Sell anything you know well.</span><span lang="es" data-for="closer">Audio de 60 segundos en inglés: danos una presentación de venta, como si fuéramos un dueño de negocio que conoces por primera vez. Vende lo que mejor conozcas.</span></label>
         <div class="rec"><button type="button" class="btn btn-quiet" id="rec"><span lang="en">Record</span><span lang="es">Grabar</span></button><span id="recinfo" class="fine"></span></div>
         <audio id="recplay" controls hidden style="width:100%;margin-top:8px"></audio>
         <small><span lang="en">Or upload a file:</span><span lang="es">O sube un archivo:</span> <input id="audiofile" type="file" accept="audio/*" style="min-height:0;border:0;padding:0;width:auto"></small></div>
@@ -156,8 +210,20 @@ const params = new URLSearchParams(location.search);
 function setLang(l) {
   root.lang = l; root.dataset.lang = l;
   document.querySelectorAll("[data-set]").forEach(b => b.setAttribute("aria-pressed", b.dataset.set === l));
-  document.title = l === "es" ? "Equipo de llamadas | Nico Peak" : "Caller team | Nico Peak";
+  setTitle();
 }
+const TITLE = { en: "Caller and closer team | Nico Peak", es: "Equipo de llamadores y closers | Nico Peak" };
+function setTitle() { document.title = TITLE[root.dataset.lang] || TITLE.en; }
+// Rol: llamador (por defecto) o closer; ?role=closer deja la página lista para un aviso de closers.
+function setRole(r) {
+  root.dataset.role = r;
+  document.querySelectorAll("[data-rol]").forEach(b => b.setAttribute("aria-checked", b.dataset.rol === r));
+  const eng = document.getElementById("english");
+  [...eng.options].forEach(o => { o.hidden = o.disabled = r === "closer" && (o.value === "B1" || o.value === "B2"); });
+  if (eng.selectedOptions[0] && eng.selectedOptions[0].disabled) eng.value = "";
+}
+document.querySelectorAll("[data-rol]").forEach(b => b.addEventListener("click", () => setRole(b.dataset.rol)));
+setRole((params.get("role") || params.get("rol")) === "closer" ? "closer" : "caller");
 document.querySelectorAll("[data-set]").forEach(b => b.addEventListener("click", () => setLang(b.dataset.set)));
 setLang(params.get("lang") || (navigator.language.startsWith("es") ? "es" : "en"));
 
@@ -198,6 +264,7 @@ form.addEventListener("submit", async e => {
     if (!token) {
       const data = Object.fromEntries(new FormData(form));
       delete data.audiofile; data.lang = root.dataset.lang; data.ref = params.get("ref") || "";
+      if (root.dataset.role === "closer") data.rol = "closer"; else delete data.cal;
       const res = await fetch(CRM + "/postular", { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(data), signal: AbortSignal.timeout(20000) });
       const j = await res.json(); if (!res.ok || !j.ok) throw new Error(j.error || "x"); token = j.token;
     }
