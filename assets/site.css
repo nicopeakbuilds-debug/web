@@ -336,7 +336,7 @@ html[data-cupo="lleno"] .spots i { background: var(--loss); box-shadow: none; }
 .close h2, .close p { margin: 0; } .close p { color: var(--ink2); } .close .actions { margin-top: 16px; justify-content: center; }
 
 /* un solo botón de acción por pantalla: el del menú se esconde cuando la página ya muestra el mismo */
-.nav-end > .btn, .top-actions > .btn { transition: opacity .25s, visibility .25s; } .nav-end > .btn.is-off, .top-actions > .btn.is-off { opacity: 0; visibility: hidden; pointer-events: none; }
+.nav-end > .btn, .top-actions > .btn { transition: opacity .25s, visibility .25s; } .nav-end > .btn.is-off, .top-actions > .btn.is-off { opacity: 0; visibility: hidden; pointer-events: none; background: transparent; border-color: transparent; box-shadow: none; }
 .sticky-cta { transition: transform .3s, opacity .3s; } .sticky-cta.is-off { transform: translateY(110%); opacity: 0; pointer-events: none; }
 @media (max-width: 40rem) { body.has-sticky .nav-end > .btn { display: none; } }
 .hero-home.left + .blk { padding-top: 96px; } @media (max-width: 62rem) { .hero-home.left + .blk { padding-top: 64px; } }
@@ -349,3 +349,5 @@ main > section > h2 + :is(.rows, .cal, .two, .faq, .gets, .trades) { margin-top:
 body:has(#quiz) main > section:last-of-type h2 { max-width: none; margin-inline: auto; }
 main .container > h2 + :is(.rows, .cal, .two, .faq, .gets, .trades) { margin-top: 32px; }
 .cal + :is(.rows, .two, .plans), .rows + :is(.rows, .two, .cal), .two + :is(.rows, .cal) { margin-top: 20px; }
+/* menú equilibrado: los links quedan en el centro aunque el botón de la derecha esté escondido */
+@media (min-width: 62rem) { .nav:has(.nav-links:not(:empty)) { display: grid; grid-template-columns: 1fr auto 1fr; } .nav:has(.nav-links:not(:empty)) .nav-end { justify-self: end; } }
