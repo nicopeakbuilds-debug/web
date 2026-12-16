@@ -12,11 +12,14 @@ window.NP = {
     fundadorListo: false, // igual que arriba, para los techistas
   // Los links de pago de Takenos NO van acá: se cargan en el CRM → Ajustes (crm.nicopeak.cloud).
   },
+  // HVAC y plomería: mismo manejo que roofing (cupo 40 es provisorio hasta que Nico lo confirme).
+  hvac: { cupo: 40, lleno: false, fundadorListo: false },
+  plumbing: { cupo: 40, lleno: false, fundadorListo: false },
 };
 (() => {
   const d = document.documentElement, np = window.NP;
   const nicho = np[d.dataset.nicho] || np.clinicas;
-  d.dataset.fundador = (d.dataset.nicho === "roofing" ? nicho.fundadorListo : np.fundadorListo) ? "listo" : "lista";
+  d.dataset.fundador = (nicho.fundadorListo ?? np.fundadorListo) ? "listo" : "lista";
   d.dataset.cupo = nicho.lleno ? "lleno" : "abierto";
   document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll("[data-cupo-n]").forEach(s => s.textContent = nicho.cupo);

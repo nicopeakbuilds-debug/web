@@ -32,7 +32,7 @@
   <div class="container">
     <h1>A missed call can cost you a burst-pipe job.</h1>
     <p class="lead">I set up an AI receptionist for plumbing companies. It answers every missed call and web inquiry in under a minute, takes the details, and offers the service visit times.</p>
-    <div class="actions"><a class="btn" data-piloto href="https://cal.com/nicolas-lopez-5qfq9x/15min" target="_blank" rel="noopener">Start the pilot</a><a class="btn btn-quiet" href="https://cal.com/nicolas-lopez-5qfq9x/15min" target="_blank" rel="noopener">Book a 15-minute call</a></div>
+    <div class="actions"><a class="btn" data-piloto href="start/?plan=pilot">Start the pilot</a><a class="btn btn-quiet" href="https://cal.com/nicolas-lopez-5qfq9x/15min" target="_blank" rel="noopener">Book a 15-minute call</a></div>
     <p class="assure">7-day pilot, $297. Full refund if fewer than 3 service visits are booked.</p>
     <p class="assure"><a href="demo/">See it working</a></p>
   </div>
@@ -85,14 +85,14 @@
 
 <section class="container" id="plans" aria-labelledby="plans-h">
   <h2 id="plans-h">Plans.</h2>
-  <p class="lead">Book a 15-minute call and I will walk you through the pilot and the Founder plan.</p>
+  <p class="lead">No call needed. Fill in a short form, pay by card or bank transfer, and I start your setup.</p>
   <div class="plans">
     <div class="plan main">
       <h3>Pilot</h3>
       <p class="price">$297 <small>once, 7 days</small></p>
       <ul><li>Every web inquiry answered in under a minute</li><li>AI receptionist for missed calls</li><li>One follow-up to your old list (up to 300 contacts, email only)</li><li>Alerts by email and a daily report</li><li>English only, standard voice and wording</li><li>Full refund if fewer than 3 service visits are booked</li></ul>
       <p class="after">Your $297 counts toward any Founder plan if you start it within 7 days after the pilot ends.</p>
-      <div class="actions"><a class="btn" href="https://cal.com/nicolas-lopez-5qfq9x/15min" target="_blank" rel="noopener">Book a 15-minute call</a></div>
+      <div class="actions"><a class="btn" data-piloto href="start/?plan=pilot">Start the pilot</a></div>
     </div>
     <div class="plan" id="founder">
       <h3>Founder</h3>
@@ -134,7 +134,7 @@
     <div>
       <p class="letter">I’m Nico. I build this and I run it myself.</p>
       <p class="letter">I’m just starting, so I have no testimonials to show you yet. That is why you get your money back if fewer than 3 service visits are booked.</p>
-      <div class="actions"><a class="btn" data-piloto href="https://cal.com/nicolas-lopez-5qfq9x/15min" target="_blank" rel="noopener">Start the pilot</a><a class="btn btn-quiet" href="https://cal.com/nicolas-lopez-5qfq9x/15min" target="_blank" rel="noopener">Book a 15-minute call</a></div>
+      <div class="actions"><a class="btn" data-piloto href="start/?plan=pilot">Start the pilot</a><a class="btn btn-quiet" href="https://cal.com/nicolas-lopez-5qfq9x/15min" target="_blank" rel="noopener">Book a 15-minute call</a></div>
     </div>
   </div>
 </section>
@@ -144,5 +144,6 @@
 <script>(()=>{const u='https://crm.nicopeak.cloud/api/web';let r='';try{r=new URL(document.referrer).hostname}catch{}
 const s=e=>navigator.sendBeacon?.(u,JSON.stringify({evento:e,pagina:location.pathname,origen:r}));s('vista');
 document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;if(a.href.includes('cal.com'))s('agendar');else if(a.href.includes('/start/'))s('comprar')})})();</script>
+<script>(()=>{const l=new URLSearchParams(location.search).get("l");if(l)document.querySelectorAll('a[href^="start/"]').forEach(a=>a.href+="&l="+encodeURIComponent(l))})();</script>
 </body>
 </html>
