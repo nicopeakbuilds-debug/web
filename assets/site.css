@@ -326,9 +326,9 @@ html[data-cupo="lleno"] .spots i { background: var(--loss); box-shadow: none; }
 
 /* entrada suave */
 @keyframes sube { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
-.hero-home .wrap > *, .hero .wrap > * { animation: sube .6s cubic-bezier(.2, .7, .2, 1) both; }
+.hero-home .wrap > *, .hero .wrap > * { animation: sube .45s ease-out both; }
 .hero-home .wrap > :nth-child(2), .hero .wrap > :nth-child(2) { animation-delay: .08s; } .hero-home .wrap > :nth-child(3), .hero .wrap > :nth-child(3) { animation-delay: .16s; } .hero-home .wrap > :nth-child(n+4) { animation-delay: .24s; }
-.rv { opacity: 0; transform: translateY(16px); transition: opacity .6s cubic-bezier(.2, .7, .2, 1) var(--d, 0ms), transform .6s cubic-bezier(.2, .7, .2, 1) var(--d, 0ms); }
+.rv { opacity: 0; transform: translateY(12px); transition: opacity .35s ease-out var(--d, 0ms), transform .35s ease-out var(--d, 0ms); }
 .rv.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; } }
 
