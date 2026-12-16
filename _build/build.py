@@ -53,6 +53,15 @@ def blk(inner, cls="blk"): return f'<section class="{cls}"><div class="wrap">\n{
 def title_block(h1, lead=None):
     return f'<section class="hero"><div class="wrap"><h1>{h1}</h1>' + (f'<p class="lead">{lead}</p>' if lead else '') + '</div></section>'
 
+def spots(slug):
+    if slug in ("hvac", "plumbing"):
+        return '<p class="spots"><i></i><span>We take a limited number of pilots each month</span></p>'
+    return '<p class="spots"><i></i><span class="solo-abierto">We take <span data-cupo-n>40</span> pilots a month</span><span class="solo-lleno">This month is full: join the waitlist</span></p>'
+
+def sticky(html, slug):
+    """Celular: el boton del piloto queda fijo abajo mientras se lee."""
+    return html.replace('<body>', '<body class="has-sticky">', 1).replace('</main>', '</main>\n<div class="sticky-cta">' + pilot_btn(slug) + '</div>', 1)
+
 def build_rubro(slug, r):
     d = json.load(open(os.path.join(ROOT, "_build/content", r["src"] + ".json"), encoding="utf8"))
     price = "$%d" % r["pilot"]
@@ -70,6 +79,7 @@ def build_rubro(slug, r):
 <a class="vplay" href="{base}demo/" aria-label="Watch how it works, 60 seconds"><span class="pbtn">{ic("playsolid", "")}</span><span class="pcap">Watch how it works <small>(60 s)</small></span></a></div>
 {cta(slug)}
 <p class="assure">{d["assure"]}</p><p class="assure tight">A free 15-minute video call with one of our closers. {demo}</p>
+{spots(slug)}
 <ul class="perks">
 <li>{ic("clock")}<b>Answers in under a minute</b><span>Every call and web inquiry, day or night.</span></li>
 <li>{ic("calendar")}<b>Books the {r["visit"]}</b><span>People pick a day and time themselves.</span></li>
@@ -88,7 +98,7 @@ def build_rubro(slug, r):
     hw = clean(unwrap(d["how"]), slug); parts.append(blk(f'<h2>{get_h2(hw)}</h2>' + rows_icons(drop_h2(hw), ["form", "phone", "repeat", "bell"])))
     parts.append(blk(send.replace('<h3 class="sub">', '<h2>').replace('</h3>', '</h2>', 1)))
     parts.append(blk(f'{cta(slug)}<p class="assure" style="margin-inline:0">Want to see it first? {demo}.</p>', "blk pad-s"))
-    write(base + "how-it-works/", page(head(f"How it works | Nico Peak for {label.lower()}", f"What the AI receptionist does for {label.lower()}, step by step, and what you send to start.", base + "how-it-works/"), slug, "how-it-works", "\n".join(parts)))
+    write(base + "how-it-works/", sticky(page(head(f"How it works | Nico Peak for {label.lower()}", f"What the AI receptionist does for {label.lower()}, step by step, and what you send to start.", base + "how-it-works/"), slug, "how-it-works", "\n".join(parts)), slug))
     # --- Pricing ---
     pl = clean(unwrap(d["plans"]), slug)
     pt = pilot_main
@@ -96,7 +106,7 @@ def build_rubro(slug, r):
              blk(f'<h2>{get_h2(pt)}</h2>' + two_icons(drop_h2(pt))),
              blk(f'<h2>{get_h2(pl)}</h2>' + drop_h2(pl)),
              blk(cta(slug), "blk pad-s")]
-    write(base + "pricing/", page(head(f"Pricing | Nico Peak for {label.lower()}", f"The 7-day pilot ({price}) and the Founder plan, with the full refund guarantee.", base + "pricing/"), slug, "pricing", "\n".join(parts)))
+    write(base + "pricing/", sticky(page(head(f"Pricing | Nico Peak for {label.lower()}", f"The 7-day pilot ({price}) and the Founder plan, with the full refund guarantee.", base + "pricing/"), slug, "pricing", "\n".join(parts)), slug))
     # --- FAQ ---
     fq = clean(unwrap(d["faq"]), slug)
     pr = clean(d["person"], slug)

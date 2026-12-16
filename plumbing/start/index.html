@@ -58,11 +58,13 @@ const PRECIO = { piloto: [297, 297], fundador: [1000, 1000] };
 const usd = n => "$" + n.toLocaleString("en-US");
 const f = document.getElementById("form"), st = document.getElementById("status"), btn = document.getElementById("enviar");
 const plan = () => f.plan.value;
+let llamar = false;
 function pintar() {
   const [h, p] = PLANES[plan()];
   document.getElementById("titulo").textContent = h;
   document.getElementById("resumen").textContent = p;
   const [ach, card] = PRECIO[plan()], tarjeta = f.pago.value === "tarjeta";
+  if (!llamar) btn.textContent = "Continue to payment · " + usd(tarjeta ? card : ach);
   document.querySelectorAll("[data-precio]").forEach(s => s.textContent = usd(PRECIO[s.dataset.precio][tarjeta ? 1 : 0]));
   document.getElementById("ahorro").textContent = card > ach ? (tarjeta ? `By card: ${usd(card)}. By bank transfer: ${usd(ach)}.` : `You save ${usd(card - ach)} paying by bank transfer.`) : "";
 }
@@ -75,12 +77,13 @@ f.querySelectorAll("[name=plan]").forEach(r => r.addEventListener("change", espe
 espera();
 f.querySelectorAll("[name=plan], [name=pago]").forEach(r => r.addEventListener("change", pintar));
 pintar();
+f.addEventListener("invalid", () => { st.dataset.state = "error"; st.textContent = "Please check the highlighted fields."; }, true);
 f.addEventListener("submit", async e => {
   e.preventDefault();
-  btn.disabled = true; st.dataset.state = ""; st.textContent = "Sending…";
+  btn.disabled = true; btn.textContent = "Sending…"; st.dataset.state = ""; st.textContent = "Sending…";
   const datos = Object.fromEntries(new FormData(f)); datos.plan = "plomeriab_" + datos.plan; datos.rubro = "plomeria";
   // Link propio del llamador (?l=codigo): el CRM valida el código; si no sirve, la compra sigue igual.
-  datos.respuestas = window.NPQ?.answers || {};
+  datos.respuestas = window.NPQ?.payload?.() || {}; if (window.NPQ?.token) datos.r = window.NPQ.token;
   datos.l = (new URLSearchParams(location.search).get("l") || window.NPL || "").slice(0, 40);
   try {
     // text/plain: no CORS preflight
@@ -121,7 +124,7 @@ f.addEventListener("submit", async e => {
   } catch (err) {
     st.dataset.state = "error";
     st.textContent = err.message + ". You can also email nico@nicopeak.cloud.";
-    btn.disabled = false;
+    btn.disabled = false; pintar();
   }
 });
 </script>

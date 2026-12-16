@@ -55,7 +55,7 @@ def book_btn(slug, cls="btn btn-quiet", text=None):
 
 def pilot_btn(slug, label=None, cls="btn"):
     r = RUBROS[slug]
-    return f'<a class="{cls}" data-piloto href="/{slug}/start/?plan=pilot">{label or "Start the pilot: $%d" % r["pilot"]}</a>'
+    return f'<a class="{cls}" data-piloto href="/{slug}/start/?plan=pilot">{label or "Start the pilot · $%d" % r["pilot"]}</a>'
 
 def cta(slug):
     return f'<div class="actions">{pilot_btn(slug)}{book_btn(slug)}</div>'
