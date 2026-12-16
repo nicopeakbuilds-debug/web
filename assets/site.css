@@ -230,3 +230,21 @@ fieldset.field legend { font-size: var(--text-sm); color: var(--color-ink-2); ma
   .seg button { padding: var(--space-2xs); line-height: 1.25; border-radius: calc(var(--radius-card) - 4px); }
   .seg button em { display: block; margin: 0; }
 }
+
+/* fundador y cupo: se prenden/apagan desde assets/config.js */
+html:not([data-fundador="listo"]) .solo-listo { display: none !important; }
+html[data-fundador="listo"] .solo-lista { display: none !important; }
+html:not([data-cupo="lleno"]) .solo-lleno { display: none !important; }
+html[data-cupo="lleno"] .solo-abierto { display: none !important; }
+.credit { margin-top: var(--space-xl); padding: var(--space-md) var(--space-lg); border: var(--rule-hair) solid var(--color-ink); border-radius: var(--radius-card); font-size: var(--text-lead); max-width: 52ch; }
+.credit b { font-weight: 600; }
+.plan .after { color: var(--color-muted); font-size: var(--text-sm); }
+.plan .soon { color: var(--color-ink-2); font-size: var(--text-sm); }
+.plan .alt { font-size: var(--text-sm); color: var(--color-muted); }
+.roof-hero { padding-block: var(--space-3xl) var(--space-xl); }
+.roof-hero h1 { max-width: 14ch; }
+.roof-hero .lead { max-width: 40ch; }
+.roof-hero .actions { margin-top: var(--space-lg); }
+[data-nicho="roofing"] .seg { display: grid; grid-template-columns: repeat(3, 1fr); align-self: stretch; border-radius: var(--radius-card); }
+[data-nicho="roofing"] .seg button { padding: var(--space-2xs); line-height: 1.25; border-radius: calc(var(--radius-card) - 4px); }
+[data-nicho="roofing"] .seg button em { display: block; margin: 0; }
