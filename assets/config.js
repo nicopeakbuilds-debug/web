@@ -1,20 +1,19 @@
 /* Lo único que hay que tocar para cambiar lo que dice la web (clínicas y /roofing).
    Guardar el archivo y subirlo: no hace falta tocar nada más. */
 window.NP = {
-  // Clínicas: false = los botones del Fundador dicen "Join the founder list" y no se ve "Skip the pilot".
-  // Pasar a true SOLO cuando estén armados todos los extras del Fundador (tope: 15/1).
-  fundadorListo: false,
+  // Plan Fundador abierto (16/12/2026). false lo oculta de las compras y de los botones.
+  fundadorListo: true,
 
   // Cupo de pilotos por mes. Si se llena, poner lleno: true y los botones pasan a "Join the waitlist".
   clinicas: { cupo: 40, lleno: false },
   roofing: {
     cupo: 40, lleno: false,
-    fundadorListo: false, // igual que arriba, para los techistas
+    fundadorListo: true, // igual que arriba, para los techistas
   // Los links de pago de Takenos NO van acá: se cargan en el CRM → Ajustes (crm.nicopeak.cloud).
   },
   // HVAC y plomería: mismo manejo que roofing (cupo 40 es provisorio hasta que Nico lo confirme).
-  hvac: { cupo: 40, lleno: false, fundadorListo: false },
-  plumbing: { cupo: 40, lleno: false, fundadorListo: false },
+  hvac: { cupo: 40, lleno: false, fundadorListo: true },
+  plumbing: { cupo: 40, lleno: false, fundadorListo: true },
 };
 (() => {
   const d = document.documentElement, np = window.NP;

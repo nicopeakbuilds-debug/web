@@ -260,3 +260,24 @@ html[data-role="closer"] [data-for="caller"], html[data-role="caller"] [data-for
 .split .lead, .legal .hero .lead { font-size: var(--s); font-weight: 400; line-height: 1.65; max-width: 58ch; }
 .split h1 { max-width: 14ch; }
 .person img { filter: none; } .faq { max-width: none; margin-inline: 0; }
+
+/* Cuestionario antes de pagar (/start) */
+.quiz { max-width: 720px; margin-inline: auto; padding: clamp(24px, 4vw, 44px); border: 1px solid var(--line); border-radius: 28px; background: var(--glass); backdrop-filter: blur(14px); }
+.q-bar { height: 4px; border-radius: 4px; background: rgb(255 255 255 / .12); overflow: hidden; }
+.q-bar i { display: block; height: 100%; border-radius: 4px; background: #fff; transition: width .4s cubic-bezier(.16, 1, .3, 1); }
+.q-step { margin: 14px 0 0; color: var(--muted); }
+.q-set { border: 0; padding: 0; margin: 12px 0 0; min-width: 0; }
+.q-title, .q-sys-h { padding: 0; margin: 0 0 22px; font-size: var(--m); font-weight: 600; letter-spacing: -.02em; line-height: 1.2; }
+.q-sys-h { margin-top: 22px; }
+.q-opts { display: grid; gap: 10px; }
+.q-opts label { display: flex; gap: 14px; align-items: center; min-height: 58px; padding: 10px 20px; border: 1px solid var(--line2); border-radius: 18px; background: rgb(0 0 0 / .3); cursor: pointer; color: var(--ink); transition: border-color .2s, background .2s; }
+.q-opts label:hover { border-color: rgb(255 255 255 / .45); }
+.q-opts label:has(input:checked) { border-color: #fff; background: rgb(255 255 255 / .09); }
+.q-opts input { width: 20px; height: 20px; margin: 0; flex: none; accent-color: #fff; }
+.q-nav { display: flex; gap: 12px; justify-content: space-between; margin-top: 26px; }
+.q-nav .btn { min-height: 48px; }
+.q-sub { margin: 0 0 22px; color: var(--ink2); }
+.q-sys { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 10px; }
+.q-sys li { display: grid; gap: 2px; padding: 14px 18px; border: 1px solid var(--line); border-radius: 18px; background: rgb(255 255 255 / .04); }
+.q-sys b { font-weight: 600; } .q-sys span { color: var(--ink2); }
+@media (max-width: 640px) { .q-nav { flex-direction: column-reverse; } .quiz { border-radius: 22px; } }

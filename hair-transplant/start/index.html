@@ -16,7 +16,8 @@
 <!--shell:header--><header class="nav"><a class="wordmark" href="/hair-transplant/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 9 L29 28 H3 Z" fill="#f3f3f5"/><path d="M16 9 L29 28 H19 Z" fill="#9b9ba4"/><path d="M16 9 V2" stroke="#f3f3f5" stroke-width="1.4"/><path d="M16 2.2 L22 4.2 L16 6.2 Z" fill="#f3f3f5"/></svg>Nico Peak</a><nav class="nav-links" aria-label="Main"><a href="/hair-transplant/how-it-works/">How it works</a><a href="/hair-transplant/pricing/">Pricing</a><a href="/hair-transplant/faq/">FAQ</a></nav><a class="btn" data-piloto href="/hair-transplant/start/?plan=pilot">Start the pilot</a></header><!--/shell:header-->
 <main>
 <section class="hero"><div class="container"><h1 id="titulo">Start the pilot.</h1><p class="lead" id="resumen">$530 once. Live within 3 business days of getting your details. Full refund if fewer than 3 consultations are booked in 7 days.</p></div></section>
-<section><div class="container split">
+<section id="quiz-wrap"><div class="container"><div class="quiz" id="quiz" data-rubro="hair-transplant" hidden></div></div></section>
+<section id="pedido"><div class="container split">
   <h2>Your order</h2>
   <div>
     <form id="form">
@@ -92,6 +93,7 @@ f.addEventListener("submit", async e => {
   btn.disabled = true; st.dataset.state = ""; st.textContent = "Sending…";
   const datos = Object.fromEntries(new FormData(f));
   // Link propio del llamador (?l=codigo): el CRM valida el código; si no sirve, la compra sigue igual.
+  datos.respuestas = window.NPQ?.answers || {};
   datos.l = (new URLSearchParams(location.search).get("l") || window.NPL || "").slice(0, 40);
   try {
     // text/plain: no CORS preflight
@@ -137,5 +139,6 @@ f.addEventListener("submit", async e => {
 });
 </script>
 <script src="/assets/np.js"></script>
+<script src="/assets/quiz.js"></script>
 </body>
 </html>
