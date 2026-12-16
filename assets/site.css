@@ -358,3 +358,4 @@ input[type="file"] { background: transparent; max-width: 100%; min-width: 0; }
 :is(.rows, .cal, .gets, .trades, .plans, .perks, .two, .proof, details) :is(p, li, dd) { text-wrap: balance; }
 .split h1 { font-size: clamp(2.1rem, 2.4vw + 1rem, 3.2rem); }
 .seg.role { width: fit-content; max-width: 100%; } @media (max-width: 40rem) { .seg.role { width: auto; } }
+.q-skipform .q-consent { margin-top: -8px; }

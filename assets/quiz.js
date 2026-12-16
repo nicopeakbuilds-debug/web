@@ -157,7 +157,7 @@
     const fc = field("q-c", "Business name", { maxLength: 120, autocomplete: "organization", required: true, value: nombre });
     const fw = field("q-w", "WhatsApp, with country code", { type: "tel", maxLength: 30, autocomplete: "tel", placeholder: "+1 305 555 0123" });
     const fe = field("q-e", "Email", { type: "email", maxLength: 120, autocomplete: "email" });
-    form.append(el("p", "q-hint", "WhatsApp or email: at least one."));
+    form.append(el("p", "q-hint", "WhatsApp or email: at least one."), el("p", "q-hint q-consent", "By adding your WhatsApp, you agree we can message you there about your order. Reply STOP anytime."));
     const hp = el("div", "visually-hidden"); hp.setAttribute("aria-hidden", "true"); const hpi = el("input"); hpi.name = "hp"; hpi.tabIndex = -1; hpi.autocomplete = "off"; hp.append(hpi); form.append(hp);
     const st = el("p", "status"); st.setAttribute("role", "status");
     const nav = el("div", "q-nav");
