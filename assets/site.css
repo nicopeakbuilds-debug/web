@@ -382,25 +382,11 @@ input[type="file"] { background: transparent; max-width: 100%; min-width: 0; }
 @media (max-width: 40rem) { :root { --blur: blur(8px); } }
 @supports not (backdrop-filter: blur(1px)) { :root { --glass: linear-gradient(160deg, #15181c, #0e1013); --glass-hi: linear-gradient(160deg, #1d2126, #15181c); } }
 
-.has-deco { position: relative; }
-.deco { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; -webkit-mask-image: radial-gradient(ellipse 75% 85% at 50% 35%, #000 25%, transparent 78%); mask-image: radial-gradient(ellipse 75% 85% at 50% 35%, #000 25%, transparent 78%); }
-.hero-home.has-deco .deco { bottom: auto; height: min(520px, 62%); }
-.hero.has-deco .deco { -webkit-mask-image: linear-gradient(270deg, #000 0, transparent 85%); mask-image: linear-gradient(270deg, #000 0, transparent 85%); }
-.deco svg { width: 100%; height: 100%; fill: none; stroke: #fff; stroke-opacity: .13; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
-.hero.has-deco .deco svg { stroke-opacity: .16; }
-.has-deco > .wrap { position: relative; z-index: 1; }
 .sep { display: block; margin: 0 0 48px; fill: none; stroke: #fff; stroke-opacity: .16; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
 .sep rect { stroke: none; }
 .trade .ic { margin-bottom: 18px; }
-.deco svg { stroke-opacity: .24; } .hero.has-deco .deco svg { stroke-opacity: .26; }
-.deco { -webkit-mask-image: radial-gradient(ellipse 80% 90% at 50% 40%, #000 35%, transparent 85%); mask-image: radial-gradient(ellipse 80% 90% at 50% 40%, #000 35%, transparent 85%); }
 .trade .ic { width: 32px; height: 32px; }
-@media (max-width: 40rem) { .deco svg, .hero.has-deco .deco svg { stroke-opacity: .22; stroke-width: 1.4; } .hero-home.has-deco .deco { height: 440px; } }
 
-/* ilustraciones: solo en los costados, nunca detras del texto; sin lugar (menos de 62rem) no se muestran */
-.hero-home.has-deco .deco { -webkit-mask-image: linear-gradient(90deg, #000 0, #000 12%, transparent 23%, transparent 77%, #000 88%, #000 100%); mask-image: linear-gradient(90deg, #000 0, #000 12%, transparent 23%, transparent 77%, #000 88%, #000 100%); }
-.hero.has-deco .deco { -webkit-mask-image: linear-gradient(90deg, transparent 0, transparent 66%, #000 84%); mask-image: linear-gradient(90deg, transparent 0, transparent 66%, #000 84%); }
-@media (max-width: 62rem) { .deco { display: none; } }
 
 /* play exactamente en el centro del video; el texto va debajo, sin mover el boton */
 .vplay { justify-content: center; padding: 0; }

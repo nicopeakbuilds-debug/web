@@ -177,18 +177,12 @@ HL = [  # (texto del titulo, frase clave en lima)
  ("Get paid when they pay.", "Get paid when they pay."), ("Earn 15% of what the client pays.", "Earn 15% of what the client pays."),
  ("Cobra cuando pagan.", "Cobra cuando pagan."), ("Cobra el 15% de lo que paga el cliente.", "Cobra el 15% de lo que paga el cliente."),
 ]
-def add_deco():
-    """Una ilustracion de linea del rubro detras del titulo de cada pagina (idempotente)."""
-    for s in RUBROS:
-        for f in glob.glob(os.path.join(ROOT, s, "**/index.html"), recursive=True):
-            if any(x in f for x in ("terms", "privacy")): continue
-            t = open(f, encoding="utf8").read()
-            if 'class="deco"' in t: continue
-            home = os.path.abspath(f) == os.path.abspath(os.path.join(ROOT, s, "index.html"))
-            a = '<section class="hero-home">' if home else '<section class="hero">'
-            if a not in t: continue
-            t = t.replace(a, a.replace('">', ' has-deco">') + deco.hero(s), 1)
-            open(f, "w", encoding="utf8", newline="").write(t)
+def quitar_deco():
+    """Saca la ilustracion del rubro de cada pagina: Nico no quiere dibujos ahi (17/12/2026)."""
+    for f in glob.glob(os.path.join(ROOT, "**/index.html"), recursive=True):
+        t = open(f, encoding="utf8").read()
+        n = re.sub(r'<div class="deco" aria-hidden="true">.*?</svg></div>', '', t, flags=re.S).replace(' has-deco"', '"')
+        if n != t: open(f, "w", encoding="utf8", newline="").write(n)
 
 def highlight_titles():
     """Pone en lima la frase clave de cada titulo h1 (idempotente)."""
@@ -210,5 +204,5 @@ if __name__ == "__main__":
     build_general()
     refresh_hand()
     highlight_titles()
-    add_deco()
+    quitar_deco()
     print("listo")
