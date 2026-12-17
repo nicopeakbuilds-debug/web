@@ -178,12 +178,14 @@ HL = [  # (texto del titulo, frase clave en lima)
  ("Cobra cuando pagan.", "Cobra cuando pagan."), ("Cobra el 15% de lo que paga el cliente.", "Cobra el 15% de lo que paga el cliente."),
 ]
 def add_deco():
-    """Una ilustracion de linea del rubro detras del titulo de cada pagina (idempotente)."""
+    """El objeto plateado del rubro al costado del titulo de cada pagina (idempotente)."""
     for s in RUBROS:
         for f in glob.glob(os.path.join(ROOT, s, "**/index.html"), recursive=True):
             if any(x in f for x in ("terms", "privacy")): continue
             t = open(f, encoding="utf8").read()
-            if 'class="deco"' in t: continue
+            if 'class="deco"' in t:  # ya tenía uno (también el dibujo de línea viejo): se cambia por el actual
+                t = re.sub(r'<div class="deco" aria-hidden="true">.*?</(?:svg|div)></div>', lambda m: deco.hero(s), t, count=1, flags=re.S)
+                open(f, "w", encoding="utf8", newline="").write(t); continue
             home = os.path.abspath(f) == os.path.abspath(os.path.join(ROOT, s, "index.html"))
             a = '<section class="hero-home">' if home else '<section class="hero">'
             if a not in t: continue
