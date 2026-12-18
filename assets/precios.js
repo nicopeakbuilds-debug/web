@@ -74,7 +74,9 @@
     const m6 = b.m6 ?? A + 4 * M, m12 = b.m12 ?? Math.round(M * 12 * 0.8 / 100) * 100;
     return { piloto: P, armado: A, mensual: M, m6, m12, m6c: card(m6), m12c: card(m12),
       ahorro6: A + 5 * M - m6, ahorro12: A + 11 * M - m12, cred_armado: A - P, cred6: m6 - P, cred6c: card(m6) - P,
-      cred12: m12 - P, cred12c: card(m12) - P };
+      cred12: m12 - P, cred12c: card(m12) - P,
+      // salida anticipada del plan de 12 meses: se cobra el armado (incluye el mes 1) + mensualidad por cada mes siguiente
+      uso6: A + 5 * M, dev6: Math.max(0, m12 - (A + 5 * M)), dev9: Math.max(0, m12 - (A + 8 * M)) };
   };
   const fmt = n => "$" + Math.round(n).toLocaleString("en-US");
 

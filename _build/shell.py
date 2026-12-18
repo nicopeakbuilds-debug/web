@@ -32,7 +32,8 @@ def precios(slug):
     m6, m12 = A + 4 * M, int(M * 12 * 8 / 10 / 100 + 0.5) * 100
     card = lambda n: -(-n * 105 // 100)          # +5 %, redondeo hacia arriba
     return dict(piloto=P, armado=A, mensual=M, m6=m6, m12=m12, m6c=card(m6), m12c=card(m12),
-        ahorro6=A + 5 * M - m6, ahorro12=A + 11 * M - m12, cred_armado=A - P, cred6=m6 - P, cred6c=card(m6) - P, cred12=m12 - P, cred12c=card(m12) - P)
+        ahorro6=A + 5 * M - m6, ahorro12=A + 11 * M - m12, cred_armado=A - P, cred6=m6 - P, cred6c=card(m6) - P, cred12=m12 - P, cred12c=card(m12) - P,
+        uso6=A + 5 * M, dev6=max(0, m12 - (A + 5 * M)), dev9=max(0, m12 - (A + 8 * M)))
 def fill(text, slug):
     """{{clave}} o {{rubro/clave}} -> <span data-pr="clave">$1,200</span> (precios.js lo actualiza con la API)."""
     def one(m):
