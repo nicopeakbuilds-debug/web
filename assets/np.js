@@ -1,4 +1,4 @@
-/* Comun a todas las paginas: codigo del llamador (?l=), boton de reunion, precios del Fundador, video y conteo de visitas. */
+/* Comun a todas las paginas: codigo del llamador (?l=), boton de reunion, precios del Fundador y conteo de visitas. */
 (() => {
   const q = new URLSearchParams(location.search);
   let l = (q.get("l") || "").slice(0, 40);
@@ -22,19 +22,6 @@
     f.querySelectorAll("[data-p]").forEach(x => x.hidden = x.dataset.p !== t);
     if (go) { const u = new URL(go.href); u.searchParams.set("plan", "founder" + (t === "1" ? "" : t)); go.href = u.pathname + u.search; }
   }));
-  // Video de la portada: si el archivo existe se muestra el reproductor; si no, queda el cuadro con la foto.
-  document.querySelectorAll(".video[data-src]").forEach(async box => {
-    const src = box.dataset.src;
-    try {
-      if (!(await fetch(src, { method: "HEAD" })).ok) return;
-      const v = document.createElement("video");
-      v.controls = true; v.playsInline = true; v.preload = "metadata"; v.poster = box.dataset.poster; v.src = src;
-      v.setAttribute("aria-label", box.dataset.label || "Intro video");
-      const cc = src.replace(/\.mp4$/, ".vtt");
-      if ((await fetch(cc, { method: "HEAD" }).catch(() => ({}))).ok) { const t = document.createElement("track"); t.kind = "captions"; t.src = cc; t.srclang = "en"; t.label = "English"; t.default = true; v.append(t); }
-      box.replaceChildren(v); box.classList.add("live");
-    } catch {}
-  });
   // Entrada suave: los bloques aparecen al llegar a la pantalla (solo con JS y sin "reducir movimiento").
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px 12% 0px" });
