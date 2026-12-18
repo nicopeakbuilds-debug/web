@@ -14,13 +14,14 @@ window.NP = {
   // HVAC y plomería: mismo manejo que roofing (cupo 40 es provisorio hasta que Nico lo confirme).
   hvac: { cupo: 40, lleno: false, fundadorListo: true },
   plumbing: { cupo: 40, lleno: false, fundadorListo: true },
-  // Rubros de febrero-marzo 2027 (rama rubros-feb-mar, sin publicar): cupo PROVISORIO hasta que Nico lo confirme.
-  electrical: { cupo: 40, lleno: false, fundadorListo: true },
-  garage: { cupo: 40, lleno: false, fundadorListo: true },
-  medspa: { cupo: 40, lleno: false, fundadorListo: true },
-  lasik: { cupo: 40, lleno: false, fundadorListo: true },
-  implants: { cupo: 40, lleno: false, fundadorListo: true },
-  injury: { cupo: 40, lleno: false, fundadorListo: false },
+  // Rubros de febrero-marzo 2027 (rama rubros-feb-mar, sin publicar): plan Fundador (18/12): 10 pilotos por rubro EN TOTAL y despues solo Fundador.
+  // El cupo real y los precios los lee assets/precios.js del CRM; esto es el respaldo.
+  electrical: { cupo: 10, lleno: false, fundadorListo: true },
+  garage: { cupo: 10, lleno: false, fundadorListo: true },
+  medspa: { cupo: 10, lleno: false, fundadorListo: true },
+  lasik: { cupo: 10, lleno: false, fundadorListo: true },
+  implants: { cupo: 10, lleno: false, fundadorListo: true },
+  injury: { cupo: 10, lleno: false, fundadorListo: false },
 };
 (() => {
   const d = document.documentElement, np = window.NP;

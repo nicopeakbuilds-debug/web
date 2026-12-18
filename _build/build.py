@@ -12,6 +12,8 @@ def write(path, s):
     open(p, "w", encoding="utf8", newline="\n").write(s)
 
 def page(h, slug, current, body, scripts=""):
+    if slug and RUBROS[slug].get("hidden"):  # rubros feb-mar: precio y cupo de pilotos desde el CRM (assets/precios.js)
+        scripts += '<script src="/assets/precios.js"></script>'
     return h + f'<body>\n{icons()}\n{header(slug, current)}\n<main id="top">\n{body}\n</main>\n{footer(slug)}\n<script src="/assets/np.js"></script>{scripts}\n</body>\n</html>\n'
 
 # ---- trozos del contenido viejo ----
@@ -32,7 +34,7 @@ def clean(f, slug):
     f = re.sub(r' id="(?:week|real|how|pilot|says)-h"', '', f)
     for a, b in TEXT.items(): f = f.replace(a, b)
     if RUBROS[slug].get("sin_start"):  # sin /start/ todavia: los botones de los planes llevan a la reunion y el texto no promete compra directa
-        f = re.sub(r'<a ([^>]*)href="/' + slug + r'/start/[^"]*"([^>]*)>[^<]*</a>', lambda m: f'<a {m.group(1).replace("data-piloto ", "")}href="{book_href(slug)}" data-book="{slug}" rel="noopener"{m.group(2)}>{BOOK_TEXT}</a>', f)
+        f = re.sub(r'<a ([^>]*)href="/' + slug + r'/start/[^"]*"([^>]*)>(?:[^<]|<span[^>]*>[^<]*</span>)*</a>', lambda m: f'<a {m.group(1).replace("data-piloto ", "")}href="{book_href(slug)}" data-book="{slug}" rel="noopener"{m.group(2)}>{BOOK_TEXT}</a>', f)
         f = re.sub(r"No call needed\.[^<]*", "Book a free 15-minute call with our team. We confirm the details and send your payment link.", f)
         f = f.replace("Pick a plan. Buy it here, or book a call first.", "Pick a plan, then book a call.")
     return f
@@ -119,7 +121,7 @@ def build_rubro(slug, r):
     pl = clean(unwrap(d["plans"]), slug)
     pt = pilot_main
     parts = [title_block("Pricing.", None),
-             blk(f'<h2>{get_h2(pt)}</h2>' + two_icons(drop_h2(pt))),
+             blk(f'<h2>{get_h2(pt)}</h2>' + two_icons(drop_h2(pt))).replace('<section class="blk">', '<section class="blk" data-solo-piloto>' if r.get("hidden") else '<section class="blk">', 1),  # rubros feb-mar: el bloque del piloto se oculta cuando el CRM dice 0 pilotos
              blk(f'<h2>{get_h2(pl)}</h2>' + drop_h2(pl)),
              coming(slug),
              blk(f'<div class="actions">{book_btn(slug, "btn btn-alt")}</div>', "blk pad-s")]
