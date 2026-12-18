@@ -31,6 +31,10 @@ def clean(f, slug):
     f = re.sub(r'<h3 style="[^"]*">', '<h3 class="sub">', f)
     f = re.sub(r' id="(?:week|real|how|pilot|says)-h"', '', f)
     for a, b in TEXT.items(): f = f.replace(a, b)
+    if RUBROS[slug].get("sin_start"):  # sin /start/ todavia: los botones de los planes llevan a la reunion y el texto no promete compra directa
+        f = re.sub(r'<a ([^>]*)href="/' + slug + r'/start/[^"]*"([^>]*)>[^<]*</a>', lambda m: f'<a {m.group(1).replace("data-piloto ", "")}href="{book_href(slug)}" data-book="{slug}" rel="noopener"{m.group(2)}>{BOOK_TEXT}</a>', f)
+        f = re.sub(r"No call needed\.[^<]*", "Book a free 15-minute call with our team. We confirm the details and send your payment link.", f)
+        f = f.replace("Pick a plan. Buy it here, or book a call first.", "Pick a plan, then book a call.")
     return f
 # Textos que mencionaban reuniones con Nico: ahora las atiende el equipo.
 TEXT = {
@@ -56,7 +60,7 @@ def title_block(h1, lead=None):
 
 def coming(slug):
     nicho = RUBROS[slug]["nicho"]
-    trades = nicho in ("roofing", "hvac", "plumbing")
+    trades = nicho in ("roofing", "hvac", "plumbing", "electrical", "garage")
     items = [("callback", "60-second callback on new web leads", "Starts as soon as the form is sent."),
         ("software", "Connects to your software", "Works with Jobber, Housecall Pro and ServiceTitan." if trades else "Works with your scheduling software.")]
     if trades: items.insert(0, ("transfer", "Live emergency transfer", "Urgent calls ring your on-call phone."))
@@ -65,7 +69,7 @@ def coming(slug):
     return blk(f'{deco.sep(slug)}<h2>What we are building next.</h2><ul class="coming c{len(items)}">{lis}</ul><p class="fine">Coming soon to Founder plans. You are never charged for features that are not live yet.</p>')
 
 def spots(slug):
-    if slug in ("hvac", "plumbing"):
+    if slug in ("hvac", "plumbing") or RUBROS[slug].get("hidden"):
         return '<p class="spots"><i></i><span>We take a limited number of pilots each month</span></p>'
     return '<p class="spots"><i></i><span class="solo-abierto">We take <span data-cupo-n>40</span> pilots a month</span><span class="solo-lleno">This month is full: join the waitlist</span></p>'
 
@@ -75,19 +79,20 @@ def sticky(html, slug):
 
 def build_rubro(slug, r):
     d = json.load(open(os.path.join(ROOT, "_build/content", r["src"] + ".json"), encoding="utf8"))
-    price = "$%d" % r["pilot"]
-    assert price in d["plans"] and price in d["assure"], slug      # los precios salen del contenido viejo: tienen que coincidir
+    price = "$%d" % r["pilot"] if r["pilot"] else None
+    assert price is None or (price in d["plans"] and price in d["assure"]), slug      # los precios salen del contenido viejo: tienen que coincidir
     nic, label = r["nicho"], r["name"]
     base = f"/{slug}/"
     # --- portada: titulo corto, video, 2 botones ---
-    demo = f'<a href="{base}demo/">See it working</a>'
+    demo_url = f"{base}how-it-works/" if r.get("sin_start") else f"{base}demo/"  # sin /demo/ todavia
+    demo = f'<a href="{demo_url}">See it working</a>'
     home = f'''<section class="hero-home"><div class="wrap">
 <span class="eyebrow">{label}</span>
 <h1>{d["h1"]}</h1>
 <p class="tag">{r["tag"]}</p>
 <div class="video" data-src="/video/{slug}.mp4" data-poster="/img/poster-c.webp" data-label="Intro video for {label.lower()}">
 <img src="/img/poster-c.webp" alt="" width="1920" height="1080" fetchpriority="high">
-<a class="vplay" href="{base}demo/" aria-label="Watch how it works, 60 seconds"><span class="pbtn">{ic("playsolid", "")}</span><span class="pcap">Watch how it works <small>(60 s)</small></span></a></div>
+<a class="vplay" href="{demo_url}" aria-label="Watch how it works, 60 seconds"><span class="pbtn">{ic("playsolid", "")}</span><span class="pcap">Watch how it works <small>(60 s)</small></span></a></div>
 {cta(slug)}
 <p class="assure">{re.sub(r"^[^.]*\$\d[\d,]*\.\s*", "", d["assure"])}</p><p class="assure tight">A free 15-minute video call with one of our closers.</p>
 {spots(slug)}
@@ -118,7 +123,7 @@ def build_rubro(slug, r):
              blk(f'<h2>{get_h2(pl)}</h2>' + drop_h2(pl)),
              coming(slug),
              blk(f'<div class="actions">{book_btn(slug, "btn btn-alt")}</div>', "blk pad-s")]
-    write(base + "pricing/", sticky(page(head(f"Pricing | Nico Peak for {label.lower()}", f"The 7-day pilot ({price}) and the Founder plan, with the full refund guarantee.", base + "pricing/"), slug, "pricing", "\n".join(parts)), slug))
+    write(base + "pricing/", sticky(page(head(f"Pricing | Nico Peak for {label.lower()}", (f"The 7-day pilot ({price}) and the Founder plan, with the full refund guarantee." if price else "The 7-day pilot and the Founder plan, and how pricing works."), base + "pricing/"), slug, "pricing", "\n".join(parts)), slug))
     # --- FAQ ---
     fq = clean(unwrap(d["faq"]), slug)
     pr = clean(d["person"], slug)
@@ -130,7 +135,7 @@ def build_rubro(slug, r):
 
 # ---- portada general: Nico y su marca ----
 def build_general():
-    cards = "".join(f'<a class="trade card" href="/{s}/">{ic("rub_" + s.split("-")[0])}<h3>{v["name"]}</h3><p>{v["blurb"]}</p><span class="go">See how it works {ic("arrow", "ic arr")}</span></a>' for s, v in RUBROS.items())
+    cards = "".join(f'<a class="trade card" href="/{s}/">{ic("rub_" + s.split("-")[0])}<h3>{v["name"]}</h3><p>{v["blurb"]}</p><span class="go">See how it works {ic("arrow", "ic arr")}</span></a>' for s, v in RUBROS.items() if not v.get("hidden"))
     body = f'''<section class="hero-home left"><div class="wrap about">
 <div><span class="eyebrow">For clinics and home services</span>
 <h1 style="margin-top:22px">I build AI receptionists that answer every call.</h1>
@@ -170,7 +175,8 @@ def refresh_hand():
 HL = [  # (texto del titulo, frase clave en lima)
  ("I build AI receptionists that answer every call.", "every call."),
  ("A missed call can cost you a roof.", "cost you a roof."), ("A missed call can cost you a furnace job.", "cost you a furnace job."),
- ("A missed call can cost you a burst-pipe job.", "cost you a burst-pipe job."), ("A missed call can cost you a consultation.", "cost you a consultation."),
+ ("A missed call can cost you a burst-pipe job.", "cost you a burst-pipe job."), ("A missed call can cost you an electrical job.", "cost you an electrical job."),
+ ("A missed call can cost you a broken-spring job.", "cost you a broken-spring job."), ("A missed call can cost you a client.", "cost you a client."), ("A missed call can cost you a consultation.", "cost you a consultation."),
  ("One missed call can be a $7,000 to $15,000 patient.", "a $7,000 to $15,000 patient."),
  ("How it works.", "it works."), ("Pricing.", "Pricing."), ("Questions owners ask.", "owners ask."),
  ("Ask it what your patients ask.", "your patients ask."), ("Ask it what your customers ask.", "your customers ask."), ("Start the pilot.", "the pilot."),

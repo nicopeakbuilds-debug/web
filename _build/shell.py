@@ -18,6 +18,20 @@ RUBROS = {
     blurb="Every missed call answered in under a minute, with the details taken.", tag="Every missed call answered in under a minute, with the details taken."),
   "plumbing": dict(visit="service visit", src="plumbing", nicho="plumbing", name="Plumbing companies", short="Plumbing", pilot=297, terms="/plumbing/terms/", privacy="/plumbing/privacy/",
     blurb="Every missed call answered in under a minute, with the details taken.", tag="Every missed call answered in under a minute, with the details taken."),
+  # Rubros de febrero-marzo 2027 (rama rubros-feb-mar, 18/12). hidden: no salen en la portada general ni en el pie de los otros rubros hasta que Nico los publique.
+  # sin_start: todavia no hay /start/ ni /demo/ (el CRM no tiene sus planes): los botones llevan a la reunion con un closer. pilot=None: precio PENDIENTE (abogados).
+  "electrical": dict(visit="service visit", src="electrical", nicho="electrical", name="Electrical contractors", short="Electrical", pilot=297, terms="/electrical/terms/", privacy="/privacy/",
+    blurb="Every missed call answered in under a minute, with the details taken.", tag="Every missed call answered in under a minute, with the details taken.", hidden=True, sin_start=True),
+  "garage-doors": dict(visit="service visit", src="garage", nicho="garage", name="Garage door companies", short="Garage doors", pilot=297, terms="/garage-doors/terms/", privacy="/privacy/",
+    blurb="Every missed call answered in under a minute, with the details taken.", tag="Every missed call answered in under a minute, with the details taken.", hidden=True, sin_start=True),
+  "med-spa": dict(visit="consultation", src="medspa", nicho="medspa", name="Med spas", short="Med spas", pilot=530, terms="/med-spa/terms/", privacy="/privacy/",
+    blurb="Every missed call and web inquiry answered, with no medical advice.", tag="Every missed call and web inquiry answered in under a minute.", hidden=True, sin_start=True),
+  "lasik": dict(visit="consultation", src="lasik", nicho="lasik", name="LASIK practices", short="LASIK", pilot=530, terms="/lasik/terms/", privacy="/privacy/",
+    blurb="Every missed call and web inquiry answered, with no medical advice.", tag="Every missed call and web inquiry answered in under a minute.", hidden=True, sin_start=True),
+  "dental-implants": dict(visit="consultation", src="implants", nicho="implants", name="Full-arch implant practices", short="Dental implants", pilot=530, terms="/dental-implants/terms/", privacy="/privacy/",
+    blurb="Every missed call and web inquiry answered, with no prices you did not approve.", tag="Every missed call and web inquiry answered in under a minute.", hidden=True, sin_start=True),
+  "personal-injury": dict(visit="case review call", src="injury", nicho="injury", name="Personal injury law firms", short="Personal injury", pilot=None, terms="/personal-injury/terms/", privacy="/privacy/",
+    blurb="Every missed call answered in under a minute, with no legal advice.", tag="Every missed call answered in under a minute, with no legal advice.", hidden=True, sin_start=True),
 }
 
 def icons():
@@ -61,10 +75,12 @@ def book_btn(slug, cls="btn btn-quiet", text=None):
 
 def pilot_btn(slug, label=None, cls="btn"):
     r = RUBROS[slug]
+    if r.get("sin_start"):  # sin pagina de compra todavia: el boton principal es la reunion
+        return book_btn(slug, cls)
     return f'<a class="{cls}" data-piloto href="/{slug}/start/?plan=pilot">{label or "Start the pilot · $%d" % r["pilot"]}</a>'
 
 def cta(slug):
-    return f'<div class="actions">{pilot_btn(slug)}{book_btn(slug)}</div>'
+    return f'<div class="actions">{pilot_btn(slug)}{"" if RUBROS[slug].get("sin_start") else book_btn(slug)}</div>'
 
 def header(slug=None, current=None):
     """Menu de arriba. slug=None: portada general."""
@@ -86,7 +102,7 @@ def footer(slug=None, trades_row=True):
     r = RUBROS.get(slug) if slug else None
     terms, priv = (r["terms"], r["privacy"]) if r else ("/terms/", "/privacy/")
     # sin repetir: el logo ya lleva al inicio y al rubro actual; el pie solo suma lo que el menu no tiene
-    trades = "".join(f'<a href="/{s}/">{v["short"]}</a>' for s, v in RUBROS.items() if s != slug)
+    trades = "".join(f'<a href="/{s}/">{v["short"]}</a>' for s, v in RUBROS.items() if s != slug and not v.get("hidden"))
     first = '<a href="/">All industries</a>' if slug else '<a href="/team/">Join the team</a>'
     row2 = f'<p class="foot-row foot-trades">{trades}</p>' if trades_row else ""
     return (f'<!--shell:footer--><footer><div class="wrap"><p class="slogan">It was never about fitting in, but about reaching the peak.</p>'
