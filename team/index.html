@@ -185,9 +185,10 @@
       <div class="field"><label for="schedule"><span lang="en" data-for="caller">When can you call?</span><span lang="es" data-for="caller">¿En qué horario puedes llamar?</span><span lang="en" data-for="closer">Which hours can you cover?</span><span lang="es" data-for="closer">¿Qué horario puedes cubrir?</span></label><select id="schedule" name="schedule" required><option value=""></option><option value="us">US business hours</option><option value="au">Australia / New Zealand business hours</option><option value="uk">UK / Ireland business hours</option></select></div>
       <div class="field" data-for="closer"><label for="cal"><span lang="en">Your Cal.com link (free account)</span><span lang="es">Tu link de Cal.com (cuenta gratis)</span></label><input id="cal" name="cal" type="url" inputmode="url" maxlength="160" placeholder="https://cal.com/your-name"></div>
       <div class="field wide"><label><span lang="en" data-for="caller">60-second voice note in English: “Why would a business owner give you 1 minute?”</span><span lang="es" data-for="caller">Audio de 60 segundos en inglés: «Why would a business owner give you 1 minute?»</span><span lang="en" data-for="closer">60-second voice note in English: give us a sales pitch, as if we were a business owner you’re meeting for the first time. Sell anything you know well.</span><span lang="es" data-for="closer">Audio de 60 segundos en inglés: danos una presentación de venta, como si fuéramos un dueño de negocio que conoces por primera vez. Vende lo que mejor conozcas.</span></label>
+        <p id="inapp" class="fine" hidden style="color:#ffb4a8"><span lang="en">You’re inside another app’s browser, where the microphone often fails. Tap ⋯ and choose “Open in browser” (Safari or Chrome), or upload a file below.</span><span lang="es">Estás en el navegador interno de otra app, donde el micrófono suele fallar. Toca ⋯ y elige “Abrir en el navegador” (Safari o Chrome), o sube un archivo abajo.</span></p>
         <div class="rec"><button type="button" class="btn btn-quiet" id="rec"><span lang="en">Record</span><span lang="es">Grabar</span></button><span id="recinfo" class="fine"></span></div>
         <audio id="recplay" controls hidden style="width:100%;margin-top:8px"></audio>
-        <small><span lang="en">Or upload a file:</span><span lang="es">O sube un archivo:</span> <input id="audiofile" type="file" accept="audio/*" style="min-height:0;border:0;padding:0;width:auto"></small></div>
+        <small><span lang="en">Or upload a file:</span><span lang="es">O sube un archivo:</span> <input id="audiofile" type="file" accept="audio/*" style="min-height:44px;border:0;padding:8px 0;width:100%"></small></div>
       <div class="field"><label for="referred_by"><span lang="en">Referred by (optional)</span><span lang="es">Te recomendó (opcional)</span></label><input id="referred_by" name="referred_by" type="text" maxlength="60" autocomplete="off" placeholder="Name or code"></div>
       <div class="field wide"><label for="about"><span lang="en">Anything we should know</span><span lang="es">Algo que tengamos que saber</span></label><textarea id="about" name="about" rows="3" maxlength="800"></textarea></div>
       <label class="check"><input type="checkbox" required><span><span lang="en">I’m 18 or older and I understand this is commission only, with no base pay.</span><span lang="es">Soy mayor de 18 y entiendo que es solo a comisión, sin sueldo fijo.</span></span></label>
@@ -235,24 +236,47 @@ const MSG = {
   noaudio: { en: "Please record or upload your 60-second voice note.", es: "Por favor graba o sube tu audio de 60 segundos." },
   audiofail: { en: "Your details arrived but the audio didn’t upload. Press Send again to retry the audio.", es: "Tus datos llegaron pero el audio no subió. Presiona Enviar de nuevo para reintentar el audio." },
   rec: { en: "Recording… press again to stop (60 s max).", es: "Grabando… presiona de nuevo para parar (máx. 60 s)." },
-  mic: { en: "We couldn’t use the microphone. Upload a file instead.", es: "No pudimos usar el micrófono. Sube un archivo." }
+  mic: { en: "We couldn’t use the microphone. Upload a file instead.", es: "No pudimos usar el micrófono. Sube un archivo." },
+  micoff: { en: "Microphone blocked. Allow it for this site in your browser settings, or upload a file instead.", es: "Micrófono bloqueado. Permítelo para este sitio en los ajustes del navegador, o sube un archivo." },
+  nomic: { en: "This browser can’t record. Open the page in Safari or Chrome, or upload a file instead.", es: "Este navegador no puede grabar. Abre la página en Safari o Chrome, o sube un archivo." },
+  big: { en: "That file is over 8 MB. Choose a shorter voice note (about 60 seconds).", es: "Ese archivo pesa más de 8 MB. Elige un audio más corto (unos 60 segundos)." },
+  rec2: { en: "Recording", es: "Grabando" }, stop: { en: "tap Stop when you’re done (60 s max)", es: "toca Parar cuando termines (máx. 60 s)" }
 };
 // Audio: grabado en el navegador o archivo. Se manda en dos pasos (datos y después el audio) con text/plain para no necesitar preflight de CORS.
 let audio = null, grab = null, trozos = [], corta = null, token = null;
 const recBtn = document.getElementById("rec"), recInfo = document.getElementById("recinfo"), recPlay = document.getElementById("recplay");
+const recHtml = recBtn.innerHTML, stopHtml = '<span lang="en">Stop</span><span lang="es">Parar</span>';
+// Dentro de Facebook/Instagram/LinkedIn (de donde viene el tráfico de los posts) el micrófono suele fallar, sobre todo en iPhone: se avisa antes de que lo intenten.
+if (/FBAN|FBAV|Instagram|LinkedInApp|Line\/|MicroMessenger|TikTok|musical_ly/i.test(navigator.userAgent)) document.getElementById("inapp").hidden = false;
+let tick = null;
 function ponerAudio(blob) { audio = blob; recPlay.src = URL.createObjectURL(blob); recPlay.hidden = false; }
 recBtn.addEventListener("click", async () => {
   if (grab && grab.state === "recording") { grab.stop(); return; }
+  const L = () => root.dataset.lang;
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") { recInfo.textContent = MSG.nomic[L()]; return; }
   try {
     const flujo = await navigator.mediaDevices.getUserMedia({ audio: true });
     trozos = []; grab = new MediaRecorder(flujo);
     grab.ondataavailable = e => trozos.push(e.data);
-    grab.onstop = () => { clearTimeout(corta); flujo.getTracks().forEach(t => t.stop()); recInfo.textContent = ""; ponerAudio(new Blob(trozos, { type: grab.mimeType || "audio/webm" })); };
-    grab.start(); recInfo.textContent = MSG.rec[root.dataset.lang]; corta = setTimeout(() => grab.state === "recording" && grab.stop(), 62000);
-  } catch (err) { recInfo.textContent = MSG.mic[root.dataset.lang]; }
+    grab.onstop = () => { clearTimeout(corta); clearInterval(tick); recBtn.innerHTML = recHtml; flujo.getTracks().forEach(t => t.stop()); recInfo.textContent = ""; ponerAudio(new Blob(trozos, { type: grab.mimeType || "audio/webm" })); };
+    grab.start(); corta = setTimeout(() => grab.state === "recording" && grab.stop(), 62000);
+    recBtn.innerHTML = stopHtml; const t0 = Date.now();
+    const pinta = () => { const s = Math.floor((Date.now() - t0) / 1000); recInfo.textContent = "● " + MSG.rec2[L()] + " " + Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0") + " — " + MSG.stop[L()]; };
+    pinta(); tick = setInterval(pinta, 500);
+  } catch (err) { recInfo.textContent = MSG[err && (err.name === "NotAllowedError" || err.name === "SecurityError") ? "micoff" : "mic"][L()]; }
 });
-document.getElementById("audiofile").addEventListener("change", e => { if (e.target.files[0]) ponerAudio(e.target.files[0]); });
+document.getElementById("audiofile").addEventListener("change", e => { const f = e.target.files[0]; if (!f) return; if (f.size > 8e6) { e.target.value = ""; recInfo.textContent = MSG.big[root.dataset.lang]; return; } recInfo.textContent = ""; ponerAudio(f); });
+// Clics por publicación: avisa al CRM solo el código ?src= y el tipo de evento (abrió la página / empezó el formulario). Sin cookies ni datos personales;
+// una vez por navegador por día (localStorage guarda solo la fecha). El CRM además pone topes contra bots.
+const SRC = (params.get("src") || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 30);
+function contar(ev) {
+  if (!SRC) return;
+  try { const k = "np-" + ev + "-" + SRC, hoy = new Date().toISOString().slice(0, 10); if (localStorage.getItem(k) === hoy) return; localStorage.setItem(k, hoy); } catch (e) { /* sin localStorage: cuenta igual, el CRM tiene tope por IP */ }
+  fetch(CRM + "/visita", { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ src: SRC, ev }), keepalive: true, credentials: "omit" }).catch(() => {});
+}
+contar("clic");
 const form = document.getElementById("form");
+form.addEventListener("input", () => contar("form"), { once: true });
 const status = document.getElementById("status");
 form.querySelector("button[type=submit]").disabled = false;
 form.addEventListener("submit", async e => {
