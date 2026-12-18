@@ -90,7 +90,7 @@ def footer(slug=None, trades_row=True):
     first = '<a href="/">All industries</a>' if slug else '<a href="/team/">Join the team</a>'
     row2 = f'<p class="foot-row foot-trades">{trades}</p>' if trades_row else ""
     return (f'<!--shell:footer--><footer><div class="wrap"><p class="slogan">It was never about fitting in, but about reaching the peak.</p>'
-            f'<p class="foot-row">{first}<a href="{terms}">Terms</a><a href="{priv}">Privacy</a><a href="mailto:nico@nicopeak.cloud">nico@nicopeak.cloud</a></p>'
+            f'<p class="foot-row">{first}<a href="{terms}">Terms</a><a href="{priv}">Privacy</a><a href="{priv}#do-not-sell">Do Not Sell or Share My Personal Information</a><a href="mailto:nico@nicopeak.cloud">nico@nicopeak.cloud</a></p>'
             f'{row2}</div></footer><!--/shell:footer-->')
 
 def head(title, desc, path, prefix="", nicho=None, slug=None, extra="", noindex=False, ld=False, og=True):
