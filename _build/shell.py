@@ -23,17 +23,16 @@ RUBROS = {
 # ---- Precios del Fundador (plan Fundador 18/12/2026) ----
 # Precio escrito = respaldo. En el navegador, assets/precios.js los reemplaza con lo que diga GET /api/precios (ver el contrato en ese archivo).
 # Las mismas formulas estan en assets/precios.js: si se cambia una, cambiar la otra.
-BASE_PRECIOS = {  # armado, mensual, piloto. 6 meses = armado + 5 mensuales; 12 meses = 80 % de 12 mensuales, a la centena.
+BASE_PRECIOS = {  # armado, mensual, piloto. el armado incluye el primer mes; 6 meses = armado + 4 mensuales (el sexto gratis); 12 meses = 80 % de 12 mensuales, a la centena.
   "hair-transplant": dict(armado=1200, mensual=800, piloto=530), "plastic-surgery": dict(armado=1200, mensual=800, piloto=530),
   "roofing": dict(armado=750, mensual=500, piloto=297), "hvac": dict(armado=750, mensual=500, piloto=297), "plumbing": dict(armado=750, mensual=500, piloto=297),
 }
 def precios(slug):
     b = BASE_PRECIOS[slug]; A, M, P = b["armado"], b["mensual"], b["piloto"]
-    m6, m12 = A + 5 * M, int(M * 12 * 8 / 10 / 100 + 0.5) * 100
+    m6, m12 = A + 4 * M, int(M * 12 * 8 / 10 / 100 + 0.5) * 100
     card = lambda n: -(-n * 105 // 100)          # +5 %, redondeo hacia arriba
     return dict(piloto=P, armado=A, mensual=M, m6=m6, m12=m12, m6c=card(m6), m12c=card(m12),
-        ahorro6=A + 6 * M - m6, ahorro12=A + 12 * M - m12, cred_armado=A - P, cred6=m6 - P, cred6c=card(m6) - P, cred12=m12 - P, cred12c=card(m12) - P,
-        dev6=max(0, m12 - (A + 6 * M)))
+        ahorro6=A + 5 * M - m6, ahorro12=A + 11 * M - m12, cred_armado=A - P, cred6=m6 - P, cred6c=card(m6) - P, cred12=m12 - P, cred12c=card(m12) - P)
 def fill(text, slug):
     """{{clave}} o {{rubro/clave}} -> <span data-pr="clave">$1,200</span> (precios.js lo actualiza con la API)."""
     def one(m):

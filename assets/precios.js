@@ -14,9 +14,9 @@
    GET, sin login, JSON, con CORS abierto para https://nicopeak.cloud (Access-Control-Allow-Origin) y sin cookies.
    Forma recomendada:
      { "rubros": {
-         "capilar":   { "pilotos_restantes": 7, "cupo": 10, "armado": 1200, "mensual": 800, "plan6": 5200, "plan12": 7700 },
+         "capilar":   { "pilotos_restantes": 7, "cupo": 10, "armado": 1200, "mensual": 800, "plan6": 4400, "plan12": 7700 },
          "plastica":  { ...igual... },
-         "techos":    { "pilotos_restantes": 10, "cupo": 10, "armado": 750, "mensual": 500, "plan6": 3250, "plan12": 4800 },
+         "techos":    { "pilotos_restantes": 10, "cupo": 10, "armado": 750, "mensual": 500, "plan6": 2750, "plan12": 4800 },
          "hvac":      { ... },
          "plomeria":  { ... } } }
    - Claves de rubro aceptadas (cualquiera): capilar | hair-transplant | plastica | plastic-surgery | techos | roofing |
@@ -24,7 +24,7 @@
    - "rubros" puede faltar (las claves van en la raiz) o ser una lista de objetos con "rubro": "techos".
    - Montos en dolares enteros. Obligatorios: ninguno (lo que falte queda con el precio escrito).
        armado, mensual         precio vigente hoy del armado y de la mensualidad
-       plan6, plan12           planes prepagados por transferencia. Si faltan se calculan: 6 meses = armado + 5 x mensual;
+       plan6, plan12           planes prepagados por transferencia. Si faltan se calculan: 6 meses = armado + 4 x mensual (el armado incluye el primer mes);
                                12 meses = 80 % de 12 x mensual, redondeado a la centena. Mejor mandarlos.
        pilotos_restantes       cuantos pilotos quedan (0 = se cierra el piloto en ese rubro)
        cupo                    cupo total por rubro (10); solo para el texto "Only 10 pilot spots per industry"
@@ -71,10 +71,10 @@
   const card = n => Math.ceil(n * 105 / 100);   // +5 %, hacia arriba
   const calc = b => {
     const A = b.armado, M = b.mensual, P = b.piloto;
-    const m6 = b.m6 ?? A + 5 * M, m12 = b.m12 ?? Math.round(M * 12 * 0.8 / 100) * 100;
+    const m6 = b.m6 ?? A + 4 * M, m12 = b.m12 ?? Math.round(M * 12 * 0.8 / 100) * 100;
     return { piloto: P, armado: A, mensual: M, m6, m12, m6c: card(m6), m12c: card(m12),
-      ahorro6: A + 6 * M - m6, ahorro12: A + 12 * M - m12, cred_armado: A - P, cred6: m6 - P, cred6c: card(m6) - P,
-      cred12: m12 - P, cred12c: card(m12) - P, dev6: Math.max(0, m12 - (A + 6 * M)) };
+      ahorro6: A + 5 * M - m6, ahorro12: A + 11 * M - m12, cred_armado: A - P, cred6: m6 - P, cred6c: card(m6) - P,
+      cred12: m12 - P, cred12c: card(m12) - P };
   };
   const fmt = n => "$" + Math.round(n).toLocaleString("en-US");
 
@@ -107,8 +107,8 @@
       const o = entrada(data, s); if (!o) return;
       const b = { ...BASE[s] };
       ["armado", "mensual", "m6", "m12", "piloto"].forEach(k => { const v = pick(o, k, money); if (v !== undefined) b[k] = v; });
-      if (b.m6 !== undefined && b.m6 >= b.armado + 6 * b.mensual) delete b.m6;    // un plan prepago no puede costar mas que pagar mes a mes
-      if (b.m12 !== undefined && b.m12 >= b.armado + 12 * b.mensual) delete b.m12;
+      if (b.m6 !== undefined && b.m6 > b.armado + 5 * b.mensual) delete b.m6;    // un plan prepago no puede costar mas que pagar mes a mes
+      if (b.m12 !== undefined && b.m12 > b.armado + 11 * b.mensual) delete b.m12;
       base[s] = b; NPP.P[s] = calc(b); hubo = true;
       if (s === SLUG) { NPP.left = pick(o, "left", count) ?? null; NPP.total = pick(o, "total", count) ?? null; }
     });
