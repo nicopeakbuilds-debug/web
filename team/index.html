@@ -264,7 +264,7 @@ form.addEventListener("submit", async e => {
   try {
     if (!token) {
       const data = Object.fromEntries(new FormData(form));
-      delete data.audiofile; data.lang = root.dataset.lang; data.ref = params.get("ref") || "";
+      delete data.audiofile; data.lang = root.dataset.lang; data.ref = params.get("ref") || ""; data.src = (params.get("src") || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 30); // de qué post vino: nicopeak.cloud/team/?src=fb2
       if (root.dataset.role === "closer") data.rol = "closer"; else delete data.cal;
       const res = await fetch(CRM + "/postular", { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(data), signal: AbortSignal.timeout(20000) });
       const j = await res.json(); if (!res.ok || !j.ok) throw new Error(j.error || "x"); token = j.token;
