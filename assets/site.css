@@ -157,6 +157,10 @@ html:not([data-fundador="listo"]) .solo-listo { display: none !important; }
 html[data-fundador="listo"] .solo-lista { display: none !important; }
 html:not([data-cupo="lleno"]) .solo-lleno { display: none !important; }
 html[data-cupo="lleno"] .solo-abierto { display: none !important; }
+/* Plan Fundador (18/12): con el cupo de pilotos en 0 el piloto se esconde; el cupo solo se muestra si la API lo da. */
+html[data-cupo="lleno"] .solo-piloto { display: none !important; }
+[data-spots-wrap][hidden] { display: none !important; }
+.founder-note { margin-top: 16px; color: var(--ink2); }
 
 /* pregunta y respuesta */
 .faq { display: grid; gap: 12px; max-width: 820px; margin-inline: auto; }

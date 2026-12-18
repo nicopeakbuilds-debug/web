@@ -31,7 +31,7 @@ def clean(f, slug):
     f = re.sub(r'<h3 style="[^"]*">', '<h3 class="sub">', f)
     f = re.sub(r' id="(?:week|real|how|pilot|says)-h"', '', f)
     for a, b in TEXT.items(): f = f.replace(a, b)
-    return f
+    return fill(f, slug)      # {{armado}}, {{m12}}...: precio escrito en <span data-pr>, que assets/precios.js actualiza con la API
 # Textos que mencionaban reuniones con Nico: ahora las atiende el equipo.
 TEXT = {
   "Pick a plan. Buy it here, or talk to me first.": "Pick a plan. Buy it here, or book a call first.",
@@ -65,9 +65,8 @@ def coming(slug):
     return blk(f'{deco.sep(slug)}<h2>What we are building next.</h2><ul class="coming c{len(items)}">{lis}</ul><p class="fine">Coming soon to Founder plans. You are never charged for features that are not live yet.</p>')
 
 def spots(slug):
-    if slug in ("hvac", "plumbing"):
-        return '<p class="spots"><i></i><span>We take a limited number of pilots each month</span></p>'
-    return '<p class="spots"><i></i><span class="solo-abierto">We take <span data-cupo-n>40</span> pilots a month</span><span class="solo-lleno">This month is full: join the waitlist</span></p>'
+    """Cupo de pilotos: lo escribe assets/precios.js con lo que diga la API; sin respuesta queda escondido (no hay cifras inventadas)."""
+    return '<p class="spots" data-spots-wrap hidden><i></i><span data-spots></span></p>'
 
 def sticky(html, slug):
     """Celular: el boton del piloto queda fijo abajo mientras se lee."""
@@ -89,7 +88,7 @@ def build_rubro(slug, r):
 <img src="/img/poster-c.webp" alt="" width="1920" height="1080" fetchpriority="high">
 <a class="vplay" href="{base}demo/" aria-label="Watch how it works, 60 seconds"><span class="pbtn">{ic("playsolid", "")}</span><span class="pcap">Watch how it works <small>(60 s)</small></span></a></div>
 {cta(slug)}
-<p class="assure">{re.sub(r"^[^.]*\$\d[\d,]*\.\s*", "", d["assure"])}</p><p class="assure tight">A free 15-minute video call with one of our closers.</p>
+<p class="assure solo-piloto">{re.sub(r"^[^.]*\$\d[\d,]*\.\s*", "", d["assure"])}</p><p class="assure tight">A free 15-minute video call with one of our closers.</p>
 {spots(slug)}
 <ul class="perks">
 <li>{ic("clock")}<b>Answers in under a minute</b><span>Every call and web inquiry, day or night.</span></li>
@@ -114,7 +113,7 @@ def build_rubro(slug, r):
     pl = clean(unwrap(d["plans"]), slug)
     pt = pilot_main
     parts = [title_block("Pricing.", None),
-             blk(f'<h2>{get_h2(pt)}</h2>' + two_icons(drop_h2(pt))),
+             blk(f'<h2>{get_h2(pt)}</h2>' + two_icons(drop_h2(pt)), "blk solo-piloto"),
              blk(f'<h2>{get_h2(pl)}</h2>' + drop_h2(pl)),
              coming(slug),
              blk(f'<div class="actions">{book_btn(slug, "btn btn-alt")}</div>', "blk pad-s")]

@@ -1,32 +1,20 @@
-/* Lo único que hay que tocar para cambiar lo que dice la web (clínicas y /roofing).
-   Guardar el archivo y subirlo: no hace falta tocar nada más. */
+/* Lo único que hay que tocar para cambiar lo que dice la web (clínicas y oficios).
+   Guardar el archivo y subirlo: no hace falta tocar nada más.
+   El cupo de pilotos (10 por rubro) y el precio vigente del Fundador NO van acá: los lee assets/precios.js de crm.nicopeak.cloud/api/precios. */
 window.NP = {
   // Plan Fundador abierto (16/12/2026). false lo oculta de las compras y de los botones.
   fundadorListo: true,
 
-  // Cupo de pilotos por mes. Si se llena, poner lleno: true y los botones pasan a "Join the waitlist".
-  clinicas: { cupo: 40, lleno: false },
-  roofing: {
-    cupo: 40, lleno: false,
-    fundadorListo: true, // igual que arriba, para los techistas
+  // lleno: true esconde el piloto de ese rubro a mano (queda solo el Fundador), aunque la API diga que quedan lugares.
+  clinicas: { lleno: false },
+  roofing: { lleno: false, fundadorListo: true },   // fundadorListo propio, para los oficios
   // Los links de pago de Takenos NO van acá: se cargan en el CRM → Ajustes (crm.nicopeak.cloud).
-  },
-  // HVAC y plomería: mismo manejo que roofing (cupo 40 es provisorio hasta que Nico lo confirme).
-  hvac: { cupo: 40, lleno: false, fundadorListo: true },
-  plumbing: { cupo: 40, lleno: false, fundadorListo: true },
+  hvac: { lleno: false, fundadorListo: true },
+  plumbing: { lleno: false, fundadorListo: true },
 };
 (() => {
   const d = document.documentElement, np = window.NP;
   const nicho = np[d.dataset.nicho] || np.clinicas;
   d.dataset.fundador = (nicho.fundadorListo ?? np.fundadorListo) ? "listo" : "lista";
   d.dataset.cupo = nicho.lleno ? "lleno" : "abierto";
-  document.addEventListener("DOMContentLoaded", () => {
-    document.querySelectorAll("[data-cupo-n]").forEach(s => s.textContent = nicho.cupo);
-    // Pilotos: con cupo lleno el botón pasa a la lista de espera.
-    document.querySelectorAll("a[data-piloto]").forEach(a => {
-      if (!nicho.lleno) return;
-      a.textContent = "Join the waitlist";
-      a.href = "mailto:nico@nicopeak.cloud?subject=" + encodeURIComponent("Waitlist: " + (d.dataset.nicho === "roofing" ? "roofing pilot" : "pilot"));
-    });
-  });
 })();

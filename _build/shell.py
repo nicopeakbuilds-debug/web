@@ -1,5 +1,5 @@
 """Pieza comun de todas las paginas: cabecera, menu, pie, iconos. Lo usan build.py y migrar.py."""
-import html as H
+import html as H, re
 
 BOOK_URL = "https://crm.nicopeak.cloud/book"
 BOOK_TEXT = "Book a free call"          # texto del boton de reunion (ver README / informe)
@@ -19,6 +19,27 @@ RUBROS = {
   "plumbing": dict(visit="service visit", src="plumbing", nicho="plumbing", name="Plumbing companies", short="Plumbing", pilot=297, terms="/plumbing/terms/", privacy="/plumbing/privacy/",
     blurb="Every missed call answered in under a minute, with the details taken.", tag="Every missed call answered in under a minute, with the details taken."),
 }
+
+# ---- Precios del Fundador (plan Fundador 18/12/2026) ----
+# Precio escrito = respaldo. En el navegador, assets/precios.js los reemplaza con lo que diga GET /api/precios (ver el contrato en ese archivo).
+# Las mismas formulas estan en assets/precios.js: si se cambia una, cambiar la otra.
+BASE_PRECIOS = {  # armado, mensual, piloto. 6 meses = armado + 5 mensuales; 12 meses = 80 % de 12 mensuales, a la centena.
+  "hair-transplant": dict(armado=1200, mensual=800, piloto=530), "plastic-surgery": dict(armado=1200, mensual=800, piloto=530),
+  "roofing": dict(armado=750, mensual=500, piloto=297), "hvac": dict(armado=750, mensual=500, piloto=297), "plumbing": dict(armado=750, mensual=500, piloto=297),
+}
+def precios(slug):
+    b = BASE_PRECIOS[slug]; A, M, P = b["armado"], b["mensual"], b["piloto"]
+    m6, m12 = A + 5 * M, int(M * 12 * 8 / 10 / 100 + 0.5) * 100
+    card = lambda n: -(-n * 105 // 100)          # +5 %, redondeo hacia arriba
+    return dict(piloto=P, armado=A, mensual=M, m6=m6, m12=m12, m6c=card(m6), m12c=card(m12),
+        ahorro6=A + 6 * M - m6, ahorro12=A + 12 * M - m12, cred_armado=A - P, cred6=m6 - P, cred6c=card(m6) - P, cred12=m12 - P, cred12c=card(m12) - P,
+        dev6=max(0, m12 - (A + 6 * M)))
+def fill(text, slug):
+    """{{clave}} o {{rubro/clave}} -> <span data-pr="clave">$1,200</span> (precios.js lo actualiza con la API)."""
+    def one(m):
+        k = m.group(1); s, key = k.split("/") if "/" in k else (slug, k)
+        return f'<span data-pr="{k}">${precios(s)[key]:,}</span>'
+    return re.sub(r"\{\{([a-z0-9/_-]+)\}\}", one, text)
 
 def icons():
     P = {
@@ -105,4 +126,4 @@ def head(title, desc, path, prefix="", nicho=None, slug=None, extra="", noindex=
     return (f'<!doctype html>\n<html lang="en"{nn}{sl}>\n<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
             f'<title>{t}</title><meta name="description" content="{d}">{robots}<link rel="canonical" href="{canon}">{ogs}{ldj}'
             f'<link rel="icon" href="/favicon.svg" type="image/svg+xml">{FONT}<link rel="stylesheet" href="/assets/site.css">{extra}'
-            f'<script src="/assets/config.js"></script></head>\n')
+            f'<script src="/assets/config.js"></script><script src="/assets/precios.js"></script></head>\n')

@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300..700&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/config.js"></script>
+<script src="/assets/precios.js"></script>
 </head>
 <body class="legal">
 <!--shell:header--><header class="nav"><a class="wordmark" href="/roofing/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 9 L29 28 H3 Z" fill="#f3f3f5"/><path d="M16 9 L29 28 H19 Z" fill="#9b9ba4"/><path d="M16 9 V2" stroke="#f3f3f5" stroke-width="1.4"/><path d="M16 2.2 L22 4.2 L16 6.2 Z" fill="#f3f3f5"/></svg>Nico Peak</a><nav class="nav-links" aria-label="Main"><a href="/roofing/how-it-works/">How it works</a><a href="/roofing/pricing/">Pricing</a><a href="/roofing/faq/">FAQ</a></nav><div class="nav-end"><a class="btn" data-piloto href="/roofing/start/?plan=pilot">Start the pilot</a><details class="menu"><summary aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary><nav class="menu-links" aria-label="Menu"><a href="/roofing/how-it-works/">How it works</a><a href="/roofing/pricing/">Pricing</a><a href="/roofing/faq/">FAQ</a></nav></details></div></header><!--/shell:header-->
@@ -22,11 +23,11 @@
   <div>
     <form id="form">
       <fieldset class="field wide plan-pick"><legend>Plan</legend><div class="opts">
-        <label><input type="radio" name="plan" value="piloto" checked> Pilot: $297</label>
-        <label class="solo-listo"><input type="radio" name="plan" value="fundador"> Founder monthly: $1,000 setup + $500/month</label>
-        <label class="solo-listo"><input type="radio" name="plan" value="fundador6"> Founder 6 months: <span data-precio="fundador6">$3,500</span></label>
-        <label class="solo-listo"><input type="radio" name="plan" value="fundador12"> Founder 12 months: <span data-precio="fundador12">$5,000</span></label>
-      </div></fieldset>
+        <label class="solo-piloto"><input type="radio" name="plan" value="piloto" checked> Pilot: $297</label>
+        <label class="solo-listo"><input type="radio" name="plan" value="fundador"> <span>Founder monthly: <span data-pr="armado">$750</span> setup + <span data-pr="mensual">$500</span>/month</span></label>
+        <label class="solo-listo"><input type="radio" name="plan" value="fundador6"> Founder 6 months: <span data-precio="fundador6">$3,413</span></label>
+        <label class="solo-listo"><input type="radio" name="plan" value="fundador12"> Founder 12 months: <span data-precio="fundador12">$5,040</span></label>
+      </div><small class="solo-listo">Founder pricing goes up as more businesses in your industry join. Today's price is locked for you.</small></fieldset>
       <div class="field"><label for="clinica">Company name</label><input id="clinica" name="clinica" autocomplete="organization" maxlength="120" required></div>
       <div class="field"><label for="web">Company website</label><input id="web" name="web" inputmode="url" placeholder="yourcompany.com" maxlength="120" required></div>
       <div class="field"><label for="nombre">Your name</label><input id="nombre" name="nombre" autocomplete="name" maxlength="80" required></div>
@@ -41,7 +42,6 @@
       <button class="btn" type="submit" id="enviar">Continue to payment</button>
       <p class="status" id="status" role="status"></p>
     </form>
-    <div class="order-done" id="espera" hidden><h3>This month’s pilots are full.</h3><p>We take <span data-cupo-n>40</span> pilots a month. Join the waitlist and we write to you when the next month opens.</p><div class="actions"><a class="btn" href="mailto:nico@nicopeak.cloud?subject=Waitlist%3A%20pilot">Join the waitlist</a></div></div>
     <div class="order-done" id="listo" hidden></div>
     <noscript><p>To order, email <a href="mailto:nico@nicopeak.cloud">nico@nicopeak.cloud</a>.</p></noscript>
   </div>
@@ -51,35 +51,36 @@
 <!--shell:footer--><footer><div class="wrap"><p class="slogan">It was never about fitting in, but about reaching the peak.</p><p class="foot-row"><a href="/">All industries</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="/privacy/#do-not-sell">Do Not Sell or Share My Personal Information</a><a href="mailto:nico@nicopeak.cloud">nico@nicopeak.cloud</a></p><p class="foot-row foot-trades"><a href="/hair-transplant/">Hair transplant</a><a href="/plastic-surgery/">Cosmetic surgery</a><a href="/hvac/">Heating and cooling</a><a href="/plumbing/">Plumbing</a></p></div></footer><!--/shell:footer-->
 <script>
 const API = "https://crm.nicopeak.cloud/api/compra";
-const PLANES = {
+const PILOTO = 297;
+const usd = NPP.fmt, P = () => NPP.p;     // precios.js: precio escrito, o el de la API si respondio
+const PLANES = () => ({
   piloto: ["Start the pilot.", "$297 once. Live within 3 business days of getting your details. Full refund if fewer than 3 inspections are booked in 7 days. Your $297 counts toward any Founder plan if you start it within 7 days after the pilot ends."],
-  fundador: ["Start the Founder plan.", "$1,000 one-time setup today. $500 a month from the day it goes live, month to month: cancel any time before your next payment."],
-  fundador6: ["Founder, 6 months.", "$1,000 setup + 5 months, the 6th month free. Paid up front. Full refund in the first 30 days."],
-  fundador12: ["Founder, 12 months.", "No setup fee and 2 months free: you save $2,000. Paid up front. Full refund in the first 30 days."],
-};
-// Precio por transferencia y con tarjeta (los planes largos tienen descuento por transferencia).
-const PRECIO = { piloto: [297, 297], fundador: [1000, 1000], fundador6: [3500, 3675], fundador12: [5000, 5250] };
-const usd = n => "$" + n.toLocaleString("en-US");
+  fundador: ["Start the Founder plan.", `${usd(P().armado)} one-time setup today. ${usd(P().mensual)} a month from the day it goes live, month to month: cancel any time before your next payment.`],
+  fundador6: ["Founder, 6 months.", `${usd(P().armado)} setup + 5 months, the 6th month free. Paid up front. Full refund in the first 30 days.`],
+  fundador12: ["Founder, 12 months.", `Setup included: you save ${usd(P().ahorro12)} compared with paying month to month. Paid up front. Full refund in the first 30 days.`],
+});
+// Precio por transferencia y con tarjeta (+5 % en los planes largos; los planes largos tienen descuento por transferencia).
+const PRECIO = () => ({ piloto: [PILOTO, PILOTO], fundador: [P().armado, P().armado], fundador6: [P().m6, P().m6c], fundador12: [P().m12, P().m12c] });
 const f = document.getElementById("form"), st = document.getElementById("status"), btn = document.getElementById("enviar");
 const plan = () => f.plan.value;
 let llamar = false;
 function pintar() {
-  const [h, p] = PLANES[plan()];
+  const [h, p] = PLANES()[plan()];
   document.getElementById("titulo").textContent = h;
   document.getElementById("resumen").textContent = p;
-  const [ach, card] = PRECIO[plan()], tarjeta = f.pago.value === "tarjeta";
+  const [ach, card] = PRECIO()[plan()], tarjeta = f.pago.value === "tarjeta";
   if (!llamar) btn.textContent = "Continue to payment · " + usd(tarjeta ? card : ach);
-  document.querySelectorAll("[data-precio]").forEach(s => s.textContent = usd(PRECIO[s.dataset.precio][tarjeta ? 1 : 0]));
+  document.querySelectorAll("[data-precio]").forEach(s => s.textContent = usd(PRECIO()[s.dataset.precio][tarjeta ? 1 : 0]));
   document.getElementById("ahorro").textContent = card > ach ? (tarjeta ? `By card: ${usd(card)}. By bank transfer: ${usd(ach)}.` : `You save ${usd(card - ach)} paying by bank transfer.`) : "";
 }
 const pedido = new URLSearchParams(location.search).get("plan") || "";
-const fundadorAbierto = document.documentElement.dataset.fundador === "listo", lleno = document.documentElement.dataset.cupo === "lleno";
+const fundadorAbierto = document.documentElement.dataset.fundador === "listo";
 if (pedido.startsWith("founder") && fundadorAbierto) f.plan.value = "fundador" + pedido.slice(7);
-// Cupo lleno: el piloto pasa a lista de espera (se ve el aviso y no el formulario).
-const espera = () => { const e = lleno && plan() === "piloto"; document.getElementById("espera").hidden = !e; f.hidden = e; };
-f.querySelectorAll("[name=plan]").forEach(r => r.addEventListener("change", espera));
-espera();
+// Sin pilotos (cupo 0 segun la API, o lleno a mano en config.js): el piloto se esconde y queda el Fundador.
+const sinPiloto = () => { if (document.documentElement.dataset.cupo === "lleno" && plan() === "piloto" && fundadorAbierto) f.plan.value = "fundador"; };
+document.addEventListener("np-precios", () => { sinPiloto(); pintar(); });
 f.querySelectorAll("[name=plan], [name=pago]").forEach(r => r.addEventListener("change", pintar));
+sinPiloto();
 pintar();
 f.addEventListener("invalid", () => { st.dataset.state = "error"; st.textContent = "Please check the highlighted fields."; }, true);
 f.addEventListener("submit", async e => {
