@@ -156,6 +156,7 @@
       <details data-for="closer"><summary><span lang="en">Do I need sales experience?</span><span lang="es">¿Necesito experiencia en ventas?</span></summary><p><span lang="en">It helps a lot. Tell us what you’ve sold in the form, and the voice note is your pitch.</span><span lang="es">Ayuda mucho. Cuéntanos qué vendiste en el formulario; el audio es tu presentación de venta.</span></p></details>
       <details data-for="closer"><summary><span lang="en">What hours are the meetings?</span><span lang="es">¿En qué horario son las reuniones?</span></summary><p><span lang="en">US business hours and Australia business hours. The form asks which one you cover.</span><span lang="es">En horario de oficina de EE. UU. y de Australia. El formulario pregunta cuál cubres.</span></p></details>
       <details><summary><span lang="en">Where can I live?</span><span lang="es">¿Desde qué país puedo trabajar?</span></summary><p><span lang="en">Anywhere, if you can work during your window and receive money in USDT.</span><span lang="es">Desde cualquiera, si puedes trabajar en tu horario y cobrar en USDT.</span></p></details>
+      <details><summary><span lang="en">Can I be both a caller and a closer?</span><span lang="es">¿Puedo ser llamador y closer a la vez?</span></summary><p><span lang="en">Yes. Choose “Both” in the form and we judge each role on its own bar: closers need near-native English and US or Australia hours, and you can still join as a caller if you don’t reach it. Callers can also apply to become closers after 2 sales have been collected and the refund window has passed. You keep both roles and each one is paid its own commission, on what you book as a caller and on what you close as a closer.</span><span lang="es">Sí. Elige “Ambos” en el formulario y evaluamos cada rol por separado: los closers necesitan inglés casi nativo y horario de EE. UU. o Australia, y si no llegas a ese nivel igual puedes entrar como llamador. Los llamadores también pueden postularse a closer cuando ya cobraron 2 ventas y pasó la garantía. Mantienes los dos roles y cada uno cobra su propia comisión: por lo que agendas como llamador y por lo que cierras como closer.</span></p></details>
       <details><summary><span lang="en">Do I pay anything to join?</span><span lang="es">¿Tengo que pagar algo para entrar?</span></summary><p><span lang="en" data-for="caller">There is no fee, course or deposit. The only cost is your own phone line, and we refund it with the first payment from a client you brought.</span><span lang="es" data-for="caller">No hay cuota, curso ni depósito. El único gasto es tu propia línea, y te la devolvemos con el primer cobro de un cliente que trajiste tú.</span><span lang="en" data-for="closer">No. There is no fee, course or deposit. The Cal.com account is free.</span><span lang="es" data-for="closer">No. No hay cuota, curso ni depósito. La cuenta de Cal.com es gratis.</span></p></details>
       <details data-for="caller"><summary><span lang="en">Will my calls be recorded?</span><span lang="es">¿Se graban mis llamadas?</span></summary><p><span lang="en">You don’t record anything. The phone system keeps a log with the time and length of each call.</span><span lang="es">No tienes que grabar nada. El sistema de teléfono guarda un registro con la hora y la duración de cada llamada.</span></p></details>
     </div>
@@ -174,7 +175,9 @@
       <div class="field wide"><label id="rolelab"><span lang="en">I’m applying as</span><span lang="es">Me postulo como</span></label><div class="seg role" role="radiogroup" aria-label="I’m applying as">
         <button type="button" role="radio" data-rol="caller" aria-checked="true"><span lang="en">Caller</span><span lang="es">Llamador</span><em><span lang="en">books</span><span lang="es">agenda</span></em></button>
         <button type="button" role="radio" data-rol="closer" aria-checked="false"><span lang="en">Closer</span><span lang="es">Closer</span><em><span lang="en">closes</span><span lang="es">cierra</span></em></button>
-      </div></div>
+        <button type="button" role="radio" data-rol="both" aria-checked="false"><span lang="en">Both</span><span lang="es">Ambos</span><em><span lang="en">books + closes</span><span lang="es">agenda y cierra</span></em></button>
+      </div>
+      <p id="bothhint" class="fine" hidden><span lang="en">We judge each role on its own. To be a closer too you need near-native English (C1 or higher) and US or Australia hours; if you don’t reach that bar you can still join as a caller. Each role is paid its own commission.</span><span lang="es">Evaluamos cada rol por separado. Para ser también closer necesitas inglés casi nativo (C1 o más) y horario de EE. UU. o Australia; si no llegas a ese nivel igual puedes entrar como llamador. Cada rol cobra su propia comisión.</span></p></div>
       <div class="field"><label for="name"><span lang="en">Full name</span><span lang="es">Nombre completo</span></label><input id="name" name="name" autocomplete="name" maxlength="80" required></div>
       <div class="field"><label for="country"><span lang="en">Country you live in</span><span lang="es">País donde vives</span></label><input id="country" name="country" autocomplete="country-name" maxlength="60" required></div>
       <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" maxlength="120" required></div>
@@ -216,8 +219,10 @@ const TITLE = { en: "Caller and closer team | Nico Peak", es: "Equipo de llamado
 function setTitle() { document.title = TITLE[root.dataset.lang] || TITLE.en; }
 // Rol: llamador (por defecto) o closer; ?role=closer deja la página lista para un aviso de closers.
 function setRole(r) {
-  root.dataset.role = r;
-  document.querySelectorAll("[data-rol]").forEach(b => b.setAttribute("aria-checked", b.dataset.rol === r));
+  root.dataset.role = r === "closer" ? "closer" : "caller"; // «Both» muestra los textos de llamador; el formulario manda rol=both
+  root.dataset.both = r === "both" ? "1" : "";
+  document.querySelectorAll("[data-rol]").forEach(b => b.setAttribute("aria-checked", b.dataset.rol === r || (r === "both" && b.dataset.rol === "caller" && !b.closest("form"))));
+  document.getElementById("bothhint").hidden = r !== "both";
   const eng = document.getElementById("english");
   [...eng.options].forEach(o => { o.hidden = o.disabled = r === "closer" && (o.value === "B1" || o.value === "B2"); });
   if (eng.selectedOptions[0] && eng.selectedOptions[0].disabled) eng.value = "";
@@ -289,7 +294,7 @@ form.addEventListener("submit", async e => {
     if (!token) {
       const data = Object.fromEntries(new FormData(form));
       delete data.audiofile; data.lang = root.dataset.lang; data.ref = params.get("ref") || ""; data.src = (params.get("src") || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 30); // de qué post vino: nicopeak.cloud/team/?src=fb2
-      if (root.dataset.role === "closer") data.rol = "closer"; else delete data.cal;
+      if (root.dataset.both) { data.rol = "both"; delete data.cal; } else if (root.dataset.role === "closer") data.rol = "closer"; else delete data.cal;
       const res = await fetch(CRM + "/postular", { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(data), signal: AbortSignal.timeout(20000) });
       const j = await res.json(); if (!res.ok || !j.ok) throw new Error(j.error || "x"); token = j.token;
     }
