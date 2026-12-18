@@ -12,7 +12,7 @@ RUBROS = {
     blurb="Every inquiry answered in under a minute, and the consultation booked.", tag="Every inquiry answered in under a minute, and the consultation booked.", demo_label="See it working"),
   "plastic-surgery": dict(visit="consultation", src="plastic", nicho="plastica", name="Cosmetic surgery practices", short="Cosmetic surgery", pilot=530, terms="/terms/", privacy="/privacy/",
     blurb="Every missed call and web inquiry answered, with no surgical prices and no medical advice.", tag="Every missed call and web inquiry answered in under a minute."),
-  "roofing": dict(visit="inspection", src="roofing", nicho="roofing", name="Roofing contractors", short="Roofing", pilot=297, terms="/terms/", privacy="/privacy/",
+  "roofing": dict(visit="inspection", src="roofing", nicho="roofing", name="Roofing contractors", short="Roofing", pilot=297, terms="/terms/#roofing", privacy="/privacy/",
     blurb="Every missed call answered in under a minute, with inspection times offered.", tag="Every missed call answered in under a minute, with inspection times offered."),
   "hvac": dict(visit="service visit", src="hvac", nicho="hvac", name="Heating and cooling companies", short="Heating and cooling", pilot=297, terms="/hvac/terms/", privacy="/hvac/privacy/",
     blurb="Every missed call answered in under a minute, with the details taken.", tag="Every missed call answered in under a minute, with the details taken."),
