@@ -135,7 +135,7 @@ def build_general():
 <h1 style="margin-top:22px">I build AI receptionists that answer every call.</h1>
 <p class="lead">I help small businesses stop losing customers to missed calls and slow replies.</p>
 <div class="actions"><a class="btn" href="#trades">Pick your industry</a></div></div>
-<figure><img src="/img/nico-hero.webp" alt="Nico Peak in a dark blazer, holding its lapels" width="864" height="1080" fetchpriority="high"></figure>
+<figure><img src="/img/nico-hero.webp" alt="Nico Peak in a dark blazer, holding his lapels" width="864" height="1080" fetchpriority="high"></figure>
 </div></section>
 <section class="blk pad"><div class="wrap"><h2>What it does</h2>
 <ul class="rows">

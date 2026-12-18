@@ -123,7 +123,7 @@ def head(title, desc, path, prefix="", nicho=None, slug=None, extra="", noindex=
     robots = '<meta name="robots" content="noindex">' if noindex else ""
     nn = f' data-nicho="{nicho}"' if nicho else ""
     sl = f' data-slug="{slug}"' if slug else ""
-    return (f'<!doctype html>\n<html lang="en"{nn}{sl}>\n<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
+    return (f'<!doctype html>\n<html lang="en"{nn}{sl}>\n<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin">'
             f'<title>{t}</title><meta name="description" content="{d}">{robots}<link rel="canonical" href="{canon}">{ogs}{ldj}'
             f'<link rel="icon" href="/favicon.svg" type="image/svg+xml">{FONT}<link rel="stylesheet" href="/assets/site.css">{extra}'
             f'<script src="/assets/config.js"></script><script src="/assets/precios.js"></script></head>\n')
