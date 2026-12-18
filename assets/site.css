@@ -231,7 +231,7 @@ fieldset.field { border: 0; padding: 0; margin: 0; min-width: 0; }
 .lang { display: flex; } .lang button { background: none; border: 0; border-bottom: 1px solid transparent; color: var(--muted); padding: 8px 12px; min-height: 40px; cursor: pointer; } .lang button[aria-pressed="true"] { color: var(--lime); border-bottom-color: var(--lime); }
 html[data-lang="en"] [lang="es"], html[data-lang="es"] [lang="en"]:not(html) { display: none !important; }
 html[data-role="closer"] [data-for="caller"], html[data-role="caller"] [data-for="closer"] { display: none !important; }
-.seg.role { margin-bottom: 24px; } .field .seg.role { margin-bottom: 0; }
+.seg.role { margin-bottom: 24px; } .field .seg.role { margin-bottom: 0; } .field .seg.role button { padding: 0 12px; } @media (max-width: 640px) { .field .seg.role { grid-template-columns: repeat(3, 1fr); } .field .seg.role button em { font-size: 11px; } }
 .steps { counter-reset: step; } .steps h3 { display: flex; gap: 16px; } .steps h3::before { counter-increment: step; content: counter(step); color: var(--muted); min-width: 1ch; }
 .num, td.num { font-variant-numeric: tabular-nums; }
 
