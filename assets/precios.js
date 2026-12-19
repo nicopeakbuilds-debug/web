@@ -46,7 +46,8 @@
   };
   const fmt = n => "$" + Math.round(n).toLocaleString("en-US");
 
-  const NPP = window.NPP = { slug: SLUG, fmt, P: {}, left: null, total: null, cerrado: false, live: false, ready: null };
+  // panel = extra «client portal» de este rubro ({mensual}) solo si la API dice que se puede pedir hoy; null = no se ofrece.
+  const NPP = window.NPP = { slug: SLUG, fmt, P: {}, left: null, total: null, panel: null, cerrado: false, live: false, ready: null };
   const base = {}; SLUGS.forEach(s => { base[s] = { ...BASE[s] }; NPP.P[s] = calc(base[s]); });
   Object.defineProperty(NPP, "p", { get: () => NPP.P[SLUG] });
 
@@ -77,7 +78,11 @@
       if (b.m6 !== undefined && b.m6 > b.armado + 5 * b.mensual) delete b.m6;
       if (b.m12 !== undefined && b.m12 > b.armado + 11 * b.mensual) delete b.m12;
       base[s] = b; NPP.P[s] = calc(b); hubo = true;
-      if (s === SLUG) { NPP.left = pick(o, "left", count) ?? null; NPP.total = pick(o, "total", count) ?? null; }
+      if (s === SLUG) {
+        NPP.left = pick(o, "left", count) ?? null; NPP.total = pick(o, "total", count) ?? null;
+        const pn = o.panel, m = pn && typeof pn === "object" && pn.disponible === true ? money(pn.mensual) : undefined;
+        NPP.panel = m === undefined ? null : { mensual: m };
+      }
     });
     return hubo;
   }

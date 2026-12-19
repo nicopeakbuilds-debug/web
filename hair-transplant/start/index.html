@@ -28,6 +28,9 @@
         <label class="solo-listo"><input type="radio" name="plan" value="fundador6"> Founder 6 months: <span data-precio="fundador6">$4,620</span></label>
         <label class="solo-listo"><input type="radio" name="plan" value="fundador12"> Founder 12 months: <span data-precio="fundador12">$8,085</span></label>
       </div><small class="solo-listo">Founder pricing goes up as more businesses in your industry join. Today's price is locked for you.</small></fieldset>
+      <div class="field wide solo-listo" id="panel-wrap" hidden>
+        <label class="check"><input type="checkbox" id="panel"><span><b>Add the client portal (CRM + app)</b> · <span id="panel-precio"></span><br><small>Your own login to see the calls, messages and bookings your receptionist handles, in one place.</small><br><small id="panel-nota"></small></span></label>
+      </div>
       <div class="field"><label for="clinica">Clinic name</label><input id="clinica" name="clinica" autocomplete="organization" maxlength="120" required></div>
       <div class="field"><label for="web">Clinic website</label><input id="web" name="web" inputmode="url" placeholder="yourclinic.com" maxlength="120" required></div>
       <div class="field"><label for="nombre">Your name</label><input id="nombre" name="nombre" autocomplete="name" maxlength="80" required></div>
@@ -63,6 +66,11 @@ const PLANES = () => ({
 });
 // Precio por transferencia y con tarjeta (+5 % en los planes largos; los planes largos tienen descuento por transferencia).
 const PRECIO = () => ({ piloto: [PILOTO, PILOTO], fundador: [P().armado, P().armado], fundador6: [P().m6, P().m6c], fundador12: [P().m12, P().m12c] });
+// Extra "client portal": solo si la API lo ofrece hoy (plastica, cerrado hasta que Nico lo abra) y nunca con el piloto. Va sin descuento ni recargo de tarjeta: precio x meses dentro de los planes de 6 y 12 meses; en el mensual se suma a cada mensualidad.
+const MESES = { fundador6: 6, fundador12: 12 };
+const portal = () => !!(NPP.panel && plan() !== "piloto");
+const conPortal = () => portal() && document.getElementById("panel").checked;
+const extraHoy = () => conPortal() ? NPP.panel.mensual * (MESES[plan()] || 0) : 0;
 const f = document.getElementById("form"), st = document.getElementById("status"), btn = document.getElementById("enviar");
 const plan = () => f.plan.value;
 let llamar = false;
@@ -71,7 +79,13 @@ function pintar() {
   document.getElementById("titulo").textContent = h;
   document.getElementById("resumen").textContent = p;
   const [ach, card] = PRECIO()[plan()], tarjeta = f.pago.value === "tarjeta";
-  if (!llamar) btn.textContent = "Continue to payment · " + usd(tarjeta ? card : ach);
+  if (!llamar) btn.textContent = "Continue to payment · " + usd((tarjeta ? card : ach) + extraHoy());
+  const pw = document.getElementById("panel-wrap"); pw.hidden = !portal();
+  if (portal()) {
+    const m = NPP.panel.mensual, k = MESES[plan()];
+    document.getElementById("panel-precio").textContent = usd(m) + "/month";
+    document.getElementById("panel-nota").textContent = k ? usd(m * k) + " added today (" + k + " months × " + usd(m) + "), inside your plan. The plan's refund rules apply to it too." : "Added to your monthly fee, month to month. Not part of the setup price.";
+  }
   document.querySelectorAll("[data-precio]").forEach(s => s.textContent = usd(PRECIO()[s.dataset.precio][tarjeta ? 1 : 0]));
   document.getElementById("ahorro").textContent = card > ach ? (tarjeta ? `By card: ${usd(card)}. By bank transfer: ${usd(ach)}.` : `You save ${usd(card - ach)} paying by bank transfer.`) : "";
 }
@@ -82,6 +96,7 @@ if (pedido.startsWith("founder") && fundadorAbierto) f.plan.value = "fundador" +
 const sinPiloto = () => { if (document.documentElement.dataset.cupo === "lleno" && plan() === "piloto" && fundadorAbierto) f.plan.value = "fundador"; };
 document.addEventListener("np-precios", () => { sinPiloto(); pintar(); });
 f.querySelectorAll("[name=plan], [name=pago]").forEach(r => r.addEventListener("change", pintar));
+document.getElementById("panel").addEventListener("change", pintar);
 sinPiloto();
 pintar();
 f.seguros.addEventListener("change", () => {
@@ -96,6 +111,7 @@ f.addEventListener("submit", async e => {
   if (f.seguros.value !== "no") { location.href = "mailto:nico@nicopeak.cloud?subject=" + encodeURIComponent("Waitlist: practice that bills insurance") + "&body=" + encodeURIComponent("Name: " + f.nombre.value + "\nPractice: " + f.clinica.value + "\nEmail: " + f.email.value); return; }
   btn.disabled = true; btn.textContent = "Sending…"; st.dataset.state = ""; st.textContent = "Sending…";
   const datos = Object.fromEntries(new FormData(f));
+  datos.panel = conPortal();
   // Link propio del llamador (?l=codigo): el CRM valida el código; si no sirve, la compra sigue igual.
   datos.respuestas = window.NPQ?.payload?.() || {}; if (window.NPQ?.token) datos.r = window.NPQ.token;
   datos.l = (new URLSearchParams(location.search).get("l") || window.NPL || "").slice(0, 40);
