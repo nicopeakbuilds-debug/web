@@ -76,24 +76,22 @@
       <div class="field wide"><label id="rolelab"><span lang="en">I’m applying as</span><span lang="es">Me postulo como</span></label><div class="seg role" role="radiogroup" aria-label="I’m applying as">
         <button type="button" role="radio" data-rol="caller" aria-checked="true"><span lang="en">Caller</span><span lang="es">Llamador</span><em><span lang="en">books</span><span lang="es">agenda</span></em></button>
         <button type="button" role="radio" data-rol="closer" aria-checked="false"><span lang="en">Closer</span><span lang="es">Closer</span><em><span lang="en">closes</span><span lang="es">cierra</span></em></button>
-        <button type="button" role="radio" data-rol="both" aria-checked="false"><span lang="en">Both</span><span lang="es">Ambos</span><em><span lang="en">books + closes</span><span lang="es">agenda y cierra</span></em></button>
-      </div>
-      <p id="bothhint" class="fine" hidden><span lang="en">We judge each role on its own. To be a closer too you need near-native English (C1 or higher) and US hours; if you don’t reach that bar you can still join as a caller. Each role is paid its own commission.</span><span lang="es">Evaluamos cada rol por separado. Para ser también closer necesitás inglés casi nativo (C1 o más) y horario de EE. UU.; si no llegás a ese nivel igual podés entrar como llamador. Cada rol cobra su propia comisión.</span></p></div>
+      </div></div>
       <div class="field"><label for="name"><span lang="en">Full name</span><span lang="es">Nombre completo</span></label><input id="name" name="name" autocomplete="name" maxlength="80" required></div>
-      <div class="field"><label for="country"><span lang="en">Country you live in</span><span lang="es">País donde vives</span></label><input id="country" name="country" autocomplete="country-name" maxlength="60" required></div>
+      <div class="field"><label for="country"><span lang="en">Country you live in</span><span lang="es">País donde vivís</span></label><input id="country" name="country" autocomplete="country-name" maxlength="60" required></div>
       <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" maxlength="120" required></div>
       <div class="field"><label for="whatsapp"><span lang="en">WhatsApp, with country code</span><span lang="es">WhatsApp, con código de país</span></label><input id="whatsapp" name="whatsapp" type="tel" autocomplete="tel" maxlength="30" required></div>
-      <div class="field"><label for="english"><span lang="en">Spoken English level</span><span lang="es">Nivel de inglés hablado</span></label><select id="english" name="english" required><option value=""></option><option>B1</option><option>B2</option><option>C1</option><option>C2</option><option value="Native">Native / Nativo</option></select></div>
-      <div class="field"><label for="hours"><span lang="en" data-for="caller">Hours a day you can call</span><span lang="es" data-for="caller">Horas por día que podés llamar</span><span lang="en" data-for="closer">Hours a day you can take meetings</span><span lang="es" data-for="closer">Horas por día que podés tomar reuniones</span></label><input id="hours" name="hours" type="number" min="1" max="12" inputmode="numeric" required></div>
+      <div class="field"><label for="english"><span lang="en">Spoken English level</span><span lang="es">Nivel de inglés hablado</span></label><select id="english" name="english" required><option value="">Select…</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option><option value="Native">Native / Nativo</option></select></div>
+      <div class="field"><label for="hours"><span lang="en" data-for="caller">Hours a day you can call</span><span lang="es" data-for="caller">Horas por día que podés llamar</span><span lang="en" data-for="closer">Hours a day you can take meetings (min. 10 h/week)</span><span lang="es" data-for="closer">Horas por día que podés tomar reuniones (mín. 10 h/semana)</span></label><input id="hours" name="hours" type="number" min="1" max="12" inputmode="numeric" required></div>
       <input type="hidden" name="schedule" value="us">
       <div class="field" data-for="closer"><label for="cal"><span lang="en">Your Cal.com link (free account)</span><span lang="es">Tu link de Cal.com (cuenta gratis)</span></label><input id="cal" name="cal" type="url" inputmode="url" maxlength="160" placeholder="https://cal.com/your-name"></div>
       <div class="field wide"><label><span lang="en" data-for="caller">60-second voice note in English: “Why would a business owner give you 1 minute?”</span><span lang="es" data-for="caller">Audio de 60 segundos en inglés: «Why would a business owner give you 1 minute?»</span><span lang="en" data-for="closer">60-second voice note in English: give us a sales pitch, as if we were a business owner you’re meeting for the first time. Sell anything you know well.</span><span lang="es" data-for="closer">Audio de 60 segundos en inglés: danos una presentación de venta, como si fuéramos un dueño de negocio que conocés por primera vez. Vendé lo que mejor conozcas.</span></label>
         <p id="inapp" class="fine" hidden style="color:#ffb4a8"><span lang="en">You’re inside another app’s browser, where the microphone often fails. Tap ⋯ and choose “Open in browser” (Safari or Chrome), or upload a file below.</span><span lang="es">Estás en el navegador interno de otra app, donde el micrófono suele fallar. Tocá ⋯ y elegí “Abrir en el navegador” (Safari o Chrome), o subí un archivo abajo.</span></p>
         <div class="rec"><button type="button" class="btn btn-quiet" id="rec"><span lang="en">Record</span><span lang="es">Grabar</span></button><span id="recinfo" class="fine"></span></div>
         <audio id="recplay" controls hidden style="width:100%;margin-top:8px"></audio>
-        <small><span lang="en">Or upload a file:</span><span lang="es">O subí un archivo:</span> <input id="audiofile" type="file" accept="audio/*" style="min-height:44px;border:0;padding:8px 0;width:100%"></small></div>
+        <small class="upload-row"><span lang="en">Or upload a file:</span><span lang="es">O subí un archivo:</span> <input id="audiofile" type="file" accept="audio/*"></small></div>
       <details class="wide"><summary><span lang="en">Add more about you (optional)</span><span lang="es">Contanos más (opcional)</span></summary><div style="display:grid;gap:16px;padding:0 20px 20px">
-      <div class="field"><label for="experience"><span lang="en" data-for="caller">Years of cold calling</span><span lang="es" data-for="caller">Años haciendo llamadas en frío</span><span lang="en" data-for="closer">Years of sales or closing experience</span><span lang="es" data-for="closer">Años de experiencia vendiendo o cerrando</span></label><select id="experience" name="experience"><option value=""></option><option>0</option><option value="&lt;1">&lt; 1</option><option>1-3</option><option>3+</option></select></div>
+      <div class="field"><label for="experience"><span lang="en" data-for="caller">Years of cold calling</span><span lang="es" data-for="caller">Años haciendo llamadas en frío</span><span lang="en" data-for="closer">Years of sales or closing experience</span><span lang="es" data-for="closer">Años de experiencia vendiendo o cerrando</span></label><select id="experience" name="experience"><option value="">Select…</option><option>0</option><option value="&lt;1">&lt; 1</option><option>1-3</option><option>3+</option></select></div>
       <div class="field"><label for="referred_by"><span lang="en">Referred by (optional)</span><span lang="es">Te recomendó (opcional)</span></label><input id="referred_by" name="referred_by" type="text" maxlength="60" autocomplete="off" placeholder="Name or code"></div>
       <div class="field wide"><label for="about"><span lang="en">Anything we should know</span><span lang="es">Algo que tengamos que saber</span></label><textarea id="about" name="about" rows="3" maxlength="800"></textarea></div>
       </div></details>
@@ -110,7 +108,7 @@
   <div class="container">
     <h2><span lang="en">You open the door. A closer walks through it.</span><span lang="es">Vos abrís la puerta. Un closer entra.</span></h2>
     <ol class="rows steps">
-      <li><h3><span lang="en">Call in the business’s hours</span><span lang="es">Llamá en el horario del negocio</span></h3><p><span lang="en">Monday to Friday, about 90 dials a day. In January, calls go to the US and Canada.</span><span lang="es">De lunes a viernes, unas 90 llamadas por día. En enero, las llamadas son a EE. UU. y Canadá.</span></p></li>
+      <li><h3><span lang="en">Call in the business’s hours</span><span lang="es">Llamá en el horario del negocio</span></h3><p><span lang="en">Monday to Friday, about 90 dials a day, to businesses in the US and Canada.</span><span lang="es">De lunes a viernes, unas 90 llamadas por día, a negocios de EE. UU. y Canadá.</span></p></li>
       <li><h3><span lang="en">Get the owner’s name</span><span lang="es">Conseguí el nombre del dueño</span></h3><p><span lang="en">From the front desk or whoever picks up.</span><span lang="es">Con la recepción o con quien atienda.</span></p></li>
       <li><h3><span lang="en">Offer the 7-day pilot</span><span lang="es">Ofrecé el piloto de 7 días</span></h3><p><span lang="en">If the owner wants it, they sign up on the call and get your payment link for their trade the same day.</span><span lang="es">Si el dueño quiere, se anota en la llamada y ese mismo día recibe tu link de pago de su rubro.</span></p></li>
       <li><h3><span lang="en">Or book a 15-minute video meeting</span><span lang="es">O agendá una reunión de video de 15 minutos</span></h3><p><span lang="en">If they want to know more, book it with the owner or whoever decides, and introduce the closer for one minute. You never promise results or make up numbers.</span><span lang="es">Si quiere saber más, la agendás con el dueño o con quien decide y presentás al closer un minuto. Nunca prometés resultados ni inventás cifras.</span></p></li>
@@ -135,14 +133,14 @@
   <ol class="cal three">
     <li><b><span lang="en">The client pays</span><span lang="es">El cliente paga</span></b><span><span lang="en">If no client pays, you are not paid. We don’t promise any income.</span><span lang="es">Si ningún cliente paga, no cobrás. No prometemos ningún ingreso.</span></span></li>
     <li><b><span lang="en">7 days</span><span lang="es">7 días</span></b><span><span lang="en">The refund window. Your pilot share waits until it closes. A refunded payment earns no commission.</span><span lang="es">El plazo de devolución. Tu parte del piloto espera a que venza. Un pago devuelto no genera comisión.</span></span></li>
-    <li class="end"><b><span lang="en">You get paid</span><span lang="es">Cobras</span></b><span><span lang="en">On the 1st and 15th of each month, in USDT, only for what we have collected. The pilot share goes out on the first of those days after the 7 days close.</span><span lang="en" data-for="caller"> The $20 per meeting is the exception: it goes out every Friday.</span><span lang="es">Los días 1 y 15 de cada mes, en USDT, y solo por lo que ya cobramos. La parte del piloto sale el primero de esos días después de que vencen los 7 días.</span><span lang="es" data-for="caller"> Los USD 20 por reunión son la excepción: salen todos los viernes.</span></span></li>
+    <li class="end"><b><span lang="en">You get paid</span><span lang="es">Cobrás</span></b><span><span lang="en">On the 1st and 15th of each month, in USDT, only for what we have collected. The pilot share goes out on the first of those days after the 7 days close.</span><span lang="en" data-for="caller"> The $20 per meeting is the exception: it goes out every Friday.</span><span lang="es">Los días 1 y 15 de cada mes, en USDT, y solo por lo que ya cobramos. La parte del piloto sale el primero de esos días después de que vencen los 7 días.</span><span lang="es" data-for="caller"> Los USD 20 por reunión son la excepción: salen todos los viernes.</span></span></li>
   </ol>
   <ul class="rows">
     <li><h3><span lang="en">No base salary</span><span lang="es">Sin sueldo fijo</span></h3><p><span lang="en">No hourly pay either.</span><span lang="es">Tampoco pago por hora.</span></p></li>
     <li data-for="caller"><h3><span lang="en">The $20 meeting fee</span><span lang="es">Los USD 20 por reunión</span></h3><p><span lang="en">Every meeting a closer actually holds with the owner pays you $20, on top of your percentages. It is paid every Friday from a fund made of 25% of what clients pay us. If the fund doesn’t cover it yet, it waits for the next Friday, oldest meetings first.</span><span lang="es">Cada reunión que un closer hace de verdad con el dueño te paga USD 20, aparte de tus porcentajes. Se paga todos los viernes de un fondo hecho con el 25% de lo que nos pagan los clientes. Si el fondo todavía no alcanza, espera al viernes siguiente, primero las reuniones más viejas.</span></p></li>
     <li data-for="closer"><h3><span lang="en">The 15%</span><span lang="es">El 15%</span></h3><p><span lang="en">It is calculated on what the client actually pays: the pilot, the setup and the first 3 monthly payments (on a prepaid plan, the part that matches them). A refunded payment earns no commission.</span><span lang="es">Se calcula sobre lo que el cliente efectivamente paga: el piloto, el armado y las 3 primeras mensualidades (en un plan prepago, la parte que equivale a eso). Un pago devuelto no genera comisión.</span></p></li>
     <li><h3><span lang="en">USDT only</span><span lang="es">Solo en USDT</span></h3><p><span lang="en">The network fee of the transfer comes out of your payout (Binance Pay is free). Minimum payout $20; less rolls over to the next payday.</span><span lang="es">El costo de la red de la transferencia se descuenta de tu pago (Binance Pay es gratis). Pago mínimo USD 20; si es menos, pasa al siguiente.</span></p></li>
-    <li><h3><span lang="en">In writing first</span><span lang="es">Primero por escrito</span></h3><p><span lang="en">These terms go into the agreement you sign before you start.</span><span lang="es">Estas condiciones van en el acuerdo que firmas antes de empezar.</span></p></li>
+    <li><h3><span lang="en">In writing first</span><span lang="es">Primero por escrito</span></h3><p><span lang="en">These terms go into the agreement you sign before you start.</span><span lang="es">Estas condiciones van en el acuerdo que firmás antes de empezar.</span></p></li>
   </ul>
 </section>
 
@@ -150,13 +148,13 @@
   <div class="container">
     <h2><span lang="en">Bonuses on top.</span><span lang="es">Bonos aparte.</span></h2>
     <ul class="rows">
-      <li><h3><span lang="en">Start bonus: $50</span><span lang="es">Bono de arranque: USD 50</span></h3><p><span lang="en">An extra $50 on your first collected sale if you apply before December 28 and are approved, even if you join later. Switches on at $10,000 a month in payments.</span><span lang="es">USD 50 extra en tu primera venta cobrada si te postulas antes del 28 de diciembre y te aprueban, aunque entres después. Se activa a los USD 10.000 por mes en pagos.</span></p></li>
-      <li><h3><span lang="en">Quality: $50 and $100</span><span lang="es">Calidad: USD 50 y USD 100</span></h3><p><span lang="en">$50 when your Founder client is still paying at 30 days (switches on at $10,000 a month in monthly payments) and $100 at 90 days (paid from day one).</span><span lang="es">USD 50 cuando tu cliente del plan fundador sigue pagando a los 30 días (se activa a los USD 10.000 por mes en mensualidades) y USD 100 a los 90 (se paga desde el primer día).</span></p></li>
-      <li><h3><span lang="en">Weekly ranking</span><span lang="es">Ranking semanal</span></h3><p><span lang="en">The top caller of the week wins $300 while there are fewer than 50 active callers, and $1,000 from 50 active callers. Switches on at $10,000 a month in payments.</span><span lang="es">El mejor llamador de la semana gana USD 300 mientras haya menos de 50 llamadores activos, y USD 1.000 desde 50 llamadores activos. Se activa a los USD 10.000 por mes en pagos.</span></p></li>
-      <li><h3><span lang="en">Referrals: $100</span><span lang="es">Referidos: USD 100</span></h3><p><span lang="en">When someone you referred makes their first collected sale. Put your name in the “Referred by” field of their form.</span><span lang="es">Cuando alguien que recomendaste cobra su primera venta. Pon tu nombre en el campo “Te recomendó” de su formulario.</span></p></li>
+      <li><h3><span lang="en">Start bonus: $50</span><span lang="es">Bono de arranque: USD 50</span></h3><p><span lang="en">An extra $50 on your first collected sale if you apply before December 28 and are approved, even if you join later. Paused until $10,000/mo in monthly revenue (prepaid 6- and 12-month plans count prorated monthly, rolling 30 days).</span><span lang="es">USD 50 extra en tu primera venta cobrada si te postulás antes del 28 de diciembre y te aprueban, aunque entres después. En pausa hasta USD 10.000/mes en ingresos mensuales (los planes prepagos de 6 y 12 meses cuentan prorrateados por mes, últimos 30 días corridos).</span></p></li>
+      <li><h3><span lang="en">Quality: $50 and $100</span><span lang="es">Calidad: USD 50 y USD 100</span></h3><p><span lang="en">$50 when your Founder client is still paying at 30 days (paused until $10,000/mo in monthly revenue; prepaid 6- and 12-month plans count prorated monthly, rolling 30 days) and $100 at 90 days (paid from day one).</span><span lang="es">USD 50 cuando tu cliente del plan fundador sigue pagando a los 30 días (en pausa hasta USD 10.000/mes en ingresos mensuales; los planes prepagos de 6 y 12 meses cuentan prorrateados por mes, últimos 30 días corridos) y USD 100 a los 90 (se paga desde el primer día).</span></p></li>
+      <li><h3><span lang="en">Weekly ranking</span><span lang="es">Ranking semanal</span></h3><p><span lang="en">The top caller of the week wins $300 while there are fewer than 50 active callers, and $1,000 from 50 active callers. Paused until $10,000/mo in monthly revenue (prepaid 6- and 12-month plans count prorated monthly, rolling 30 days).</span><span lang="es">El mejor llamador de la semana gana USD 300 mientras haya menos de 50 llamadores activos, y USD 1.000 desde 50 llamadores activos. En pausa hasta USD 10.000/mes en ingresos mensuales (los planes prepagos de 6 y 12 meses cuentan prorrateados por mes, últimos 30 días corridos).</span></p></li>
+      <li><h3><span lang="en">Referrals: $100</span><span lang="es">Referidos: USD 100</span></h3><p><span lang="en">When someone you referred makes their first collected sale. Put your name in the “Referred by” field of their form.</span><span lang="es">Cuando alguien que recomendaste cobra su primera venta. Poné tu nombre en el campo “Te recomendó” de su formulario.</span></p></li>
       <li><h3><span lang="en">Team lead</span><span lang="es">Jefe de grupo</span></h3><p><span lang="en">The best callers can lead a group of up to 10 and earn 3% of what the clients of their team pay, on top of their own commissions. No fixed pay.</span><span lang="es">Los mejores llamadores pueden liderar un grupo de hasta 10 y ganan el 3% de lo que pagan los clientes de su grupo, además de sus propias comisiones. Sin pago fijo.</span></p></li>
     </ul>
-    <p class="fine"><span lang="en">Bonuses are paid only on money clients actually paid. They are not promises of income. The start bonus, the 30-day quality bonus and the weekly ranking switch on once the business reaches $10,000 a month in payments (prepaid plans count), and nothing is paid retroactively; commissions, the $20 per meeting, the 90-day bonus, referrals and the team lead pay from day one.</span><span lang="es">Los bonos se pagan solo sobre plata que los clientes efectivamente pagaron. No son una promesa de ingresos. El bono de arranque, el bono de calidad de 30 días y el ranking semanal se activan cuando el negocio llegue a USD 10.000 por mes en pagos (los planes prepagos cuentan), y nada se paga retroactivo; las comisiones, los USD 20 por reunión, el bono de 90 días, los referidos y el jefe de grupo se pagan desde el primer día.</span></p>
+    <p class="fine"><span lang="en">Bonuses are paid only on money clients actually paid. They are not promises of income. The start bonus, the 30-day quality bonus and the weekly ranking are paused until the business reaches $10,000/mo in monthly revenue (prepaid 6- and 12-month plans count prorated monthly, rolling 30 days), and nothing is paid retroactively; commissions, the $20 per meeting, the 90-day bonus, referrals and the team lead pay from day one.</span><span lang="es">Los bonos se pagan solo sobre plata que los clientes efectivamente pagaron. No son una promesa de ingresos. El bono de arranque, el bono de calidad de 30 días y el ranking semanal están en pausa hasta que el negocio llegue a USD 10.000/mes en ingresos mensuales (los planes prepagos de 6 y 12 meses cuentan prorrateados por mes, últimos 30 días corridos), y nada se paga retroactivo; las comisiones, los USD 20 por reunión, el bono de 90 días, los referidos y el jefe de grupo se pagan desde el primer día.</span></p>
   </div>
 </section>
 
@@ -181,7 +179,7 @@
     <ul class="rows">
       <li><h3><span lang="en">Near-native English</span><span lang="es">Inglés casi nativo</span></h3><p><span lang="en">You run the meeting and present the offer in English. Your voice note is how we hear it first.</span><span lang="es">Llevás la reunión y presentás la oferta en inglés. Con tu audio lo escuchamos primero.</span></p></li>
       <li><h3><span lang="en">A free Cal.com account</span><span lang="es">Una cuenta gratis de Cal.com</span></h3><p><span lang="en">Your availability lives there. It costs nothing to open one at cal.com.</span><span lang="es">Ahí está tu disponibilidad. Abrirla en cal.com no cuesta nada.</span></p></li>
-      <li><h3><span lang="en">US business hours</span><span lang="es">Horario de oficina de EE. UU.</span></h3><p><span lang="en">Owners are met in their business hours, and in January that means the US and Canada. Tell us in the form which window you cover.</span><span lang="es">Los dueños se atienden en su horario de oficina, y en enero son EE. UU. y Canadá. En el formulario contanos qué franja cubrís.</span></p></li>
+      <li><h3><span lang="en">US business hours</span><span lang="es">Horario de oficina de EE. UU.</span></h3><p><span lang="en">Owners are met in US and Canada business hours, Monday to Friday. You need a minimum of 10 hours a week of open availability on Cal.com.</span><span lang="es">Los dueños se atienden en horario de oficina de EE. UU. y Canadá, de lunes a viernes. Necesitás un mínimo de 10 horas por semana disponibles en Cal.com.</span></p></li>
     </ul>
     <div class="two">
       <div><h3><span lang="en">January 4, 2027</span><span lang="es">4 de enero de 2027</span></h3><p><span lang="en">Calls start and the first meetings follow, in the order the team grows.</span><span lang="es">Empiezan las llamadas y llegan las primeras reuniones, en el orden en que crece el equipo.</span></p></div>
@@ -204,42 +202,52 @@
   <div class="container faq-wrap">
     <h2><span lang="en">Before you ask</span><span lang="es">Antes de que preguntes</span></h2>
     <div class="faq">
-      <details data-for="caller"><summary><span lang="en">What do I need?</span><span lang="es">¿Qué necesito?</span></summary><p><span lang="en">Clear, confident spoken English, a computer or phone, a good headset and stable internet. You must be 18 or older.</span><span lang="es">Inglés hablado claro y con seguridad, una computadora o celular, buenos auriculares con micrófono e internet estable. Tienes que ser mayor de 18.</span></p></details>
+      <details data-for="caller"><summary><span lang="en">What do I need?</span><span lang="es">¿Qué necesito?</span></summary><p><span lang="en">Clear, confident spoken English, a computer or phone, a good headset and stable internet. You must be 18 or older.</span><span lang="es">Inglés hablado claro y con seguridad, una computadora o celular, buenos auriculares con micrófono e internet estable. Tenés que ser mayor de 18.</span></p></details>
       <details data-for="caller"><summary><span lang="en">Do I need cold calling experience?</span><span lang="es">¿Necesito experiencia en llamadas en frío?</span></summary><p><span lang="en">It helps. Tell us what you’ve done in the form, and send a short voice note so we can hear you.</span><span lang="es">Suma. Contanos qué hiciste en el formulario y mandá un audio corto para escucharte.</span></p></details>
-      <details data-for="caller"><summary><span lang="en">What hours are the calls?</span><span lang="es">¿En qué horario son las llamadas?</span></summary><p><span lang="en">The business’s local hours. In January all calls go to the US and Canada. For an East Coast business, 9 a.m. to 5 p.m. is 14:00 to 22:00 UTC in winter (roofers, heating and plumbing companies start earlier).</span><span lang="es">En el horario local del negocio. En enero todas las llamadas son a EE. UU. y Canadá. Para un negocio de la costa este, de 9 a 17 h son las 14 a 22 h UTC en invierno, 11 a 19 h en Argentina (techistas, calefacción y plomería arrancan más temprano).</span></p></details>
-      <details data-for="closer"><summary><span lang="en">What do I need?</span><span lang="es">¿Qué necesito?</span></summary><p><span lang="en">Near-native spoken English, a computer with a camera, a good headset, stable internet and a free Cal.com account. You must be 18 or older.</span><span lang="es">Inglés hablado casi nativo, una computadora con cámara, buenos auriculares con micrófono, internet estable y una cuenta gratis de Cal.com. Tienes que ser mayor de 18.</span></p></details>
-      <details data-for="closer"><summary><span lang="en">Do I need sales experience?</span><span lang="es">¿Necesito experiencia en ventas?</span></summary><p><span lang="en">It helps a lot. Tell us what you’ve sold in the form, and the voice note is your pitch.</span><span lang="es">Ayuda mucho. Cuéntanos qué vendiste en el formulario; el audio es tu presentación de venta.</span></p></details>
-      <details data-for="closer"><summary><span lang="en">What hours are the meetings?</span><span lang="es">¿En qué horario son las reuniones?</span></summary><p><span lang="en">US business hours (Canada too) in January. The form asks which one you cover.</span><span lang="es">En horario de oficina de EE. UU. (y Canadá) en enero. El formulario pregunta cuál cubres.</span></p></details>
+      <details data-for="caller"><summary><span lang="en">What hours are the calls?</span><span lang="es">¿En qué horario son las llamadas?</span></summary><p><span lang="en">The business’s local hours in the US and Canada. For an East Coast business, 9 a.m. to 5 p.m. is 14:00 to 22:00 UTC in winter (roofers, heating and plumbing companies start earlier).</span><span lang="es">En el horario local del negocio en EE. UU. y Canadá. Para un negocio de la costa este, de 9 a 17 h son las 14 a 22 h UTC en invierno, 11 a 19 h en Argentina (techistas, calefacción y plomería arrancan más temprano).</span></p></details>
+      <details data-for="closer"><summary><span lang="en">What do I need?</span><span lang="es">¿Qué necesito?</span></summary><p><span lang="en">Near-native spoken English, a computer with a camera, a good headset, stable internet, a free Cal.com account and at least 10 hours a week of availability. You must be 18 or older.</span><span lang="es">Inglés hablado casi nativo, una computadora con cámara, buenos auriculares con micrófono, internet estable, una cuenta gratis de Cal.com y al menos 10 horas por semana de disponibilidad. Tenés que ser mayor de 18.</span></p></details>
+      <details data-for="closer"><summary><span lang="en">Do I need sales experience?</span><span lang="es">¿Necesito experiencia en ventas?</span></summary><p><span lang="en">It helps a lot. Tell us what you’ve sold in the form, and the voice note is your pitch.</span><span lang="es">Ayuda mucho. Contanos qué vendiste en el formulario; el audio es tu presentación de venta.</span></p></details>
+      <details data-for="closer"><summary><span lang="en">What hours are the meetings?</span><span lang="es">¿En qué horario son las reuniones?</span></summary><p><span lang="en">US and Canada business hours, Monday to Friday, with a minimum of 10 hours a week available on your Cal.com link.</span><span lang="es">En horario de oficina de EE. UU. y Canadá, de lunes a viernes, con un mínimo de 10 horas por semana disponibles en tu link de Cal.com.</span></p></details>
       <details><summary><span lang="en">Where can I live?</span><span lang="es">¿Desde qué país puedo trabajar?</span></summary><p><span lang="en">Anywhere, if you can work during your window and receive money in USDT.</span><span lang="es">Desde cualquiera, si podés trabajar en tu horario y cobrar en USDT.</span></p></details>
-      <details><summary><span lang="en">Can I be both a caller and a closer?</span><span lang="es">¿Puedo ser llamador y closer a la vez?</span></summary><p><span lang="en">Yes. Choose “Both” in the form and we judge each role on its own bar: closers need near-native English and US hours, and you can still join as a caller if you don’t reach it. Callers can also apply to become closers after 2 sales have been collected and the refund window has passed. You keep both roles and each one is paid its own commission, on what you book as a caller and on what you close as a closer.</span><span lang="es">Sí. Elige “Ambos” en el formulario y evaluamos cada rol por separado: los closers necesitan inglés casi nativo y horario de EE. UU., y si no llegás a ese nivel igual podés entrar como llamador. Los llamadores también pueden postularse a closer cuando ya cobraron 2 ventas y pasó la garantía. Mantienes los dos roles y cada uno cobra su propia comisión: por lo que agendas como llamador y por lo que cierras como closer.</span></p></details>
+      <details><summary><span lang="en">Can I move from caller to closer?</span><span lang="es">¿Puedo pasar de llamador a closer?</span></summary><p><span lang="en">Yes. Apply as a caller or a closer today. After you have 2 paid sales collected and the refund window has passed, callers can apply to become closers too. You keep both roles and each one is paid its own commission, on what you book as a caller and on what you close as a closer.</span><span lang="es">Sí. Postulate como llamador o como closer hoy. Cuando ya cobraste 2 ventas y pasó la garantía, los llamadores pueden postularse para ser closers también. Mantenés los dos roles y cada uno cobra su propia comisión: por lo que agendás como llamador y por lo que cerrás como closer.</span></p></details>
       <details><summary><span lang="en">Do I pay anything to join?</span><span lang="es">¿Tengo que pagar algo para entrar?</span></summary><p><span lang="en" data-for="caller">There is no fee, course or deposit, and the company pays the phone line and the call minutes.</span><span lang="es" data-for="caller">No hay cuota, curso ni depósito, y la empresa paga la línea y los minutos.</span><span lang="en" data-for="closer">No. There is no fee, course or deposit. The Cal.com account is free.</span><span lang="es" data-for="closer">No. No hay cuota, curso ni depósito. La cuenta de Cal.com es gratis.</span></p></details>
-      <details data-for="caller"><summary><span lang="en">Will my calls be recorded?</span><span lang="es">¿Se graban mis llamadas?</span></summary><p><span lang="en">No. Calls are not recorded. The phone system keeps a log with the time and length of each call.</span><span lang="es">No. Las llamadas no se graban. El sistema de teléfono guarda un registro con la hora y la duración de cada llamada.</span></p></details>
+      <details><summary><span lang="en" data-for="caller">Will my calls be recorded?</span><span lang="es" data-for="caller">¿Se graban mis llamadas?</span><span lang="en" data-for="closer">Will my meetings be recorded?</span><span lang="es" data-for="closer">¿Se graban mis reuniones?</span></summary><p><span lang="en" data-for="caller">No. Calls are not recorded. The phone system keeps a log with the time and length of each call.</span><span lang="es" data-for="caller">No. Las llamadas no se graban. El sistema de teléfono guarda un registro con la hora y la duración de cada llamada.</span><span lang="en" data-for="closer">No. Video meetings with clients are not recorded.</span><span lang="es" data-for="closer">No. Las reuniones de video con clientes no se graban.</span></p></details>
     </div>
   </div>
 </section>
 </main>
 
-<!--shell:footer--><footer><div class="wrap"><p class="slogan">It was never about fitting in, but about reaching the peak.</p><p class="foot-row"><a href="/team/">Join the team</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="/privacy/#do-not-sell">Do Not Sell or Share My Personal Information</a><a href="mailto:nico@nicopeak.cloud">nico@nicopeak.cloud</a></p><p class="foot-row foot-trades"><a href="/hair-transplant/">Hair transplant</a><a href="/plastic-surgery/">Cosmetic surgery</a><a href="/roofing/">Roofing</a><a href="/hvac/">Heating and cooling</a><a href="/plumbing/">Plumbing</a></p></div></footer><!--/shell:footer-->
+<footer><div class="wrap"><p class="slogan"><span lang="en">It was never about fitting in, but about reaching the peak.</span><span lang="es">Nunca se trató de encajar, sino de llegar a la cima.</span></p><p class="foot-row"><a href="/"><span lang="en">All industries</span><span lang="es">Todos los rubros</span></a><a href="/terms/"><span lang="en">Terms</span><span lang="es">Términos</span></a><a href="/privacy/"><span lang="en">Privacy</span><span lang="es">Privacidad</span></a><a href="/privacy/#do-not-sell"><span lang="en">Do Not Sell or Share My Personal Information</span><span lang="es">No vender ni compartir mi información</span></a><a href="mailto:nico@nicopeak.cloud">nico@nicopeak.cloud</a></p><p class="foot-row foot-trades"><a href="/hair-transplant/"><span lang="en">Hair transplant</span><span lang="es">Capilar</span></a><a href="/plastic-surgery/"><span lang="en">Cosmetic surgery</span><span lang="es">Cirugía plástica</span></a><a href="/roofing/"><span lang="en">Roofing</span><span lang="es">Techos</span></a><a href="/hvac/"><span lang="en">Heating and cooling</span><span lang="es">Calefacción y refrigeración</span></a><a href="/plumbing/"><span lang="en">Plumbing</span><span lang="es">Plomería</span></a></p></div></footer>
 
 <script>
 const CRM = "https://crm.nicopeak.cloud/api/team";
 const root = document.documentElement;
 const params = new URLSearchParams(location.search);
+function fetchTimeout(url, opts, ms) {
+  const ac = typeof AbortController === "function" ? new AbortController() : null;
+  const t = ac ? setTimeout(() => ac.abort(), ms) : null;
+  return fetch(url, ac ? { ...opts, signal: ac.signal } : opts).finally(() => { if (t) clearTimeout(t); });
+}
 function setLang(l) {
   root.lang = l; root.dataset.lang = l;
   document.querySelectorAll("[data-set]").forEach(b => b.setAttribute("aria-pressed", b.dataset.set === l));
+  const ref = document.getElementById("referred_by");
+  if (ref) ref.placeholder = l === "es" ? "Nombre o código" : "Name or code";
+  ["english", "experience"].forEach(id => {
+    const sel = document.getElementById(id);
+    if (sel && sel.options[0] && sel.options[0].value === "") sel.options[0].textContent = l === "es" ? "Elegí…" : "Select…";
+  });
   setTitle();
 }
 const TITLE = { en: "Caller and closer team | Nico Peak", es: "Equipo de llamadores y closers | Nico Peak" };
 function setTitle() { document.title = TITLE[root.dataset.lang] || TITLE.en; }
 // Rol: llamador (por defecto) o closer; ?role=closer deja la página lista para un aviso de closers.
 function setRole(r) {
-  root.dataset.role = r === "closer" ? "closer" : "caller"; // «Both» muestra los textos de llamador; el formulario manda rol=both
-  root.dataset.both = r === "both" ? "1" : "";
-  document.querySelectorAll("[data-rol]").forEach(b => b.setAttribute("aria-checked", b.dataset.rol === r || (r === "both" && b.dataset.rol === "caller" && !b.closest("form"))));
-  document.getElementById("bothhint").hidden = r !== "both";
+  const role = r === "closer" ? "closer" : "caller";
+  root.dataset.role = role;
+  document.querySelectorAll("[data-rol]").forEach(b => b.setAttribute("aria-checked", b.dataset.rol === role));
   const eng = document.getElementById("english");
-  [...eng.options].forEach(o => { o.hidden = o.disabled = r === "closer" && (o.value === "B1" || o.value === "B2"); });
+  [...eng.options].forEach(o => { o.hidden = o.disabled = role === "closer" && (o.value === "B1" || o.value === "B2"); });
   if (eng.selectedOptions[0] && eng.selectedOptions[0].disabled) eng.value = "";
 }
 document.querySelectorAll("[data-rol]").forEach(b => b.addEventListener("click", () => setRole(b.dataset.rol)));
@@ -254,6 +262,7 @@ const MSG = {
   ok: { en: "Application sent. We’ll write to you soon.", es: "Postulación enviada. Te escribimos pronto." },
   error: { en: "It didn’t send. Email nico@nicopeak.cloud instead.", es: "No se pudo enviar. Escribinos a nico@nicopeak.cloud." },
   noaudio: { en: "Please record or upload your 60-second voice note.", es: "Por favor grabá o subí tu audio de 60 segundos." },
+  empty: { en: "That recording or file is empty. Please record or choose another voice note.", es: "Ese audio o archivo está vacío. Grabá o elegí otro." },
   audiofail: { en: "Your details arrived but the audio didn’t upload. Press Send again to retry the audio.", es: "Tus datos llegaron pero el audio no subió. Presioná Enviar de nuevo para reintentar el audio." },
   rec: { en: "Recording… press again to stop (60 s max).", es: "Grabando… presioná de nuevo para parar (máx. 60 s)." },
   mic: { en: "We couldn’t use the microphone. Upload a file instead.", es: "No pudimos usar el micrófono. Subí un archivo." },
@@ -263,29 +272,70 @@ const MSG = {
   rec2: { en: "Recording", es: "Grabando" }, stop: { en: "tap Stop when you’re done (60 s max)", es: "tocá Parar cuando termines (máx. 60 s)" }
 };
 // Audio: grabado en el navegador o archivo. Se manda en dos pasos (datos y después el audio) con text/plain para no necesitar preflight de CORS.
-let audio = null, grab = null, trozos = [], corta = null, token = null;
+let audio = null, grab = null, trozos = [], corta = null, token = null, stopPromise = null;
 const recBtn = document.getElementById("rec"), recInfo = document.getElementById("recinfo"), recPlay = document.getElementById("recplay");
 const recHtml = recBtn.innerHTML, stopHtml = '<span lang="en">Stop</span><span lang="es">Parar</span>';
 // Dentro de Facebook/Instagram/LinkedIn (de donde viene el tráfico de los posts) el micrófono suele fallar, sobre todo en iPhone: se avisa antes de que lo intenten.
 if (/FBAN|FBAV|Instagram|LinkedInApp|Line\/|MicroMessenger|TikTok|musical_ly/i.test(navigator.userAgent)) document.getElementById("inapp").hidden = false;
 let tick = null;
-function ponerAudio(blob) { audio = blob; recPlay.src = URL.createObjectURL(blob); recPlay.hidden = false; }
+function pickMime() {
+  if (typeof MediaRecorder === "undefined" || typeof MediaRecorder.isTypeSupported !== "function") return "";
+  for (const t of ["audio/mp4", "audio/webm;codecs=opus", "audio/webm", "audio/ogg;codecs=opus"]) {
+    if (MediaRecorder.isTypeSupported(t)) return t;
+  }
+  return "";
+}
+function ponerAudio(blob) {
+  if (!blob || blob.size === 0) {
+    audio = null; recPlay.hidden = true;
+    recInfo.textContent = MSG.empty[root.dataset.lang];
+    return false;
+  }
+  audio = blob; recPlay.src = URL.createObjectURL(blob); recPlay.hidden = false;
+  return true;
+}
+function stopRec() {
+  if (grab && grab.state === "recording") {
+    const p = stopPromise;
+    grab.stop();
+    return p || Promise.resolve();
+  }
+  return Promise.resolve();
+}
 recBtn.addEventListener("click", async () => {
-  if (grab && grab.state === "recording") { grab.stop(); return; }
+  if (grab && grab.state === "recording") { stopRec(); return; }
   const L = () => root.dataset.lang;
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") { recInfo.textContent = MSG.nomic[L()]; return; }
   try {
     const flujo = await navigator.mediaDevices.getUserMedia({ audio: true });
-    trozos = []; grab = new MediaRecorder(flujo);
-    grab.ondataavailable = e => trozos.push(e.data);
-    grab.onstop = () => { clearTimeout(corta); clearInterval(tick); recBtn.innerHTML = recHtml; flujo.getTracks().forEach(t => t.stop()); recInfo.textContent = ""; ponerAudio(new Blob(trozos, { type: grab.mimeType || "audio/webm" })); };
-    grab.start(); corta = setTimeout(() => grab.state === "recording" && grab.stop(), 62000);
+    trozos = [];
+    const pref = pickMime();
+    grab = pref ? new MediaRecorder(flujo, { mimeType: pref }) : new MediaRecorder(flujo);
+    let resolveStop;
+    stopPromise = new Promise(res => { resolveStop = res; });
+    grab.ondataavailable = e => { if (e.data && e.data.size > 0) trozos.push(e.data); };
+    grab.onstop = () => {
+      clearTimeout(corta); clearInterval(tick); recBtn.innerHTML = recHtml;
+      flujo.getTracks().forEach(t => t.stop());
+      const mime = grab.mimeType || (trozos[0] && trozos[0].type) || pref || "";
+      const blob = new Blob(trozos, mime ? { type: mime } : undefined);
+      recInfo.textContent = "";
+      ponerAudio(blob);
+      stopPromise = null;
+      if (resolveStop) resolveStop();
+    };
+    grab.start(); corta = setTimeout(() => { if (grab && grab.state === "recording") grab.stop(); }, 62000);
     recBtn.innerHTML = stopHtml; const t0 = Date.now();
     const pinta = () => { const s = Math.floor((Date.now() - t0) / 1000); recInfo.textContent = "● " + MSG.rec2[L()] + " " + Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0") + " — " + MSG.stop[L()]; };
     pinta(); tick = setInterval(pinta, 500);
   } catch (err) { recInfo.textContent = MSG[err && (err.name === "NotAllowedError" || err.name === "SecurityError") ? "micoff" : "mic"][L()]; }
 });
-document.getElementById("audiofile").addEventListener("change", e => { const f = e.target.files[0]; if (!f) return; if (f.size > 8e6) { e.target.value = ""; recInfo.textContent = MSG.big[root.dataset.lang]; return; } recInfo.textContent = ""; ponerAudio(f); });
+document.getElementById("audiofile").addEventListener("change", e => {
+  const f = e.target.files[0]; if (!f) return;
+  if (f.size === 0) { e.target.value = ""; audio = null; recPlay.hidden = true; recInfo.textContent = MSG.empty[root.dataset.lang]; return; }
+  if (f.size > 8e6) { e.target.value = ""; recInfo.textContent = MSG.big[root.dataset.lang]; return; }
+  recInfo.textContent = ""; ponerAudio(f);
+});
 // Clics por publicación: avisa al CRM solo el código ?src= y el tipo de evento (abrió la página / empezó el formulario). Sin cookies ni datos personales;
 // una vez por navegador por día (localStorage guarda solo la fecha). El CRM además pone topes contra bots.
 const SRC = (params.get("src") || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 30);
@@ -304,21 +354,39 @@ form.addEventListener("submit", async e => {
   const btn = form.querySelector("button[type=submit]");
   btn.disabled = true; delete status.dataset.state; status.textContent = MSG.sending[root.dataset.lang];
   let ok = false, msg = "error", srv = "";
-  if (!audio) { status.dataset.state = "error"; status.textContent = MSG.noaudio[root.dataset.lang]; btn.disabled = false; return; }
+  if (grab && grab.state === "recording") await stopRec();
+  if (!audio || audio.size === 0) {
+    status.dataset.state = "error";
+    status.textContent = MSG[audio ? "empty" : "noaudio"][root.dataset.lang];
+    btn.disabled = false; return;
+  }
   try {
     if (!token) {
       const data = Object.fromEntries(new FormData(form));
       delete data.audiofile; data.lang = root.dataset.lang; data.ref = params.get("ref") || ""; data.src = (params.get("src") || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 30); // de qué post vino: nicopeak.cloud/team/?src=fb2
-      if (root.dataset.both) { data.rol = "both"; delete data.cal; } else if (root.dataset.role === "closer") data.rol = "closer"; else delete data.cal;
-      const res = await fetch(CRM + "/postular", { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(data), signal: AbortSignal.timeout(20000) });
-      const j = await res.json(); if (!res.ok || !j.ok) throw new Error(j.error || "x"); token = j.token;
+      if (root.dataset.role === "closer") data.rol = "closer"; else delete data.cal;
+      const res = await fetchTimeout(CRM + "/postular", { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(data) }, 20000);
+      const raw = await res.text();
+      let j = {}; try { j = JSON.parse(raw); } catch {}
+      if (!res.ok || !j.ok) throw new Error(j.error || "x");
+      token = j.token;
     }
-    const up = await fetch(CRM + "/audio/" + token + "?tipo=" + encodeURIComponent(audio.type || "audio/webm"), { method: "POST", headers: { "Content-Type": "text/plain" }, body: new Blob([audio], { type: "text/plain" }), signal: AbortSignal.timeout(60000) });
-    if (!up.ok) throw new Error("audio"); ok = true;
-  } catch (err) { if (token) msg = "audiofail"; else if (/^[A-Z].{10,}/.test(err.message) && !/fetch|abort|timeout|signal/i.test(err.message)) srv = err.message; }
+    const audioType = audio.type || (trozos[0] && trozos[0].type) || "";
+    const up = await fetchTimeout(CRM + "/audio/" + token + (audioType ? "?tipo=" + encodeURIComponent(audioType) : ""), { method: "POST", headers: { "Content-Type": "text/plain" }, body: new Blob([audio], { type: "text/plain" }) }, 60000);
+    if (!up.ok) {
+      const rawUp = await up.text().catch(() => "");
+      let jUp = {}; try { jUp = JSON.parse(rawUp); } catch {}
+      throw new Error(jUp.error || "audio");
+    }
+    ok = true;
+  } catch (err) {
+    const m = err && err.message ? err.message : "";
+    if (m && m !== "audio" && m !== "x" && !/fetch|abort|timeout|signal/i.test(m)) srv = m;
+    else if (token) msg = "audiofail";
+  }
   status.dataset.state = ok ? "ok" : "error";
   status.textContent = srv || MSG[ok ? "ok" : msg][root.dataset.lang];
-  if (ok) { form.reset(); audio = null; token = null; recPlay.hidden = true; }
+  if (ok) { form.reset(); audio = null; trozos = []; token = null; recPlay.hidden = true; }
   btn.disabled = false;
 });
 </script>

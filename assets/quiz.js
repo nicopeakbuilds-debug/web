@@ -6,16 +6,18 @@
   if (!root || !order) return;
   const slug = root.dataset.rubro;
   const SKIP = "Not sure";
+  const isClinic = slug === "hair-transplant" || slug === "plastic-surgery";
+  const PEOPLE = isClinic ? "patients" : "customers";
 
   // Claves iguales en todos los rubros: services, missed, hours, booking, lang, urgent. [clave, texto] por opcion.
   const MISSED = ["How many calls and inquiries do you miss in a typical week?", "missed", false, [["none", "Almost none"], ["1-5", "1 to 5"], ["6-15", "6 to 15"], ["16+", "16 or more"], ["unsure", SKIP]]];
-  const LANG = ["Which languages do your customers speak?", "lang", false, [["en", "English only"], ["en-es", "English and Spanish"], ["other", "Other languages too"]]];
+  const LANG = [`Which languages do your ${PEOPLE} speak?`, "lang", false, [["en", "English only"], ["en-es", "English and Spanish"], ["other", "Other languages too"]]];
   const SETS = {
     "hair-transplant": [
       ["What do you offer? Pick all that apply.", "services", true, [["fue", "FUE hair transplant"], ["fut", "FUT or strip"], ["beard-brow", "Beard and eyebrow"], ["prp", "PRP and hair-loss treatments"], ["women", "Hair restoration for women"]]],
       MISSED,
       ["When is your clinic open?", "hours", false, [["weekdays", "Weekdays, daytime"], ["weekdays-sat", "Weekdays and Saturdays"], ["evenings", "Evenings too"], ["appt", "By appointment only"]]],
-      ["How do patients book a consultation today?", "booking", false, [["calendar", "An online calendar"], ["software", "Our clinic or CRM software"], ["phone", "By phone, with a diary"], ["none", "No set way yet"]]],
+      ["How do patients book a consultation today?", "booking", false, [["calendar", "An online calendar"], ["software", "Our clinic or CRM software"], ["phone", "By phone, with an appointment book"], ["none", "No set way yet"]]],
       LANG,
       ["What is most urgent for you?", "urgent", false, [["missed", "Stop losing missed calls"], ["speed", "Answer web inquiries faster"], ["oldlist", "Wake up old leads"], ["noshow", "Fewer no-shows"]]],
     ],
@@ -23,7 +25,7 @@
       ["What do you offer? Pick all that apply.", "services", true, [["face", "Facelift and facial surgery"], ["breast", "Breast surgery"], ["body", "Body contouring"], ["nose", "Rhinoplasty"], ["injectables", "Injectables and skin"]]],
       MISSED,
       ["When is your practice open?", "hours", false, [["weekdays", "Weekdays, daytime"], ["weekdays-sat", "Weekdays and Saturdays"], ["evenings", "Evenings too"], ["appt", "By appointment only"]]],
-      ["How do patients book a consultation today?", "booking", false, [["calendar", "An online calendar"], ["software", "Our practice or CRM software"], ["phone", "By phone, with a diary"], ["none", "No set way yet"]]],
+      ["How do patients book a consultation today?", "booking", false, [["calendar", "An online calendar"], ["software", "Our practice or CRM software"], ["phone", "By phone, with an appointment book"], ["none", "No set way yet"]]],
       LANG,
       ["What is most urgent for you?", "urgent", false, [["missed", "Stop losing missed calls"], ["speed", "Answer web inquiries faster"], ["oldlist", "Wake up old leads"], ["noshow", "Fewer no-shows"]]],
     ],
@@ -31,7 +33,7 @@
       ["What work do you do? Pick all that apply.", "services", true, [["repair", "Repairs and leaks"], ["replace", "Full replacements"], ["storm", "Storm and insurance damage"], ["inspect", "Inspections"], ["commercial", "Commercial roofs"]]],
       MISSED,
       ["When can customers reach your office?", "hours", false, [["weekdays", "Weekdays, daytime"], ["six", "Six days a week"], ["emergency", "Emergency calls day and night"], ["appt", "By appointment only"]]],
-      ["How do you schedule estimates today?", "booking", false, [["calendar", "An online calendar"], ["software", "Job software, such as JobNimbus or AccuLynx"], ["phone", "By phone, with a diary"], ["none", "No set way yet"]]],
+      ["How do you schedule estimates today?", "booking", false, [["calendar", "An online calendar"], ["software", "Job software, such as JobNimbus or AccuLynx"], ["phone", "By phone, with an appointment book"], ["none", "No set way yet"]]],
       LANG,
       ["What is most urgent for you?", "urgent", false, [["missed", "Stop losing missed calls"], ["speed", "Answer web quote requests faster"], ["oldlist", "Wake up old estimates"], ["storm", "Handle the rush after a storm"]]],
     ],
@@ -39,7 +41,7 @@
       ["What work do you do? Pick all that apply.", "services", true, [["repair", "Repairs"], ["install", "Installs and replacements"], ["maintenance", "Maintenance plans"], ["emergency", "No heat or no cooling calls"], ["air", "Ducts and air quality"]]],
       MISSED,
       ["When can customers reach your office?", "hours", false, [["weekdays", "Weekdays, daytime"], ["six", "Six days a week"], ["emergency", "Emergency calls day and night"], ["appt", "By appointment only"]]],
-      ["How do you schedule visits today?", "booking", false, [["calendar", "An online calendar"], ["software", "Field software, such as ServiceTitan or Jobber"], ["phone", "By phone, with a diary"], ["none", "No set way yet"]]],
+      ["How do you schedule visits today?", "booking", false, [["calendar", "An online calendar"], ["software", "Field software, such as ServiceTitan or Jobber"], ["phone", "By phone, with an appointment book"], ["none", "No set way yet"]]],
       LANG,
       ["What is most urgent for you?", "urgent", false, [["missed", "Stop losing missed calls"], ["speed", "Answer web requests faster"], ["oldlist", "Wake up old customers"], ["afterhours", "Cover calls after hours"]]],
     ],
@@ -47,7 +49,7 @@
       ["What work do you do? Pick all that apply.", "services", true, [["repair", "Leaks and repairs"], ["drain", "Drain cleaning"], ["heater", "Water heaters"], ["install", "Fixtures and remodels"], ["sewer", "Sewer and main lines"]]],
       MISSED,
       ["When can customers reach your office?", "hours", false, [["weekdays", "Weekdays, daytime"], ["six", "Six days a week"], ["emergency", "Emergency calls day and night"], ["appt", "By appointment only"]]],
-      ["How do you schedule visits today?", "booking", false, [["calendar", "An online calendar"], ["software", "Field software, such as ServiceTitan or Housecall Pro"], ["phone", "By phone, with a diary"], ["none", "No set way yet"]]],
+      ["How do you schedule visits today?", "booking", false, [["calendar", "An online calendar"], ["software", "Field software, such as ServiceTitan or Housecall Pro"], ["phone", "By phone, with an appointment book"], ["none", "No set way yet"]]],
       LANG,
       ["What is most urgent for you?", "urgent", false, [["missed", "Stop losing missed calls"], ["speed", "Answer web requests faster"], ["oldlist", "Wake up old customers"], ["afterhours", "Cover calls after hours"]]],
     ],
@@ -118,7 +120,7 @@
   function lines() {
     const out = [];
     const sv = (A.services || []).map(v => lower(label(0, v)));
-    out.push(["Answers every call and web inquiry", sv.length ? `Ready for questions about ${sv.join(", ")}.` : "Ready for the questions your customers ask most."]);
+    out.push(["Answers every call and web inquiry", sv.length ? `Ready for questions about ${sv.join(", ")}.` : `Ready for the questions your ${PEOPLE} ask most.`]);
     const m = A.missed;
     out.push(["Replies in under a minute", m && m !== "none" && m !== "unsure" ? `You miss about ${label(1, m)} a week today. Each one gets a reply.` : "Nobody waits for an answer."]);
     const h = A.hours;

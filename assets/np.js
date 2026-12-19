@@ -24,12 +24,19 @@
   }));
   // Entrada suave: los bloques aparecen al llegar a la pantalla (solo con JS y sin "reducir movimiento").
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px 12% 0px" });
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px 15% 0px" });
+    const vh = innerHeight || 800;
     document.querySelectorAll("main :is(.card,.plan,.coming > li,.cal > li,.perks > *,.rows > li,.gets > div,.two > div,.pay,details,.video,.proof > *)").forEach((n, i) => {
       if (n.closest("#quiz")) return;
+      const r = n.getBoundingClientRect();
+      if (r.top < vh * 1.15) return; // visible arriba o al entrar: no esconder nunca (evita pantallas negras en /pricing/ o /#trades)
       n.classList.add("rv"); n.style.setProperty("--d", (i % 3) * 40 + "ms"); io.observe(n);
     });
-    window.NP_REVEAL = () => document.querySelectorAll(".rv").forEach(n => n.classList.add("in"));
+    const showAll = () => document.querySelectorAll(".rv").forEach(n => { n.classList.add("in"); io.unobserve(n); });
+    window.NP_REVEAL = showAll;
+    window.addEventListener("hashchange", showAll);
+    window.addEventListener("pageshow", showAll);
+    setTimeout(showAll, 1800);
   }
   // Un solo botón de acción por pantalla: el del menú se esconde mientras la página muestra el mismo (y el fijo de celular, al revés).
   const nb = document.querySelector(".nav-end > .btn, .top-actions > .btn"), st = document.querySelector(".sticky-cta");

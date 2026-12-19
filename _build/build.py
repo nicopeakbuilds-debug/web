@@ -62,7 +62,7 @@ def coming(slug):
     if trades: items.insert(0, ("transfer", "Live emergency transfer", "Urgent calls ring your on-call phone."))
     elif nicho == "plastica": items.insert(0, ("transfer", "Live post-op transfer", "Post-op concerns reach your on-call surgeon live."))
     lis = "".join(f'<li><div class="coming-top">{ic(i, "ic")}<h3>{t}</h3><span class="chip">Coming soon</span></div><p>{x}</p></li>' for i, t, x in items)
-    return blk(f'{deco.sep(slug)}<h2>What we are building next.</h2><ul class="coming c{len(items)}">{lis}</ul><p class="fine">Coming soon to Founder plans. You are never charged for features that are not live yet.</p>')
+    return blk(f'<h2>What we are building next.</h2><ul class="coming c{len(items)}">{lis}</ul><p class="fine">Coming soon to Founder plans. You are never charged for features that are not live yet.</p>')
 
 def spots(slug):
     """Cupo de pilotos: lo escribe assets/precios.js con lo que diga la API; sin respuesta queda escondido (no hay cifras inventadas)."""
@@ -108,7 +108,7 @@ def build_rubro(slug, r):
     hw = clean(unwrap(d["how"]), slug); parts.append(blk(f'<h2>{get_h2(hw)}</h2>' + rows_icons(drop_h2(hw), ["form", "phone", "repeat", "bell"])))
     parts.append(blk(send.replace('<h3 class="sub">', '<h2>').replace('</h3>', '</h2>', 1)))
     parts.append(blk(f'{cta(slug)}<p class="assure" style="margin-inline:0">Want to see it first? {demo}.</p>', "blk pad-s"))
-    write(base + "how-it-works/", sticky(page(head(f"How it works | Nico Peak for {label.lower()}", f"What the AI receptionist does for {label.lower()}, step by step, and what you send to start.", base + "how-it-works/"), slug, "how-it-works", "\n".join(parts)), slug))
+    write(base + "how-it-works/", sticky(page(head(f"How it works | Nico Peak for {label.lower()}", f"What the AI receptionist does for {label.lower()}, step by step, and what you send to start.", base + "how-it-works/", nicho=nic, slug=slug), slug, "how-it-works", "\n".join(parts)), slug))
     # --- Pricing ---
     pl = clean(unwrap(d["plans"]), slug)
     pt = pilot_main
@@ -117,7 +117,7 @@ def build_rubro(slug, r):
              blk(f'<h2>{get_h2(pl)}</h2>' + drop_h2(pl)),
              coming(slug),
              blk(f'<div class="actions">{book_btn(slug, "btn btn-alt")}</div>', "blk pad-s")]
-    write(base + "pricing/", sticky(page(head(f"Pricing | Nico Peak for {label.lower()}", f"The 7-day pilot ({price}) and the Founder plan, with the full refund guarantee.", base + "pricing/"), slug, "pricing", "\n".join(parts)), slug))
+    write(base + "pricing/", sticky(page(head(f"Pricing | Nico Peak for {label.lower()}", f"The 7-day pilot ({price}) and the Founder plan, with the full refund guarantee.", base + "pricing/", nicho=nic, slug=slug), slug, "pricing", "\n".join(parts)), slug))
     # --- FAQ ---
     fq = clean(unwrap(d["faq"]), slug)
     pr = clean(d["person"], slug)
@@ -125,7 +125,7 @@ def build_rubro(slug, r):
     person = re.sub(r'<div class="actions">.*?</div>', '', person, flags=re.S)    # ya hay botones abajo
     person = person.replace('<div class="person">', '<div class="person card">', 1)
     parts = [title_block(get_h2(fq)), blk(re.search(r'<div class="faq">.*</div>', fq, re.S).group(0), "blk pad-t0"), blk(person), blk(cta(slug), "blk pad-s")]
-    write(base + "faq/", page(head(f"FAQ | Nico Peak for {label.lower()}", f"Answers for owners of {label.lower()}: pricing, the pilot, privacy and what happens after 7 days.", base + "faq/"), slug, "faq", "\n".join(parts)))
+    write(base + "faq/", page(head(f"FAQ | Nico Peak for {label.lower()}", f"Answers for {label.lower()}: pricing, the pilot, privacy and what happens after 7 days.", base + "faq/", nicho=nic, slug=slug), slug, "faq", "\n".join(parts)))
 
 # ---- agendar la llamada de 15 minutos (antes en crm.nicopeak.cloud/book, que ahora redirige aca) ----
 def build_book(slug):
@@ -157,7 +157,7 @@ def build_general():
 <div class="trade card">{ic("add")}<h3>Not on the list?</h3><p><a href="mailto:nico@nicopeak.cloud">Write to me</a> and tell me what your business does.</p></div></div></div></section>
 <section class="blk pad"><div class="wrap center"><h2>See the work on YouTube.</h2>
 <div class="actions"><a class="btn" href="{YT}" target="_blank" rel="noopener">Watch on YouTube</a></div></div></section>'''
-    h = head("Nico Peak | AI receptionists for small businesses", "Nico Peak builds AI receptionists that answer every missed call and web inquiry in under a minute for clinics, roofers, heating and cooling and plumbing companies.", "/", slug="hair-transplant", ld=True)
+    h = head("Nico Peak | AI receptionists for small businesses", "AI receptionists that answer every missed call and web inquiry in under a minute for clinics, roofers, HVAC and plumbing companies.", "/", slug="hair-transplant", ld=True)
     write("/", re.sub(r'<p class="foot-row foot-trades">.*?</p>', "", page(h, None, None, body), flags=re.S))
 
 def refresh_hand():

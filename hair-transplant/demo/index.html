@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-nicho="clinicas">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin">
@@ -10,6 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300..700&display=swap">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/config.js"></script>
+<script src="/assets/precios.js"></script>
 <script>!function(key) {if (window.reb2b || navigator.globalPrivacyControl) return;window.reb2b = {loaded: true};var s = document.createElement("script");s.async = true;s.src = "https://ddwl4m2hdecbv.cloudfront.net/b/" + key + "/" + key + ".js.gz";document.getElementsByTagName("script")[0].parentNode.insertBefore(s, document.getElementsByTagName("script")[0]);}("W6Z57HD5W5OX");</script>
 </head>
 <body>
@@ -21,7 +23,6 @@
     <div>
       <h1 id="title">Ask it what <span class="hl">your patients ask.</span></h1>
       <p class="lead">This is Ava, an AI assistant for a made-up clinic, Summit Hair Restoration. The prices and offers are made up too. Please don’t enter real patient information.</p>
-      <!-- LINEA DEMO: cuando exista el número, reemplazar la frase por <a class="btn" href="tel:+1XXXXXXXXXX">Call the demo line</a> -->
       <div class="actions"><a class="btn btn-quiet" href="tel:+17868285284">Call +1 786 828 5284</a></div>
       <p class="fine">Calls to the demo line may be recorded and transcribed.</p>
     </div>
@@ -81,7 +82,13 @@
 const WEBHOOK = "https://n8n.nicopeak.cloud/webhook/ai-demo-chat";
 const clinic = (new URLSearchParams(location.search).get("clinic") || "").trim().slice(0, 80);
 const $ = id => document.getElementById(id);
-const post = body => fetch(WEBHOOK, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(body), signal: AbortSignal.timeout(20000) }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+const post = body => {
+  const ac = typeof AbortController === "function" ? new AbortController() : null;
+  const t = ac ? setTimeout(() => ac.abort(), 20000) : null;
+  return fetch(WEBHOOK, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(body), signal: ac ? ac.signal : undefined })
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json().catch(() => ({})); })
+    .finally(() => { if (t) clearTimeout(t); });
+};
 let history = [], busy = false;
 
 function add(cls, text) {
@@ -139,7 +146,7 @@ $("lead").addEventListener("submit", async e => {
     ok = (await post({ mode: "book", firm: $("firm").value, lead: { name: $("name").value, firm: $("firm").value, contact: $("contact").value, goal: "Demo con respuestas de su clínica (clínica capilar)" } })).ok === true;
   } catch (err) {}
   st.dataset.state = ok ? "ok" : "error";
-  st.textContent = ok ? "Sent. I’ll write to you soon." : "It didn’t send. Email nico@nicopeak.cloud instead.";
+  st.textContent = ok ? "Sent. We’ll write to you soon." : "It didn’t send. Email nico@nicopeak.cloud instead.";
   if (ok) e.target.reset();
   btn.disabled = false;
 });

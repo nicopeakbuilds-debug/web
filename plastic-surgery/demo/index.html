@@ -10,6 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300..700&display=swap">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/config.js"></script>
+<script src="/assets/precios.js"></script>
 </head>
 <body>
 <!--shell:header--><header class="nav"><a class="wordmark" href="/plastic-surgery/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 9 L29 28 H3 Z" fill="#f3f3f5"/><path d="M16 9 L29 28 H19 Z" fill="#9b9ba4"/><path d="M16 9 V2" stroke="#f3f3f5" stroke-width="1.4"/><path d="M16 2.2 L22 4.2 L16 6.2 Z" fill="#f3f3f5"/></svg>Nico Peak</a><nav class="nav-links" aria-label="Main"><a href="/plastic-surgery/how-it-works/">How it works</a><a href="/plastic-surgery/pricing/">Pricing</a><a href="/plastic-surgery/faq/">FAQ</a></nav><div class="nav-end"><a class="btn" data-piloto href="/plastic-surgery/start/?plan=pilot">Start the pilot</a><details class="menu"><summary aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary><nav class="menu-links" aria-label="Menu"><a href="/plastic-surgery/how-it-works/">How it works</a><a href="/plastic-surgery/pricing/">Pricing</a><a href="/plastic-surgery/faq/">FAQ</a></nav></details></div></header><!--/shell:header-->
@@ -75,7 +77,13 @@
 <script>
 const WEBHOOK = "https://n8n.nicopeak.cloud/webhook/ai-demo-chat";
 const $ = id => document.getElementById(id);
-const post = body => fetch(WEBHOOK, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(body), signal: AbortSignal.timeout(20000) }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+const post = body => {
+  const ac = typeof AbortController === "function" ? new AbortController() : null;
+  const t = ac ? setTimeout(() => ac.abort(), 20000) : null;
+  return fetch(WEBHOOK, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(body), signal: ac ? ac.signal : undefined })
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json().catch(() => ({})); })
+    .finally(() => { if (t) clearTimeout(t); });
+};
 let history = [], busy = false;
 
 function add(cls, text) {
@@ -124,7 +132,7 @@ $("lead").addEventListener("submit", async e => {
     ok = (await post({ mode: "book", firm: $("firm").value, lead: { name: $("name").value, firm: $("firm").value, contact: $("contact").value, goal: "Demo con respuestas de su consultorio (cirugía plástica)" } })).ok === true;
   } catch (err) {}
   st.dataset.state = ok ? "ok" : "error";
-  st.textContent = ok ? "Sent. I’ll write to you soon." : "It didn’t send. Email nico@nicopeak.cloud instead.";
+  st.textContent = ok ? "Sent. We’ll write to you soon." : "It didn’t send. Email nico@nicopeak.cloud instead.";
   if (ok) e.target.reset();
   btn.disabled = false;
 });

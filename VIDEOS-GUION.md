@@ -1,3 +1,8 @@
+> [!WARNING]
+> **OBSOLETO (19/12/2026) — NO USAR PARA GRABAR.**
+> Este borrador quedó viejo (menciona precios anteriores como `$1,600`/`$1,000`, acento azul en lugar de lima `#c4f25a`, y piloto como oferta principal).
+> **Fuente única vigente:** `H:\CLAUDEEE\Nico peak proyecto definitivo\04-NEGOCIO-Y-CLIENTES\clinicas-capilares\web-videos-guion.md`.
+
 # Videos de venta de la web: guiones, guía de grabación y fuentes
 
 *Reescrito el 16/12/2026 (reemplaza al borrador de 1 minuto). 5 videos en inglés, uno por rubro, de **2:30 a 3:30** cada uno. Van arriba de todo en la portada de cada rubro de nicopeak.cloud, antes de los botones «Start the pilot» y «Book a free call». Lo que dice Nico está en inglés y es el texto exacto; todo lo demás, en español.*

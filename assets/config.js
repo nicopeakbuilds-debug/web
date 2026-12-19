@@ -3,6 +3,7 @@ window.NP = {
   fundadorListo: true,
 
   clinicas: { lleno: false },
+  plastica: { lleno: false },
   roofing: { lleno: false, fundadorListo: true },
 
   hvac: { lleno: false, fundadorListo: true },

@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-nicho="clinicas">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Start | Nico Peak</title>
 <meta name="description" content="Start the 7-day pilot ($530) or the Founder plan for your hair transplant clinic. Pay by card or bank transfer.">
 <meta name="robots" content="noindex">
-<link rel="canonical" href="https://nicopeak.cloud/start/">
+<link rel="canonical" href="https://nicopeak.cloud/hair-transplant/start/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300..700&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
@@ -24,7 +24,7 @@
     <form id="form">
       <fieldset class="field wide plan-pick"><legend>Plan</legend><div class="opts">
         <label class="solo-piloto"><input type="radio" name="plan" value="piloto" checked> Pilot: $530</label>
-        <label class="solo-listo"><input type="radio" name="plan" value="fundador"> <span>Founder monthly: <span data-pr="armado">$1,200</span> setup + <span data-pr="mensual">$800</span>/month</span></label>
+        <label class="solo-listo"><input type="radio" name="plan" value="fundador"> <span>Founder monthly: <span data-pr="armado">$1,200</span> setup (first month included) + <span data-pr="mensual">$800</span>/month</span></label>
         <label class="solo-listo"><input type="radio" name="plan" value="fundador6"> Founder 6 months: <span data-precio="fundador6">$4,620</span></label>
         <label class="solo-listo"><input type="radio" name="plan" value="fundador12"> Founder 12 months: <span data-precio="fundador12">$8,085</span></label>
       </div><small class="solo-listo">Founder pricing goes up as more businesses in your industry join. Today's price is locked for you.</small></fieldset>
@@ -40,7 +40,7 @@
       <fieldset class="field wide"><legend>How you pay</legend><div class="opts">
         <label><input type="radio" name="pago" value="tarjeta" checked> Card (secure payment link)</label>
         <label><input type="radio" name="pago" value="ach"> Bank transfer (ACH)</label>
-      </div><small id="ahorro"></small></fieldset>
+      </div><small id="ahorro"></small><small>Canadian company? Pay by card.</small></fieldset>
       <label class="check"><input type="checkbox" required><span>I agree to the <a href="/terms/" target="_blank">terms</a>, including the refund rules.</span></label>
       <div class="visually-hidden" aria-hidden="true"><label for="empresa">Company</label><input id="empresa" name="empresa" tabindex="-1" autocomplete="off"></div>
       <button class="btn" type="submit" id="enviar">Continue to payment</button>
@@ -55,14 +55,13 @@
 <!--shell:footer--><footer><div class="wrap"><p class="slogan">It was never about fitting in, but about reaching the peak.</p><p class="foot-row"><a href="/">All industries</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="/privacy/#do-not-sell">Do Not Sell or Share My Personal Information</a><a href="mailto:nico@nicopeak.cloud">nico@nicopeak.cloud</a></p><p class="foot-row foot-trades"><a href="/plastic-surgery/">Cosmetic surgery</a><a href="/roofing/">Roofing</a><a href="/hvac/">Heating and cooling</a><a href="/plumbing/">Plumbing</a></p></div></footer><!--/shell:footer-->
 <script>
 const API = "https://crm.nicopeak.cloud/api/compra";
-const BOOK = () => { const u = new URL("/hair-transplant/book/", location.href); const l = new URLSearchParams(location.search).get("l") || window.NPL || ""; if (l) u.searchParams.set("l", l); return u.href; };
 const PILOTO = 530;
 const usd = NPP.fmt, P = () => NPP.p;     // precios.js: precio escrito, o el de la API si respondio
 const PLANES = () => ({
-  piloto: ["Start the pilot.", "$530 once. Live within 3 business days of getting your details. Full refund if fewer than 3 consultations are booked in 7 days. Your $530 counts toward any Founder plan if you start it within 7 days after the pilot ends."],
-  fundador: ["Start the Founder plan.", `${usd(P().armado)} one-time setup today. ${usd(P().mensual)} a month from the day it goes live, month to month: cancel any time before your next payment.`],
-  fundador6: ["Founder, 6 months.", `${usd(P().armado)} setup (first month included) + 4 months. The 6th month is free. Paid up front. Full refund in the first 30 days.`],
-  fundador12: ["Founder, 12 months.", `Setup included: you save ${usd(P().ahorro12)} compared with paying month to month. Paid up front. Full refund in the first 30 days.`],
+  piloto: ['Start <span class="hl">the pilot.</span>', "$530 once. Live within 3 business days of getting your details. Full refund if fewer than 3 consultations are booked in 7 days. Your $530 counts toward any Founder plan if you start it within 7 days after the pilot ends."],
+  fundador: ['Start <span class="hl">the Founder plan.</span>', `${usd(P().armado)} one-time setup today (first month included). ${usd(P().mensual)} a month from the day it goes live, month to month: cancel any time before your next payment.`],
+  fundador6: ['Founder, <span class="hl">6 months.</span>', `${usd(P().armado)} setup (first month included) + 4 months. The 6th month is free. Paid up front. Full refund in the first 30 days.`],
+  fundador12: ['Founder, <span class="hl">12 months.</span>', `Setup included: you save ${usd(P().ahorro12)} compared with paying month to month. Paid up front. Full refund in the first 30 days.`],
 });
 // Precio por transferencia y con tarjeta (+5 % en los planes largos; los planes largos tienen descuento por transferencia).
 const PRECIO = () => ({ piloto: [PILOTO, PILOTO], fundador: [P().armado, P().armado], fundador6: [P().m6, P().m6c], fundador12: [P().m12, P().m12c] });
@@ -72,17 +71,20 @@ const portal = () => !!(NPP.panel && plan() !== "piloto");
 const conPortal = () => portal() && document.getElementById("panel").checked;
 const extraHoy = () => conPortal() ? NPP.panel.mensual * (MESES[plan()] || 0) : 0;
 const f = document.getElementById("form"), st = document.getElementById("status"), btn = document.getElementById("enviar");
-const plan = () => f.plan.value;
+const VALID_PLANES = ["piloto", "fundador", "fundador6", "fundador12"];
+const plan = () => (VALID_PLANES.includes(f.plan.value) ? f.plan.value : (document.documentElement.dataset.cupo === "lleno" && fundadorAbierto ? "fundador" : "piloto"));
 let llamar = false;
 function pintar() {
-  const [h, p] = PLANES()[plan()];
-  document.getElementById("titulo").textContent = h;
+  const pk = plan();
+  if (f.plan.value !== pk) f.plan.value = pk;
+  const [h, p] = PLANES()[pk];
+  document.getElementById("titulo").innerHTML = h;
   document.getElementById("resumen").textContent = p;
-  const [ach, card] = PRECIO()[plan()], tarjeta = f.pago.value === "tarjeta";
+  const [ach, card] = PRECIO()[pk], tarjeta = f.pago.value === "tarjeta";
   if (!llamar) btn.textContent = "Continue to payment · " + usd((tarjeta ? card : ach) + extraHoy());
   const pw = document.getElementById("panel-wrap"); pw.hidden = !portal();
   if (portal()) {
-    const m = NPP.panel.mensual, k = MESES[plan()];
+    const m = NPP.panel.mensual, k = MESES[pk];
     document.getElementById("panel-precio").textContent = usd(m) + "/month";
     document.getElementById("panel-nota").textContent = k ? usd(m * k) + " added today (" + k + " months × " + usd(m) + "), inside your plan. The plan's refund rules apply to it too." : "Added to your monthly fee, month to month. Not part of the setup price.";
   }
@@ -91,7 +93,10 @@ function pintar() {
 }
 const pedido = new URLSearchParams(location.search).get("plan") || "";
 const fundadorAbierto = document.documentElement.dataset.fundador === "listo";
-if (pedido.startsWith("founder") && fundadorAbierto) f.plan.value = "fundador" + pedido.slice(7);
+if (pedido.startsWith("founder") && fundadorAbierto) {
+  const cand = "fundador" + pedido.slice(7);
+  if (VALID_PLANES.includes(cand)) f.plan.value = cand;
+}
 // Sin pilotos (cupo 0 segun la API, o lleno a mano en config.js): el piloto se esconde y queda el Fundador.
 const sinPiloto = () => { if (document.documentElement.dataset.cupo === "lleno" && plan() === "piloto" && fundadorAbierto) f.plan.value = "fundador"; };
 document.addEventListener("np-precios", () => { sinPiloto(); pintar(); });
@@ -103,12 +108,18 @@ f.seguros.addEventListener("change", () => {
   llamar = f.seguros.value === "si" || f.seguros.value === "nose";
   pintar(); if (llamar) btn.textContent = "Join the waitlist";
   st.dataset.state = "";
-  st.textContent = llamar ? "We do not work with practices that bill insurance electronically yet. Leave your email and we will tell you when we do." : "";
+  st.textContent = llamar ? "We do not work with clinics that bill insurance electronically yet. Leave your email and we will tell you when we do." : "";
 });
 f.addEventListener("invalid", () => { st.dataset.state = "error"; st.textContent = "Please check the highlighted fields."; }, true);
 f.addEventListener("submit", async e => {
   e.preventDefault();
-  if (f.seguros.value !== "no") { location.href = "mailto:nico@nicopeak.cloud?subject=" + encodeURIComponent("Waitlist: practice that bills insurance") + "&body=" + encodeURIComponent("Name: " + f.nombre.value + "\nPractice: " + f.clinica.value + "\nEmail: " + f.email.value); return; }
+  if (f.seguros.value !== "no") {
+    const mail = "mailto:nico@nicopeak.cloud?subject=" + encodeURIComponent("Waitlist: clinic that bills insurance") + "&body=" + encodeURIComponent("Name: " + f.nombre.value + "\nClinic: " + f.clinica.value + "\nEmail: " + f.email.value);
+    location.href = mail;
+    st.dataset.state = "ok";
+    st.innerHTML = 'Opening your email app. If nothing opened, write to <a href="' + mail + '">nico@nicopeak.cloud</a> with your clinic name and email.';
+    return;
+  }
   btn.disabled = true; btn.textContent = "Sending…"; st.dataset.state = ""; st.textContent = "Sending…";
   const datos = Object.fromEntries(new FormData(f));
   datos.panel = conPortal();
@@ -118,13 +129,13 @@ f.addEventListener("submit", async e => {
   try {
     // text/plain: no CORS preflight
     const r = await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(datos) });
-    const j = await r.json();
+    const j = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(j.error || "Something went wrong");
     navigator.sendBeacon?.("https://crm.nicopeak.cloud/api/web", JSON.stringify({ evento: "comprar", pagina: "/start/confirmed", origen: "" }));
     const listo = document.getElementById("listo");
     const monto = "$" + j.monto.toLocaleString("en-US");
     let html = `<h3>Order ${j.ref} received.</h3>`;
-    if (j.link_pendiente) html += `<p>Pay ${monto} by card on the secure page. I start as soon as it goes through.</p><div class="actions"><button class="btn" type="button" id="pagar">Pay ${monto} by card</button></div><p class="status" id="pagar-st" role="status"></p>`;
+    if (j.link_pendiente) html += `<p>Pay ${monto} by card on the secure page. We start as soon as it goes through.</p><div class="actions"><button class="btn" type="button" id="pagar">Pay ${monto} by card</button></div><p class="status" id="pagar-st" role="status"></p>`;
     else if (j.ach) {
       const p = document.createElement("p"); p.textContent = j.ach;
       html += `<p>Send ${monto} by ACH to the account below, with <b>${j.ref}</b> in the memo. ACH usually takes 1 to 3 business days.</p>${p.outerHTML}`;
@@ -140,7 +151,7 @@ f.addEventListener("submit", async e => {
         if (Date.now() - t0 < 4500) await new Promise(r => setTimeout(r, 4500 - (Date.now() - t0)));
         try {
           const r = await fetch(API + "/link", { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ ref: j.ref, token: j.token, empresa: "" }) });
-          const k = await r.json();
+          const k = await r.json().catch(() => ({}));
           if (!r.ok && /wait/i.test(k.error || "") && intento < 2) { await new Promise(x => setTimeout(x, 4000)); return pedir(intento + 1); }
           if (!r.ok) throw new Error(k.error || "Something went wrong");
           if (/^https:\/\//.test(k.link || "")) { location.href = k.link; return; }

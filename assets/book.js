@@ -10,9 +10,9 @@
 
   async function cargar() {
     try {
-      const r = await fetch(API + "/horarios"), j = await r.json();
-      if (!r.ok) throw new Error(j.error);
-      S.slots = j.slots;
+      const r = await fetch(API + "/horarios"), j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.error || "Could not load times");
+      S.slots = Array.isArray(j.slots) ? j.slots : [];
     } catch { S.slots = []; } // sin horarios igual se puede pedir la llamada
     if (!S.slots.some(t => clave(t) === S.dia)) S.dia = S.slots.length ? clave(S.slots[0]) : null;
     if (!S.slots.includes(S.t)) S.t = null;
@@ -49,7 +49,7 @@
     S.datos = d; S.err = st.textContent = ""; btn.disabled = true; btn.textContent = pedido ? "Sending…" : "Booking…";
     try {
       // text/plain: sin preflight de CORS
-      const r = await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ ...d, inicio: pedido ? null : S.t, tz: TZ, rubro, l: window.NPL || "" }) }), j = await r.json();
+      const r = await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ ...d, inicio: pedido ? null : S.t, tz: TZ, rubro, l: window.NPL || "" }) }), j = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error(j.error || "Something went wrong");
       caja.innerHTML = `<h2 tabindex="-1">${pedido ? "Request received." : "You’re booked."}</h2>` + (pedido
         ? `<p>Thanks. We’ll contact you at <b>${esc(d.email)}</b> or by phone to set up your 15-minute call.</p>`
