@@ -84,11 +84,11 @@ def build_rubro(slug, r):
 <span class="eyebrow">{label}</span>
 <h1>{d["h1"]}</h1>
 <p class="tag">{r["tag"]}</p>
-<div class="video" data-src="/video/{slug}.mp4" data-poster="/img/poster-c.webp" data-label="Intro video for {label.lower()}">
+<div class="video">
 <img src="/img/poster-c.webp" alt="" width="1920" height="1080" fetchpriority="high">
-<a class="vplay" href="{base}demo/" aria-label="Watch how it works, 60 seconds"><span class="pbtn">{ic("playsolid", "")}</span><span class="pcap">Watch how it works <small>(60 s)</small></span></a></div>
+</div>
 {cta(slug)}
-<p class="assure solo-piloto">{re.sub(r"^[^.]*\$\d[\d,]*\.\s*", "", d["assure"])}</p><p class="assure tight">A free 15-minute video call with one of our closers.</p>
+<p class="assure solo-piloto">{re.sub(r"^[^.]*\$\d[\d,]*\.\s*", "", d["assure"])}</p><p class="assure tight">A free 15-minute video call with our team. Want to see it first? {demo}.</p>
 {spots(slug)}
 <ul class="perks">
 <li>{ic("clock")}<b>Answers in under a minute</b><span>Every call and web inquiry, day or night.</span></li>
@@ -135,7 +135,7 @@ def build_general():
 <h1 style="margin-top:22px">I build AI receptionists that answer every call.</h1>
 <p class="lead">I help small businesses stop losing customers to missed calls and slow replies.</p>
 <div class="actions"><a class="btn" href="#trades">Pick your industry</a></div></div>
-<figure><img src="/img/nico-hero.webp" alt="Nico Peak in a dark blazer, holding its lapels" width="864" height="1080" fetchpriority="high"></figure>
+<figure><img src="/img/nico-hero.webp" alt="Nico Peak in a dark blazer, holding his lapels" width="864" height="1080" fetchpriority="high"></figure>
 </div></section>
 <section class="blk pad"><div class="wrap"><h2>What it does</h2>
 <ul class="rows">

@@ -12,7 +12,7 @@ RUBROS = {
     blurb="Every inquiry answered in under a minute, and the consultation booked.", tag="Every inquiry answered in under a minute, and the consultation booked.", demo_label="See it working"),
   "plastic-surgery": dict(visit="consultation", src="plastic", nicho="plastica", name="Cosmetic surgery practices", short="Cosmetic surgery", pilot=530, terms="/terms/", privacy="/privacy/",
     blurb="Every missed call and web inquiry answered, with no surgical prices and no medical advice.", tag="Every missed call and web inquiry answered in under a minute."),
-  "roofing": dict(visit="inspection", src="roofing", nicho="roofing", name="Roofing contractors", short="Roofing", pilot=297, terms="/terms/", privacy="/privacy/",
+  "roofing": dict(visit="inspection", src="roofing", nicho="roofing", name="Roofing contractors", short="Roofing", pilot=297, terms="/terms/#roofing", privacy="/privacy/",
     blurb="Every missed call answered in under a minute, with inspection times offered.", tag="Every missed call answered in under a minute, with inspection times offered."),
   "hvac": dict(visit="service visit", src="hvac", nicho="hvac", name="Heating and cooling companies", short="Heating and cooling", pilot=297, terms="/hvac/terms/", privacy="/hvac/privacy/",
     blurb="Every missed call answered in under a minute, with the details taken.", tag="Every missed call answered in under a minute, with the details taken."),
@@ -32,7 +32,8 @@ def precios(slug):
     m6, m12 = A + 4 * M, int(M * 12 * 8 / 10 / 100 + 0.5) * 100
     card = lambda n: -(-n * 105 // 100)          # +5 %, redondeo hacia arriba
     return dict(piloto=P, armado=A, mensual=M, m6=m6, m12=m12, m6c=card(m6), m12c=card(m12),
-        ahorro6=A + 5 * M - m6, ahorro12=A + 11 * M - m12, cred_armado=A - P, cred6=m6 - P, cred6c=card(m6) - P, cred12=m12 - P, cred12c=card(m12) - P)
+        ahorro6=A + 5 * M - m6, ahorro12=A + 11 * M - m12, cred_armado=A - P, cred6=m6 - P, cred6c=card(m6) - P, cred12=m12 - P, cred12c=card(m12) - P,
+        salida=M // 2, uso6=A + 11 * M // 2, dev6=max(0, m12 - (A + 11 * M // 2)), dev8=max(0, m12 - (A + 15 * M // 2)), dev9=max(0, m12 - (A + 17 * M // 2)))
 def fill(text, slug):
     """{{clave}} o {{rubro/clave}} -> <span data-pr="clave">$1,200</span> (precios.js lo actualiza con la API)."""
     def one(m):
@@ -122,7 +123,7 @@ def head(title, desc, path, prefix="", nicho=None, slug=None, extra="", noindex=
     robots = '<meta name="robots" content="noindex">' if noindex else ""
     nn = f' data-nicho="{nicho}"' if nicho else ""
     sl = f' data-slug="{slug}"' if slug else ""
-    return (f'<!doctype html>\n<html lang="en"{nn}{sl}>\n<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
+    return (f'<!doctype html>\n<html lang="en"{nn}{sl}>\n<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin">'
             f'<title>{t}</title><meta name="description" content="{d}">{robots}<link rel="canonical" href="{canon}">{ogs}{ldj}'
             f'<link rel="icon" href="/favicon.svg" type="image/svg+xml">{FONT}<link rel="stylesheet" href="/assets/site.css">{extra}'
             f'<script src="/assets/config.js"></script><script src="/assets/precios.js"></script></head>\n')

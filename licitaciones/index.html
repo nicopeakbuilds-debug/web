@@ -2,15 +2,14 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex">
 <title>Nicolás López · Análisis de datos para empresas que le venden al Estado</title>
 <meta name="description" content="Informe con datos públicos de Mercado Público: en qué licitaciones perdió su empresa, quién ganó y por cuánto. Insumos médicos y de laboratorio.">
-<script>!function(key) {if (window.reb2b || navigator.globalPrivacyControl) return;window.reb2b = {loaded: true};var s = document.createElement("script");s.async = true;s.src = "https://ddwl4m2hdecbv.cloudfront.net/b/" + key + "/" + key + ".js.gz";document.getElementsByTagName("script")[0].parentNode.insertBefore(s, document.getElementsByTagName("script")[0]);}("W6Z57HD5W5OX");</script>
 <style>
-  :root { --tinta:#14171c; --suave:#5b6472; --linea:#e3e6eb; --fondo:#f7f8fa; --acento:#1f4fd1; --rojo:#b42318; }
+  :root { --tinta:#f4f5f2; --suave:#868b94; --linea:rgb(255 255 255 / .10); --fondo:#15181c; --acento:#c4f25a; --rojo:#ff6b6b; color-scheme:dark; }
   * { box-sizing:border-box; }
-  body { margin:0; font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; color:var(--tinta); background:#fff; line-height:1.55; }
+  body { margin:0; font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; color:var(--tinta); background:#07080a; line-height:1.55; }
   .ancho { max-width:860px; margin:0 auto; padding:0 22px; }
   header { border-bottom:1px solid var(--linea); }
   header .ancho { display:flex; justify-content:space-between; align-items:center; height:60px; font-size:15px; }
@@ -19,8 +18,8 @@
   .portada { padding:64px 0 40px; }
   .etiqueta { font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--suave); }
   h1 { font-size:clamp(28px,4.4vw,42px); line-height:1.15; margin:10px 0 16px; }
-  .portada p { font-size:19px; color:#2f3640; max-width:680px; }
-  .boton { display:inline-block; margin-top:18px; background:var(--tinta); color:#fff; padding:13px 22px; border-radius:8px; text-decoration:none; font-weight:600; }
+  .portada p { font-size:19px; color:#b9bdc4; max-width:680px; }
+  .boton { display:inline-block; margin-top:18px; background:#c4f25a; color:#0c1400; padding:13px 22px; border-radius:8px; text-decoration:none; font-weight:600; }
   section { padding:40px 0; border-top:1px solid var(--linea); }
   h2 { font-size:24px; margin:0 0 14px; }
   .tabla { width:100%; border-collapse:collapse; font-size:14.5px; margin-top:10px; }
@@ -32,7 +31,7 @@
   .grilla { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px; }
   .caja { background:var(--fondo); border:1px solid var(--linea); border-radius:10px; padding:18px; }
   .caja h3 { margin:0 0 6px; font-size:16px; }
-  .caja p { margin:0; color:#3a424d; font-size:15px; }
+  .caja p { margin:0; color:#b9bdc4; font-size:15px; }
   .precio { font-size:34px; font-weight:700; }
   ol li, ul li { margin-bottom:8px; }
   footer { border-top:1px solid var(--linea); padding:26px 0 40px; font-size:13.5px; color:var(--suave); }
@@ -50,8 +49,8 @@
   </div>
 
   <section>
-    <h2>Un ejemplo real</h2>
-    <p>Así se ve una parte del informe de una distribuidora de insumos dentales. Los nombres de las empresas están ocultos en esta página; en el informe aparecen completos, con el código de cada licitación para verificarlo en Mercado Público.</p>
+    <h2>Ejemplo ilustrativo</h2>
+    <p>Así se vería una parte del informe de una distribuidora de insumos dentales. Las cifras de esta tabla son ilustrativas, no son de una empresa real, y los nombres no se muestran; en un informe de su empresa aparecen los datos y el código de cada licitación para verificarlo en Mercado Público.</p>
     <table class="tabla">
       <tr><th>Comprador</th><th>Ítem</th><th class="num">Su precio</th><th class="num">Ganador</th><th class="num">Diferencia</th></tr>
       <tr><td>Servicio de Salud (hospital)</td><td>Composite de fotocurado</td><td class="num">$14.580</td><td class="num">$14.560</td><td class="num rojo">+0,1 %</td></tr>
@@ -60,7 +59,7 @@
       <tr><td>Fuerzas Armadas</td><td>Reglas milimetradas de endodoncia</td><td class="num">$2.800</td><td class="num">$2.790</td><td class="num rojo">+0,4 %</td></tr>
       <tr><td>Municipalidad</td><td>Activador para prótesis removibles</td><td class="num">$11.990</td><td class="num">$11.933</td><td class="num rojo">+0,5 %</td></tr>
     </table>
-    <p class="nota">Precios unitarios en pesos chilenos sin IVA, tal como figuran en las ofertas. Período: octubre de 2025 a noviembre de 2026. Fuente: ChileCompra, datos abiertos de Mercado Público.</p>
+    <p class="nota">Precios unitarios en pesos chilenos sin IVA, tal como figuran en las ofertas. Cifras ilustrativas. El informe real usa los datos abiertos de Mercado Público (ChileCompra).</p>
   </section>
 
   <section>

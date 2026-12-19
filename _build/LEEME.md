@@ -10,5 +10,5 @@
   `{ "rubros": { "capilar"|"plastica"|"techos"|"hvac"|"plomeria": { "pilotos_restantes": 7, "cupo": 10, "armado": 1200, "mensual": 800, "plan6": 4400, "plan12": 7700 } } }`
   Montos en dólares enteros; lo que falte queda con el precio escrito; la tarjeta (+5 %) la calcula la web.
 - Claves de plan que manda la compra al CRM (`/api/compra`): clínicas `piloto | fundador | fundador6 | fundador12` (plástica además `rubro: "plastica"`); techos `techo_<plan>`; HVAC `hvacb_<plan>`; plomería `plomeriab_<plan>`. `hvacb_fundador6/12` y `plomeriab_fundador6/12` son nuevas (18/12).
-- Videos: `video/<rubro>.mp4` (ver VIDEOS-GUION.md). Si el archivo existe, el cuadro del video pasa a ser el reproductor.
+- Videos: todavía NO existen los `video/<rubro>.mp4` (ver VIDEOS-GUION.md), así que la portada no tiene botón «Watch how it works» ni el cargador de video en `assets/np.js` (18/12). Cuando existan, volver a poner `data-src` en `.video`, el botón `.vplay` y el bloque «Video de la portada» de np.js (ver historial de git).
 - Reunión con un closer: `https://crm.nicopeak.cloud/book?rubro=<slug>&l=<código>` (el `l` lo agrega `assets/np.js`).

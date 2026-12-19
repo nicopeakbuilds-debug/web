@@ -1,8 +1,8 @@
 /* Nico Peak: estilo "Oscuro" de la marca. Una sola tipografia, tres tamaños: --s (texto), --m (titulos), --l (portada y precios). */
 :root {
   --bg: #07080a; --ink: #f4f5f2; --ink2: #b9bdc4; --muted: #868b94; --dis: #4b5058;
-  --lime: #c4f25a; --lime-h: #d4f77e; --lime-p: #a8d63c; --lime-ink: #0c1400; --lime-grad: linear-gradient(180deg, #c4f25a, #86d61f); --chip-bg: rgb(196 242 90 / .10); --chip-bd: rgb(196 242 90 / .35);
-  --g1: #0e1013; --g2: #15181c; --g3: #1d2126; --coral: #ff6b6b; --amber: #ffb547;
+  --lime: #c4f25a; --lime-h: #d4f77e; --lime-p: #a8d63c; --lime-ink: #0c1400; --chip-bg: rgb(196 242 90 / .10); --chip-bd: rgb(196 242 90 / .35);
+  --g1: #0e1013; --g2: #15181c; --g3: #1d2126; --coral: #ff6b6b;
   --sheen: radial-gradient(120% 70% at 0 0, rgb(255 255 255 / .07), transparent 62%); --glass: var(--sheen), linear-gradient(160deg, rgb(21 24 28 / .64), rgb(14 16 19 / .5)); --glass-hi: var(--sheen), linear-gradient(160deg, rgb(29 33 38 / .74), rgb(21 24 28 / .6)); --blur: blur(12px) saturate(1.15);
   --line: rgb(255 255 255 / .10); --line2: rgb(255 255 255 / .18);
   --err: var(--coral); --ok: var(--lime); --loss: var(--coral);
@@ -138,7 +138,7 @@ section, .blk { padding-block: calc(var(--gap) / 2); }
 .plan { display: flex; flex-direction: column; gap: 16px; padding: 36px; position: relative; }
 .plan.main { border-color: var(--chip-bd); background: var(--glass-hi); }
 .plan h3 { color: var(--ink2); font-weight: 400; }
-.price { font-size: var(--l); font-weight: 600; letter-spacing: -.025em; line-height: 1; background: var(--lime-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.price { font-size: var(--l); font-weight: 600; letter-spacing: -.025em; line-height: 1; color: var(--lime); }
 .price small { font-size: var(--s); font-weight: 400; letter-spacing: 0; color: var(--muted); -webkit-text-fill-color: var(--muted); margin-left: 8px; }
 .plan-sub { color: var(--ink2); }
 .plan ul { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; color: var(--ink2); }
@@ -151,7 +151,7 @@ section, .blk { padding-block: calc(var(--gap) / 2); }
 .seg button[aria-checked="true"], .seg button[aria-pressed="true"] { background: var(--chip-bg); color: var(--lime); box-shadow: inset 0 0 0 1px var(--chip-bd); }
 .seg button[aria-checked="true"] em, .seg button[aria-pressed="true"] em { color: var(--lime); opacity: .8; }
 .credit { margin-top: 20px; padding: 24px 32px; max-width: none; }
-.credit b { font-weight: 600; background: var(--lime-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.credit b { font-weight: 600; color: var(--lime); }
 [data-p][hidden] { display: none; }
 html:not([data-fundador="listo"]) .solo-listo { display: none !important; }
 html[data-fundador="listo"] .solo-lista { display: none !important; }
@@ -180,7 +180,7 @@ details p { padding: 0 28px 28px; color: var(--ink2); max-width: 66ch; }
 /* prueba real (capilar) */
 .proof { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
 .proof > * { padding: 32px; }
-.script { margin: 0; } .script dt { color: var(--muted); } .script dd { margin: 8px 0 24px; padding-left: 16px; border-left: 1px solid var(--line2); color: var(--ink2); } .script dd.ai { border-left-color: #8fb0ff; color: var(--ink); } .script dd:last-child { margin-bottom: 0; }
+.script { margin: 0; } .script dt { color: var(--muted); } .script dd { margin: 8px 0 24px; padding-left: 16px; border-left: 1px solid var(--line2); color: var(--ink2); } .script dd.ai { border-left-color: var(--lime); color: var(--ink); } .script dd:last-child { margin-bottom: 0; }
 .shot { margin: 0; } .shot img { width: 100%; border-radius: 12px; } .shot figcaption { margin-top: 12px; color: var(--muted); }
 .gets, .card-data { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 20px 0 0; }
 .gets > div, .card-data > div { padding: 24px 24px; min-width: 0; } .gets dt, .card-data dt { color: var(--muted); } .gets dd, .card-data dd { margin: 4px 0 0; overflow-wrap: anywhere; }
