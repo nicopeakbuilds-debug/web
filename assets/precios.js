@@ -41,8 +41,8 @@
       ahorro6: A + 5 * M - m6, ahorro12: A + 11 * M - m12, cred_armado: A - P, cred6: m6 - P, cred6c: card(m6) - P,
       cred12: m12 - P, cred12c: card(m12) - P,
 
-      // Salida anticipada (Nico, 18/12): medio mes de cargo, dicho con nombre en los términos.
-      salida: M / 2, uso6: A + 5.5 * M, dev6: Math.max(0, m12 - (A + 5.5 * M)), dev8: Math.max(0, m12 - (A + 7.5 * M)), dev9: Math.max(0, m12 - (A + 8.5 * M)) };
+      // Salida anticipada (Nico, 18/12): la mitad de los meses sin usar, hasta el fin del mes 6 en el plan de 12.
+      dev12: m12 / 4 };
   };
   const fmt = n => "$" + Math.round(n).toLocaleString("en-US");
 
