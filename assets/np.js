@@ -4,11 +4,11 @@
   let l = (q.get("l") || "").slice(0, 40);
   try { if (l) sessionStorage.setItem("np_l", l); else l = sessionStorage.getItem("np_l") || ""; } catch {}
   window.NPL = l;
-  // El codigo viaja en todos los links internos y en el de la reunion (crm.nicopeak.cloud/book?rubro=...&l=CODIGO).
+  // El codigo viaja en todos los links internos y en el de la reunion (/<rubro>/book/?l=CODIGO).
   document.querySelectorAll("a[href]").forEach(a => {
     if (!l) return;
     const u = new URL(a.href, location.href);
-    if (a.dataset.book !== undefined || u.origin === location.origin) { u.searchParams.set("l", l); a.href = a.dataset.book !== undefined ? u.href : u.pathname + u.search + u.hash; }
+    if (u.origin === location.origin) { u.searchParams.set("l", l); a.href = u.pathname + u.search + u.hash; }
   });
   // Links viejos con ancla (/#pilot, /roofing/#plans) siguen llegando a lo que buscaban.
   const dest = { pilot: "pricing", plans: "pricing", founder: "pricing", how: "how-it-works", says: "how-it-works", faq: "faq" }[location.hash.slice(1)];

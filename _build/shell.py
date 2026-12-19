@@ -1,7 +1,6 @@
 """Pieza comun de todas las paginas: cabecera, menu, pie, iconos. Lo usan build.py y migrar.py."""
 import html as H, re
 
-BOOK_URL = "https://crm.nicopeak.cloud/book"
 BOOK_TEXT = "Book a free call"          # texto del boton de reunion (ver README / informe)
 YT = "https://www.youtube.com/@nico.peak1"
 FONT = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300..700&display=swap">'
@@ -75,10 +74,10 @@ def ic(name, cls="ic"):
 MARK = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 9 L29 28 H3 Z" fill="#f3f3f5"/><path d="M16 9 L29 28 H19 Z" fill="#9b9ba4"/><path d="M16 9 V2" stroke="#f3f3f5" stroke-width="1.4"/><path d="M16 2.2 L22 4.2 L16 6.2 Z" fill="#f3f3f5"/></svg>'
 
 def book_href(slug):
-    return f"{BOOK_URL}?rubro={slug}"
+    return f"/{slug}/book/"
 
 def book_btn(slug, cls="btn btn-quiet", text=None):
-    return f'<a class="{cls}" data-book="{slug}" href="{book_href(slug)}" rel="noopener">{text or BOOK_TEXT}</a>'
+    return f'<a class="{cls}" data-book="{slug}" href="{book_href(slug)}">{text or BOOK_TEXT}</a>'
 
 def pilot_btn(slug, label=None, cls="btn"):
     r = RUBROS[slug]

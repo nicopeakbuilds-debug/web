@@ -127,6 +127,16 @@ def build_rubro(slug, r):
     parts = [title_block(get_h2(fq)), blk(re.search(r'<div class="faq">.*</div>', fq, re.S).group(0), "blk pad-t0"), blk(person), blk(cta(slug), "blk pad-s")]
     write(base + "faq/", page(head(f"FAQ | Nico Peak for {label.lower()}", f"Answers for owners of {label.lower()}: pricing, the pilot, privacy and what happens after 7 days.", base + "faq/"), slug, "faq", "\n".join(parts)))
 
+# ---- agendar la llamada de 15 minutos (antes en crm.nicopeak.cloud/book, que ahora redirige aca) ----
+def build_book(slug):
+    """slug=None: /book/ sin rubro, para links viejos."""
+    visit = RUBROS[slug]["visit"] if slug else "appointment"
+    base = f"/{slug}/book/" if slug else "/book/"
+    body = title_block("Book a 15-minute call.", f"See how the AI receptionist answers your calls and books {visit}s, and ask anything you want. Free, with no obligation.")
+    body += blk(f'<div class="book card" id="book" data-rubro="{slug or ""}"><p class="book-note">Loading free times…</p></div>'
+                '<noscript><p>To book a call, email <a href="mailto:nico@nicopeak.cloud">nico@nicopeak.cloud</a>.</p></noscript>', "blk pad-t0")
+    write(base, page(head("Book a 15-minute call | Nico Peak", "Book a free 15-minute call and see the AI receptionist working.", base, noindex=True, slug=slug), slug, None, body, '<script src="/assets/book.js"></script>'))
+
 # ---- portada general: Nico y su marca ----
 def build_general():
     cards = "".join(f'<a class="trade card" href="/{s}/">{ic("rub_" + s.split("-")[0])}<h3>{v["name"]}</h3><p>{v["blurb"]}</p><span class="go">See how it works {ic("arrow", "ic arr")}</span></a>' for s, v in RUBROS.items())
@@ -172,7 +182,7 @@ HL = [  # (texto del titulo, frase clave en lima)
  ("A missed call can cost you a burst-pipe job.", "cost you a burst-pipe job."), ("A missed call can cost you a consultation.", "cost you a consultation."),
  ("One missed call can be a $7,000 to $15,000 patient.", "a $7,000 to $15,000 patient."),
  ("How it works.", "it works."), ("Pricing.", "Pricing."), ("Questions owners ask.", "owners ask."),
- ("Ask it what your patients ask.", "your patients ask."), ("Ask it what your customers ask.", "your customers ask."), ("Start the pilot.", "the pilot."),
+ ("Ask it what your patients ask.", "your patients ask."), ("Ask it what your customers ask.", "your customers ask."),("Start the pilot.", "the pilot."), ("Book a 15-minute call.", "15-minute call."),
  ("Get paid when they pay.", "Get paid when they pay."), ("Earn 15% of what the client pays.", "Earn 15% of what the client pays."),
  ("Cobra cuando pagan.", "Cobra cuando pagan."), ("Cobra el 15% de lo que paga el cliente.", "Cobra el 15% de lo que paga el cliente."),
 ]
@@ -199,7 +209,8 @@ def highlight_titles():
         if t != old: open(f, "w", encoding="utf8", newline="").write(t)
 
 if __name__ == "__main__":
-    for s, r in RUBROS.items(): build_rubro(s, r)
+    for s, r in RUBROS.items(): build_rubro(s, r); build_book(s)
+    build_book(None)
     build_general()
     refresh_hand()
     highlight_titles()

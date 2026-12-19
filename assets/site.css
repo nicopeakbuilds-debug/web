@@ -396,3 +396,15 @@ input[type="file"] { background: transparent; max-width: 100%; min-width: 0; }
 .vplay { justify-content: center; padding: 0; }
 .pcap { position: absolute; left: 24px; right: 24px; top: calc(50% + clamp(32px, 4.5vw, 44px) + 22px); }
 @media (max-width: 40rem) { .vplay { justify-content: center; padding: 0; } .pcap { left: 12px; right: 12px; } }
+
+/* Agenda de 15 minutos: /<rubro>/book/ (assets/book.js) */
+.book { max-width: 760px; padding: clamp(20px, 3vw, 36px); } .book h2 { font-size: var(--m); } .book .book-sub { margin-top: 32px; }
+.book-note { color: var(--ink2); margin: 8px 0 24px; }
+.book-days { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: thin; padding: 2px 2px 8px; margin-bottom: 16px; }
+.book-hours { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; }
+.book-days button, .book-hours button { min-height: 50px; padding: 8px 18px; border: 1px solid var(--line2); border-radius: 12px; background: rgb(0 0 0 / .3); color: var(--ink); font: inherit; white-space: nowrap; cursor: pointer; }
+.book-days button { display: grid; justify-items: center; line-height: 1.25; flex: none; } .book-days small { color: var(--muted); }
+.book-days button:hover, .book-hours button:hover { border-color: rgb(255 255 255 / .45); }
+.book-days button[aria-pressed="true"], .book-hours button[aria-pressed="true"] { border-color: var(--lime); background: var(--chip-bg); }
+.book-days button:focus-visible, .book-hours button:focus-visible { outline: 2px solid var(--lime); outline-offset: 1px; } .book h2:focus { outline: none; }
+body:has(#book) h1 .hl { white-space: nowrap; }
